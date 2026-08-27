@@ -1,0 +1,222 @@
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <a href="{{ url_for('dashboard.index') }}" class="sidebar-brand">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <span>{{ app_name }}</span>
+    </a>
+  </div>
+  
+  <ul class="sidebar-menu">
+    <!-- Home/Dashboard -->
+    <li class="sidebar-item">
+      <a href="{{ url_for('dashboard.index') }}" class="sidebar-link">
+        <i class="fa fa-dashboard"></i>
+        <span>Dashboard</span>
+      </a>
+    </li>
+    
+    <!-- Patients Management -->
+    {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('patients.index') }}" class="sidebar-link">
+        <i class="fa fa-user-injured"></i>
+        <span>Patients</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Doctors Management -->
+    {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('doctors.index') }}" class="sidebar-link">
+        <i class="fa fa-user-md"></i>
+        <span>Doctors</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Departments -->
+    {% if current_user_role in ['Administrator'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('departments.index') }}" class="sidebar-link">
+        <i class="fa fa-hospital"></i>
+        <span>Departments</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Appointments Scheduling -->
+    <li class="sidebar-item">
+      <a href="{{ url_for('appointments.index') }}" class="sidebar-link">
+        <i class="fa fa-calendar-alt"></i>
+        <span>Appointments</span>
+      </a>
+    </li>
+    
+    <!-- Electronic Health Records (EHR) -->
+    {% if current_user_role in ['Administrator', 'Doctor'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('health_records.index') }}" class="sidebar-link">
+        <i class="fa fa-file-medical"></i>
+        <span>Health Records</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Vitals Signs -->
+    <li class="sidebar-item">
+      <a href="{{ url_for('vitals.index') }}" class="sidebar-link">
+        <i class="fa fa-heartbeat"></i>
+        <span>Vital Records</span>
+      </a>
+    </li>
+    
+    <!-- Prescriptions -->
+    {% if current_user_role in ['Administrator', 'Doctor', 'Patient'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('prescriptions.index') }}" class="sidebar-link">
+        <i class="fa fa-prescription"></i>
+        <span>Prescriptions</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Medicine Catalogue -->
+    {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('medicines.index') }}" class="sidebar-link">
+        <i class="fa fa-pills"></i>
+        <span>Medicines</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Data Ingestion Pipelines -->
+    {% if current_user_role in ['Administrator'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('pipelines.index') }}" class="sidebar-link">
+        <i class="fa fa-network-wired"></i>
+        <span>Data Pipelines</span>
+      </a>
+    </li>
+    <li class="sidebar-item">
+      <a href="{{ url_for('pipelines.runs_list') }}" class="sidebar-link">
+        <i class="fa fa-history"></i>
+        <span>Pipeline Runs</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Customized Reporting -->
+    {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('reports.index') }}" class="sidebar-link">
+        <i class="fa fa-file-invoice"></i>
+        <span>Reports</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Visual Analytics -->
+    {% if current_user_role in ['Administrator', 'Doctor'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('analytics.index') }}" class="sidebar-link">
+        <i class="fa fa-chart-line"></i>
+        <span>Analytics</span>
+      </a>
+    </li>
+    {% endif %}
+    
+    <!-- Security Audit Logs -->
+    {% if current_user_role in ['Administrator'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('audit.index') }}" class="sidebar-link">
+        <i class="fa fa-shield-alt"></i>
+        <span>Audit Trail</span>
+      </a>
+    </li>
+    {% endif %}
+
+    <!-- Clinic Check-in Queue -->
+    {% if current_user_role in ['Administrator', 'Receptionist', 'Doctor'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('queues.index') }}" class="sidebar-link">
+        <i class="fa fa-users"></i>
+        <span>Clinic Queue</span>
+      </a>
+    </li>
+    {% endif %}
+
+    <!-- Lab Orders & Diagnostics -->
+    <li class="sidebar-item">
+      <a href="{{ url_for('lab_orders.index') }}" class="sidebar-link">
+        <i class="fa fa-flask"></i>
+        <span>Lab Orders</span>
+      </a>
+    </li>
+
+    <!-- Insurance Billing Claims -->
+    {% if current_user_role in ['Administrator', 'Receptionist', 'Doctor'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('insurance.index') }}" class="sidebar-link">
+        <i class="fa fa-file-invoice-dollar"></i>
+        <span>Billing & Claims</span>
+      </a>
+    </li>
+    {% endif %}
+
+    <!-- ICD-10 Directory -->
+    <li class="sidebar-item">
+      <a href="{{ url_for('icd10.index') }}" class="sidebar-link">
+        <i class="fa fa-book-medical"></i>
+        <span>ICD-10 Codes</span>
+      </a>
+    </li>
+
+    <!-- Disease Registries -->
+    {% if current_user_role in ['Administrator', 'Doctor'] %}
+    <li class="sidebar-item">
+      <a href="{{ url_for('cardiology.index') }}" class="sidebar-link">
+        <i class="fa fa-heartbeat"></i>
+        <span>Cardiology Registry</span>
+      </a>
+    </li>
+    <li class="sidebar-item">
+      <a href="{{ url_for('endocrinology.index') }}" class="sidebar-link">
+        <i class="fa fa-stethoscope"></i>
+        <span>Diabetic Registry</span>
+      </a>
+    </li>
+    {% endif %}
+
+    <!-- Staff Messaging Center -->
+    <li class="sidebar-item">
+      <a href="{{ url_for('messages.index') }}" class="sidebar-link" style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="display: flex; align-items: center; gap: 0.55rem;">
+          <i class="fa fa-envelope" style="width: 16px;"></i>
+          <span>Staff Messages</span>
+        </span>
+        {% if unread_messages_count > 0 %}
+          <span class="badge" style="background-color: var(--danger-color); color: #fff; padding: 0.15rem 0.4rem; font-size: 0.75rem; font-weight: bold; border-radius: 10px; margin-left: 0.5rem; display: inline-block; line-height: 1;">
+            {{ unread_messages_count }}
+          </span>
+        {% endif %}
+      </a>
+    </li>
+    
+    <!-- User Settings -->
+    <li class="sidebar-item">
+      <a href="{{ url_for('settings.index') }}" class="sidebar-link">
+        <i class="fa fa-cog"></i>
+        <span>Settings</span>
+      </a>
+    </li>
+  </ul>
+  
+  <div class="sidebar-footer">
+    <a href="{{ url_for('auth.logout') }}" style="color: #dc3545; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: bold;">
+      <i class="fa fa-sign-out-alt"></i>
+      <span>Logout</span>
+    </a>
+  </div>
+</aside>

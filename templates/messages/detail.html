@@ -1,0 +1,51 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Message: {{ message.subject }}{% endblock %}
+{% block page_title %}Read Staff Message{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+  <a href="{{ url_for('messages.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Back to Messaging Box
+  </a>
+  
+  <form action="{{ url_for('messages.delete', message_id=message.id) }}" method="POST" onsubmit="return confirm('Delete message permanently?');">
+    <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger-color); border-color: var(--border-color); background: none;">
+      <i class="fa fa-trash"></i> Delete Message
+    </button>
+  </form>
+</div>
+
+<div class="card" style="max-width: 800px;">
+  <!-- Message Header Info -->
+  <div class="card-header" style="background-color: var(--bg-light); border-bottom: 1px solid var(--border-color); padding: 1.5rem;">
+    <h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary-color);">{{ message.subject }}</h2>
+    
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; font-size: 0.95rem;">
+      <div>
+        <p style="margin-bottom: 0.25rem;">
+          From: <strong>{{ message.sender.name }}</strong> 
+          <span style="color: var(--secondary-color);">({{ message.sender.email }})</span>
+        </p>
+        <p>
+          To: <strong>{{ message.recipient.name }}</strong>
+          <span style="color: var(--secondary-color);">({{ message.recipient.email }})</span>
+        </p>
+      </div>
+      <div style="text-align: right; color: var(--secondary-color);">
+        <p>{{ message.created_at.strftime('%Y-%m-%d @ %H:%M:%S') }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Message Body Content -->
+  <div class="card-body" style="padding: 2rem; font-size: 1.05rem; line-height: 1.6; min-height: 200px; white-space: pre-wrap;">{{ message.body }}</div>
+  
+  <!-- Message Footer -->
+  <div class="card-footer" style="background-color: var(--bg-light); border-top: 1px solid var(--border-color); padding: 1rem; display: flex; gap: 1rem; justify-content: flex-end;">
+    <a href="{{ url_for('messages.compose', reply_to=message.sender_id, subject='Re: ' + message.subject) }}" class="btn btn-primary btn-sm">
+      <i class="fa fa-reply"></i> Reply to Sender
+    </a>
+  </div>
+</div>
+{% endblock %}

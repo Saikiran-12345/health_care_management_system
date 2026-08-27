@@ -1,0 +1,125 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Patient Vitals{% endblock %}
+{% block page_title %}Patient Vitals Records{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <p style="color: var(--secondary-color);">Track and audit physiological vital sign logs.</p>
+  </div>
+  {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] %}
+  <a href="{{ url_for('vitals.create', patient_id=patient_id if patient_id else '') }}" class="btn btn-primary">
+    <i class="fa fa-heartbeat"></i> Log Vital Measurement
+  </a>
+  {% endif %}
+</div>
+
+<!-- Filters Toolbar -->
+<form action="{{ url_for('vitals.index') }}" method="GET" class="toolbar">
+  {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] %}
+  <div class="toolbar-group">
+    <label class="form-label">Patient</label>
+    <select name="patient_id" class="form-control">
+      <option value="">All Patients</option>
+      {% for pat in patients %}
+        <option value="{{ pat.id }}" {% if patient_id == pat.id|string %}selected{% endif %}>{{ pat.full_name }} ({{ pat.patient_code }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  
+  <div class="toolbar-group">
+    <label class="form-label">Measurement Type</label>
+    <select name="measurement_type" class="form-control">
+      <option value="">All Types</option>
+      {% for t in ['Height', 'Weight', 'Temperature', 'SystolicBP', 'DiastolicBP', 'HeartRate', 'BloodGlucose'] %}
+        <option value="{{ t }}" {% if measurement_type == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+    {% if patient_id %}
+    <a href="{{ url_for('vitals.trends', patient_id=patient_id|int) }}" class="btn btn-primary" style="background-color: var(--success-color);">
+      <i class="fa fa-chart-line"></i> View Trends
+    </a>
+    {% endif %}
+  </div>
+</form>
+
+<!-- Table of Vitals -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Patient</th>
+            <th>Measurement Type</th>
+            <th>Value</th>
+            <th>Unit</th>
+            <th>Status Range</th>
+            <th>Logged By</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in pagination.items %}
+          <tr>
+            <td>
+              <strong>{{ r.recorded_date.strftime('%Y-%m-%d %H:%M') }}</strong>
+            </td>
+            <td>
+              <a href="{{ url_for('patients.detail', patient_id=r.patient_id) }}" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">
+                {{ r.patient.full_name }}
+              </a><br>
+              <small style="color: var(--secondary-color);">Code: {{ r.patient.patient_code }}</small>
+            </td>
+            <td>{{ r.measurement_type }}</td>
+            <td><strong>{{ r.value }}</strong></td>
+            <td><code>{{ r.unit }}</code></td>
+            <td>
+              <span class="badge badge-{{ 'active' if r.status == 'Normal' else 'danger' }}">{{ r.status }}</span>
+            </td>
+            <td>{{ r.recorded_by.name }}</td>
+            <td>{{ r.notes or '' }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No vital records found matching the criteria.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('vitals.index', page=pagination.prev_num, patient_id=patient_id, measurement_type=measurement_type) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('vitals.index', page=page_num, patient_id=patient_id, measurement_type=measurement_type) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('vitals.index', page=pagination.next_num, patient_id=patient_id, measurement_type=measurement_type) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Vitals Trends - {{ patient.full_name }}{% endblock %}
+{% block page_title %}Patient Vitals Trends{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+  <a href="{{ url_for('patients.detail', patient_id=patient.id) }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Back to Patient Medical Chart
+  </a>
+  
+  <div style="display: flex; align-items: center; gap: 0.75rem;">
+    <label for="chart-type-selector" style="font-weight: 500; font-size: 0.9rem; color: var(--secondary-color);">Select Measurement:</label>
+    <select id="chart-type-selector" class="form-control" style="width: 180px; padding: 0.25rem 0.5rem; font-size: 0.9rem;">
+      <option value="Weight" selected>Weight (kg)</option>
+      <option value="Temperature">Body Temp (°C)</option>
+      <option value="HeartRate">Heart Rate (bpm)</option>
+      <option value="BloodGlucose">Blood Glucose (mg/dL)</option>
+      <option value="SystolicBP">BP - Systolic (mmHg)</option>
+      <option value="DiastolicBP">BP - Diastolic (mmHg)</option>
+    </select>
+  </div>
+</div>
+
+<!-- Vital Trend Chart Canvas Wrapper -->
+<div class="card" style="margin-bottom: 1.5rem;">
+  <div class="card-header">
+    <span class="card-title">Vitals Chart Dashboard - {{ patient.full_name }} ({{ patient.patient_code }})</span>
+  </div>
+  <div class="card-body" style="text-align: center;">
+    <div style="max-width: 800px; margin: 0 auto; padding: 1rem;">
+      <canvas id="vitalsTrendCanvas" data-patient-id="{{ patient.id }}" data-measurement-type="Weight" width="750" height="350" style="width: 100%; max-height: 350px; background-color: #fff;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Detailed Stats Summary Panels -->
+<div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+  <!-- Mean Value -->
+  <div class="kpi-card" style="padding: 1.25rem;">
+    <div class="kpi-details">
+      <h3>Mean Reading</h3>
+      <div id="stat-mean-value" class="kpi-value" style="font-size: 1.5rem;">--</div>
+      <small style="color: var(--secondary-color);">Mathematical average</small>
+    </div>
+    <i class="fa fa-calculator" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+  </div>
+  
+  <!-- Standard Deviation -->
+  <div class="kpi-card" style="padding: 1.25rem;">
+    <div class="kpi-details">
+      <h3>Standard Deviation</h3>
+      <div id="stat-std-value" class="kpi-value" style="font-size: 1.5rem;">--</div>
+      <small style="color: var(--secondary-color);">Measurement variance</small>
+    </div>
+    <i class="fa fa-square-root-alt" style="color: var(--secondary-color); font-size: 1.2rem;"></i>
+  </div>
+  
+  <!-- Percent Change -->
+  <div class="kpi-card" style="padding: 1.25rem;">
+    <div class="kpi-details">
+      <h3>Reading Diff</h3>
+      <div id="stat-diff-value" class="kpi-value" style="font-size: 1.5rem;">--</div>
+      <small style="color: var(--secondary-color);">Change since previous</small>
+    </div>
+    <i class="fa fa-percent" style="color: var(--success-color); font-size: 1.2rem;"></i>
+  </div>
+  
+  <!-- Trend direction -->
+  <div class="kpi-card" style="padding: 1.25rem;">
+    <div class="kpi-details">
+      <h3>Trend Direction</h3>
+      <div id="stat-trend-value" class="kpi-value" style="font-size: 1.5rem; color: var(--primary-color);">Stable</div>
+      <small style="color: var(--secondary-color);">Calculated trajectory</small>
+    </div>
+    <i id="stat-trend-icon" class="fa fa-right-left" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Listen for type change dropdown to redraw the canvas
+  const selector = document.getElementById("chart-type-selector");
+  if (selector) {
+    selector.addEventListener("change", (e) => {
+      const canvas = document.getElementById("vitalsTrendCanvas");
+      if (canvas) {
+        canvas.dataset.measurementType = e.target.value;
+        
+        // Redraw
+        setupVitalsChartRenderer();
+        
+        // Refresh summary metrics
+        updateMetricsSummary(canvas.dataset.patientId, e.target.value);
+      }
+    });
+    
+    // Initial run
+    const canvas = document.getElementById("vitalsTrendCanvas");
+    if (canvas) {
+      updateMetricsSummary(canvas.dataset.patientId, selector.value);
+    }
+  }
+});
+
+function updateMetricsSummary(patientId, type) {
+  fetch(`/vitals/patient/${patientId}/trends/json?type=${type}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.error || data.count === 0) {
+        document.getElementById("stat-mean-value").textContent = "--";
+        document.getElementById("stat-std-value").textContent = "--";
+        document.getElementById("stat-diff-value").textContent = "--";
+        document.getElementById("stat-trend-value").textContent = "N/A";
+        return;
+      }
+      
+      document.getElementById("stat-mean-value").textContent = data.mean.toFixed(1);
+      document.getElementById("stat-std-value").textContent = data.std_dev.toFixed(1);
+      
+      const diffVal = data.percent_change;
+      const diffEl = document.getElementById("stat-diff-value");
+      diffEl.textContent = `${diffVal > 0 ? '+' : ''}${diffVal.toFixed(1)}%`;
+      if (diffVal > 0) {
+        diffEl.style.color = "var(--danger-color)"; // Upward (important to monitor BP/Weight etc)
+      } else if (diffVal < 0) {
+        diffEl.style.color = "var(--success-color)";
+      } else {
+        diffEl.style.color = "var(--text-dark)";
+      }
+      
+      const trendEl = document.getElementById("stat-trend-value");
+      const iconEl = document.getElementById("stat-trend-icon");
+      
+      trendEl.textContent = data.trend_direction;
+      iconEl.className = "fa"; // reset
+      
+      if (data.trend_direction === "Increasing") {
+        trendEl.style.color = "var(--danger-color)";
+        iconEl.classList.add("fa-arrow-trend-up");
+        iconEl.style.color = "var(--danger-color)";
+      } else if (data.trend_direction === "Decreasing") {
+        trendEl.style.color = "var(--success-color)";
+        iconEl.classList.add("fa-arrow-trend-down");
+        iconEl.style.color = "var(--success-color)";
+      } else {
+        trendEl.style.color = "var(--primary-color)";
+        iconEl.classList.add("fa-right-left");
+        iconEl.style.color = "var(--primary-color)";
+      }
+    });
+}
+</script>
+{% endblock %}

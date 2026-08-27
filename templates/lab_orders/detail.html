@@ -1,0 +1,103 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Lab Report #{{ order.id }}{% endblock %}
+{% block page_title %}Lab Report Details{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+  <a href="{{ url_for('lab_orders.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Back to Lab Orders Ledger
+  </a>
+  
+  {% if current_user_role in ['Administrator', 'Doctor'] and order.status != 'Cancelled' %}
+  <a href="{{ url_for('lab_orders.add_result', order_id=order.id) }}" class="btn btn-primary btn-sm">
+    <i class="fa fa-plus"></i> Add Lab Result Parameter
+  </a>
+  {% endif %}
+</div>
+
+<!-- Safety Notice Boundary -->
+<div style="background-color: #f8f9fa; border-left: 4px solid var(--primary-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: #495057; display: flex; align-items: center; gap: 0.75rem;">
+  <i class="fa fa-info-circle" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+  <span>
+    <strong>EHR Safety Boundary Compliance:</strong> Laboratory parameters listed below are parsed from clinical tests or logged manually. Normal reference ranges represent standard diagnostic indicators. This platform does not diagnose medical status or prescribe clinical courses.
+  </span>
+</div>
+
+<div class="card">
+  <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <span class="card-title">Laboratory Test Report: {{ order.test_name }} (#{{ order.id }})</span>
+    <span class="badge badge-{{ 'success' if order.status == 'Completed' else 'warning' }}">{{ order.status }}</span>
+  </div>
+  <div class="card-body">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+      <div>
+        <h4 style="color: var(--secondary-color); font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase;">Ordering Physician</h4>
+        <p style="font-size: 1.1rem; font-weight: bold;">Dr. {{ order.doctor.name }}</p>
+        <p style="color: var(--secondary-color); font-size: 0.9rem;">Specialization: {{ order.doctor.specialization }} | License: {{ order.doctor.license_reference }}</p>
+      </div>
+      <div>
+        <h4 style="color: var(--secondary-color); font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase;">Patient Demographics</h4>
+        <p style="font-size: 1.1rem; font-weight: bold;">
+          <a href="{{ url_for('patients.detail', patient_id=order.patient_id) }}" style="text-decoration: none; color: var(--primary-color);">
+            {{ order.patient.full_name }}
+          </a>
+        </p>
+        <p style="color: var(--secondary-color); font-size: 0.9rem;">Patient Code: {{ order.patient.patient_code }} | Age: {{ order.patient.age }} yrs</p>
+      </div>
+    </div>
+    
+    <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem;">
+      <p><strong>Order Priority:</strong> {{ order.priority }}</p>
+      {% if order.instructions %}
+        <p style="margin-top: 0.5rem;"><strong>Special Instructions:</strong> {{ order.instructions }}</p>
+      {% endif %}
+    </div>
+    
+    <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">
+      Laboratory Test Parameters Findings
+    </h3>
+    
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Analyte Parameter</th>
+            <th>Value Finding</th>
+            <th>Units</th>
+            <th>Reference Standard Range</th>
+            <th>Status Flag</th>
+            <th>Remarks / Comments</th>
+            <th>Analyzed Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in order.results %}
+          <tr class="{% if r.is_abnormal %}table-danger-row{% endif %}" style="{% if r.is_abnormal %}background-color: #fff0f1;{% endif %}">
+            <td><strong>{{ r.parameter_name }}</strong></td>
+            <td><strong>{{ r.value }}</strong></td>
+            <td><code>{{ r.unit }}</code></td>
+            <td>{{ r.reference_range or 'Not Specified' }}</td>
+            <td>
+              {% if r.is_abnormal %}
+                <span class="badge badge-danger" style="background-color: var(--danger-color); color: #fff;">ABNORMAL</span>
+              {% else %}
+                <span class="badge badge-active" style="background-color: var(--success-color); color: #fff;">NORMAL</span>
+              {% endif %}
+            </td>
+            <td>{{ r.remarks or '' }}</td>
+            <td>{{ r.analyzed_date.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="7" style="text-align: center; color: var(--secondary-color); padding: 2rem;">
+              No findings parameters logged yet for this lab order report.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

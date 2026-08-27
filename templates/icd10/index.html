@@ -1,0 +1,102 @@
+{% extends 'base/base.html' %}
+
+{% block title %}ICD-10 Diagnostics Directory{% endblock %}
+{% block page_title %}ICD-10-CM Coding Directory{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <p style="color: var(--secondary-color);">Search and look up standard clinical diagnostic classification codes.</p>
+  </div>
+  {% if current_user_role == 'Administrator' %}
+  <a href="{{ url_for('icd10.create') }}" class="btn btn-primary">
+    <i class="fa fa-plus"></i> Add Diagnostic Code
+  </a>
+  {% endif %}
+</div>
+
+<!-- Search/Filter Toolbar -->
+<form action="{{ url_for('icd10.index') }}" method="GET" class="toolbar">
+  <div class="toolbar-group" style="flex-grow: 2;">
+    <label class="form-label">Search Keyword</label>
+    <input type="text" name="query" class="form-control" placeholder="Search code, description, clinical category..." value="{{ query }}">
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Clinical Category</label>
+    <select name="category" class="form-control">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if category == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<!-- Table Results -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width: 150px;">ICD-10 Code</th>
+            <th>Diagnostic Description</th>
+            <th>Clinical Category</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in pagination.items %}
+          <tr>
+            <td>
+              <span class="badge badge-active" style="font-family: monospace; font-size: 0.9rem; padding: 0.35rem 0.75rem;">{{ item.code }}</span>
+            </td>
+            <td>
+              <strong>{{ item.description }}</strong>
+            </td>
+            <td>{{ item.category }}</td>
+            <td>
+              <span class="badge badge-{{ 'active' if item.status == 'Active' else 'danger' }}">{{ item.status }}</span>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="4" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No diagnostic codes found matching search terms.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('icd10.index', page=pagination.prev_num, query=query, category=category) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('icd10.index', page=page_num, query=query, category=category) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('icd10.index', page=pagination.next_num, query=query, category=category) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %} - {{ app_name }}</title>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  {% block styles %}{% endblock %}
+</head>
+<body class="{% if session.get('user_settings') %}{{ session.get('user_settings').get('theme', 'light') }}{% endif %}">
+  
+  <div class="app-container">
+    <!-- Sidebar Left Navigation -->
+    {% if session.get('user_id') %}
+      {% include 'base/sidebar.html' %}
+    {% endif %}
+    
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Top Navbar Header -->
+      {% if session.get('user_id') %}
+      <header class="header-nav">
+        <div class="header-left">
+          <button id="menu-toggle-btn" class="menu-toggle-btn">
+            <i class="fa fa-bars"></i>
+          </button>
+          <h2 class="page-title-label">{% block page_title %}{{ app_name }}{% endblock %}</h2>
+        </div>
+        <div class="header-right">
+          <!-- Notification Bell Indicator -->
+          <a href="{{ url_for('settings.index') }}" style="color: var(--secondary-color); position: relative; text-decoration: none;">
+            <i class="fa fa-bell" style="font-size: 1.2rem;"></i>
+            {% if unread_notifications_count > 0 %}
+              <span style="position: absolute; top: -5px; right: -8px; background-color: var(--danger-color); color: #fff; font-size: 0.65rem; padding: 2px 5px; border-radius: 50%; font-weight: bold;">
+                {{ unread_notifications_count }}
+              </span>
+            {% endif %}
+          </a>
+          
+          <!-- User Info Menu -->
+          <a href="{{ url_for('auth.profile') }}" class="user-profile-menu">
+            <div class="user-avatar">
+              {{ current_user_name[0] | upper if current_user_name else 'U' }}
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <strong style="font-size: 0.85rem;">{{ current_user_name }}</strong>
+              <small style="font-size: 0.7rem; color: var(--secondary-color); text-transform: uppercase;">{{ current_user_role }}</small>
+            </div>
+          </a>
+        </div>
+      </header>
+      {% endif %}
+      
+      <!-- Content Container -->
+      <main class="content-body">
+        <!-- Flash Message Alerts -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="alerts-container">
+              {% for category, msg in messages %}
+                <div class="alert alert-{{ category if category != 'error' else 'danger' }}">
+                  <span>{{ msg }}</span>
+                  <button class="alert-close">&times;</button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        
+        <!-- Nested Content Blocks -->
+        {% block content %}{% endblock %}
+      </main>
+      
+    </div>
+  </div>
+  
+  <!-- JavaScript Assets -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

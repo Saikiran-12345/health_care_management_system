@@ -1,0 +1,91 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Log Vitals{% endblock %}
+{% block page_title %}Log Patient Vital Signs{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{% if mapped_patient %}{{ url_for('patients.detail', patient_id=mapped_patient.id) }}{% else %}{{ url_for('vitals.index') }}{% endif %}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Vital Measurement Log Form</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('vitals.create', patient_id=mapped_patient.id if mapped_patient else '') }}" method="POST">
+      
+      <!-- Patient selector -->
+      <div class="form-group">
+        <label for="patient_id" class="form-label">Patient Chart *</label>
+        {% if mapped_patient %}
+          <input type="hidden" name="patient_id" value="{{ mapped_patient.id }}">
+          <input type="text" class="form-control" value="{{ mapped_patient.full_name }} ({{ mapped_patient.patient_code }})" disabled>
+        {% else %}
+          <select id="patient_id" name="patient_id" class="form-control" required>
+            <option value="">Select Patient</option>
+            {% for pat in patients %}
+              <option value="{{ pat.id }}">{{ pat.full_name }} ({{ pat.patient_code }})</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      </div>
+      
+      <!-- Measurement type -->
+      <div class="form-group">
+        <label for="measurement_type" class="form-label">Measurement Category *</label>
+        <select id="measurement_type" name="measurement_type" class="form-control" onchange="updateUnitHint()" required>
+          <option value="">Select Category</option>
+          <option value="Height">Height (cm)</option>
+          <option value="Weight">Weight (kg)</option>
+          <option value="Temperature">Body Temp (°C)</option>
+          <option value="SystolicBP">Blood Pressure - Systolic (mmHg)</option>
+          <option value="DiastolicBP">Blood Pressure - Diastolic (mmHg)</option>
+          <option value="HeartRate">Heart Rate / Pulse (bpm)</option>
+          <option value="BloodGlucose">Blood Glucose (mg/dL)</option>
+        </select>
+      </div>
+      
+      <!-- Measurement Value -->
+      <div class="form-group">
+        <label for="value" class="form-label">Measured Value * <span id="unit-hint-span" style="color: var(--secondary-color); font-weight: normal; font-size: 0.85rem;"></span></label>
+        <input type="number" step="0.1" id="value" name="value" class="form-control" placeholder="0.0" required>
+      </div>
+      
+      <!-- Notes -->
+      <div class="form-group">
+        <label for="notes" class="form-label">Notes (Optional)</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Additional details (e.g. Fasting state, after exercise)"></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-save"></i> Save Vital Entry
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function updateUnitHint() {
+  const select = document.getElementById("measurement_type");
+  const hint = document.getElementById("unit-hint-span");
+  
+  const units = {
+    "Height": "(in cm)",
+    "Weight": "(in kg)",
+    "Temperature": "(in °C)",
+    "SystolicBP": "(in mmHg)",
+    "DiastolicBP": "(in mmHg)",
+    "HeartRate": "(in bpm)",
+    "BloodGlucose": "(in mg/dL)"
+  };
+  
+  const selectedType = select.value;
+  hint.textContent = units[selectedType] || "";
+}
+</script>
+{% endblock %}

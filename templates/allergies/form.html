@@ -1,0 +1,73 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if allergy %}Edit Allergy Record{% else %}Log Allergy{% endif %}{% endblock %}
+{% block page_title %}{% if allergy %}Edit Patient Allergy{% else %}Log Patient Allergy{% endif %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('patients.detail', patient_id=patient.id) }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return to Chart
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Allergy Details - {{ patient.full_name }} ({{ patient.patient_code }})</span>
+  </div>
+  <div class="card-body">
+    <form action="{% if allergy %}{{ url_for('allergies.edit', allergy_id=allergy.id) }}{% else %}{{ url_for('allergies.create', patient_id=patient.id) }}{% endif %}" method="POST">
+      
+      <div class="form-group">
+        <label for="allergy_type" class="form-label">Allergen Category *</label>
+        <select id="allergy_type" name="allergy_type" class="form-control" {% if allergy %}disabled{% endif %} required>
+          <option value="">Select Category</option>
+          <option value="Drug" {% if allergy and allergy.allergy_type == 'Drug' %}selected{% endif %}>Drug Hypersensitivity (e.g. Penicillin)</option>
+          <option value="Food" {% if allergy and allergy.allergy_type == 'Food' %}selected{% endif %}>Food Allergy (e.g. Peanuts, Shellfish)</option>
+          <option value="Environmental" {% if allergy and allergy.allergy_type == 'Environmental' %}selected{% endif %}>Environmental Allergen (e.g. Latex, Pollen)</option>
+          <option value="Other" {% if allergy and allergy.allergy_type == 'Other' %}selected{% endif %}>Other Allergen</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="substance" class="form-label">Allergen Substance *</label>
+        <input type="text" id="substance" name="substance" class="form-control" value="{{ allergy.substance if allergy else '' }}" {% if allergy %}disabled{% endif %} required placeholder="e.g. Penicillin, Peanuts, Latex">
+        {% if allergy %}
+          <small style="color: var(--secondary-color);">Substance values are locked after entry.</small>
+        {% endif %}
+      </div>
+      
+      <div class="form-group">
+        <label for="severity" class="form-label">Allergy Severity Level *</label>
+        <select id="severity" name="severity" class="form-control" required>
+          <option value="">Select Severity</option>
+          <option value="Mild" {% if allergy and allergy.severity == 'Mild' %}selected{% endif %}>Mild (Minor rash, itching)</option>
+          <option value="Moderate" {% if allergy and allergy.severity == 'Moderate' %}selected{% endif %}>Moderate (Hives, mild swelling)</option>
+          <option value="Severe" {% if allergy and allergy.severity == 'Severe' %}selected{% endif %}>Severe (Difficulty breathing, severe swelling)</option>
+          <option value="Life-Threatening" {% if allergy and allergy.severity == 'Life-Threatening' %}selected{% endif %}>Life-Threatening (Anaphylaxis risk)</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="reaction_details" class="form-label">Symptom Reactions Details</label>
+        <textarea id="reaction_details" name="reaction_details" class="form-control" rows="3" placeholder="Describe symptoms (e.g. skin rash, swelling, throat constriction)...">{{ allergy.reaction_details if allergy else '' }}</textarea>
+      </div>
+      
+      {% if allergy %}
+      <div class="form-group">
+        <label for="status" class="form-label">Record Status</label>
+        <select id="status" name="status" class="form-control">
+          <option value="Active" {% if allergy.status == 'Active' %}selected{% endif %}>Active</option>
+          <option value="Inactive" {% if allergy.status == 'Inactive' %}selected{% endif %}>Inactive (Resolved)</option>
+        </select>
+      </div>
+      {% endif %}
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-save"></i> Save Allergy Log
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

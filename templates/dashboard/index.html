@@ -1,0 +1,192 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}CareFlow Summary Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Scorecard Row -->
+<div class="card-grid">
+  <!-- Patients Card -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Total Patients</h3>
+      <div class="kpi-value">{{ total_patients }}</div>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-user-injured"></i>
+    </div>
+  </div>
+  
+  <!-- Doctors Card -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Medical Staff</h3>
+      <div class="kpi-value">{{ total_doctors }}</div>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-user-md"></i>
+    </div>
+  </div>
+  
+  <!-- Today's Appointments -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Today's Visits</h3>
+      <div class="kpi-value">{{ today_appts }}</div>
+      <small style="color: var(--secondary-color);">{{ pending_appts }} total pending</small>
+    </div>
+    <div class="kpi-icon kpi-green">
+      <i class="fa fa-calendar-check"></i>
+    </div>
+  </div>
+  
+  <!-- Data Quality -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Data Quality Score</h3>
+      <div class="kpi-value">{{ avg_dq_score }}%</div>
+      <small style="color: var(--secondary-color);">Avg from completed runs</small>
+    </div>
+    <div class="kpi-icon kpi-yellow">
+      <i class="fa fa-gauge-high"></i>
+    </div>
+  </div>
+</div>
+
+<div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: 2rem;">
+  <!-- Health Records -->
+  <div class="kpi-card" style="padding: 1rem 1.25rem;">
+    <div class="kpi-details">
+      <h3 style="font-size: 0.75rem;">Clinical Consults</h3>
+      <div class="kpi-value" style="font-size: 1.5rem;">{{ total_health_records }}</div>
+    </div>
+    <i class="fa fa-file-medical" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+  </div>
+  
+  <!-- Prescriptions -->
+  <div class="kpi-card" style="padding: 1rem 1.25rem;">
+    <div class="kpi-details">
+      <h3 style="font-size: 0.75rem;">Active Rx Scripts</h3>
+      <div class="kpi-value" style="font-size: 1.5rem;">{{ active_prescriptions }}</div>
+    </div>
+    <i class="fa fa-prescription" style="color: var(--success-color); font-size: 1.2rem;"></i>
+  </div>
+  
+  <!-- Pipeline Runs -->
+  <div class="kpi-card" style="padding: 1rem 1.25rem;">
+    <div class="kpi-details">
+      <h3 style="font-size: 0.75rem;">Total Pipeline Runs</h3>
+      <div class="kpi-value" style="font-size: 1.5rem;">{{ total_runs }}</div>
+    </div>
+    <i class="fa fa-network-wired" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+  </div>
+  
+  <!-- Pipeline Success -->
+  <div class="kpi-card" style="padding: 1rem 1.25rem;">
+    <div class="kpi-details">
+      <h3 style="font-size: 0.75rem;">Pipeline Success</h3>
+      <div class="kpi-value" style="font-size: 1.5rem;">{{ pipeline_success_rate }}%</div>
+    </div>
+    <i class="fa fa-check-circle" style="color: var(--success-color); font-size: 1.2rem;"></i>
+  </div>
+</div>
+
+<!-- Main Details Layout Rows -->
+<div class="dashboard-row">
+  <!-- Left Side: Recent Appointments -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Recent Appointment Bookings</span>
+      <a href="{{ url_for('appointments.index') }}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    <div class="card-body">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Reason</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for app in recent_appointments %}
+            <tr>
+              <td>
+                <a href="{{ url_for('patients.detail', patient_id=app.patient_id) }}" style="text-decoration: none; color: var(--primary-color); font-weight: 500;">
+                  {{ app.patient.full_name }}
+                </a>
+              </td>
+              <td>Dr. {{ app.doctor.name }}</td>
+              <td>{{ app.appointment_date.strftime('%Y-%m-%d') }}</td>
+              <td>{{ app.time_slot }}</td>
+              <td>{{ app.reason }}</td>
+              <td>
+                <span class="badge badge-{{ app.status.lower() }}">{{ app.status }}</span>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--secondary-color); padding: 2rem;">
+                No recent appointments scheduled.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Right Side: Recent Pipeline Executions -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Recent Pipeline Runs</span>
+      {% if current_user_role == 'Administrator' %}
+        <a href="{{ url_for('pipelines.runs_list') }}" class="btn btn-secondary btn-sm">View All</a>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Pipeline</th>
+              <th>Records</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for run in recent_runs %}
+            <tr>
+              <td>
+                {% if current_user_role == 'Administrator' %}
+                  <a href="{{ url_for('pipelines.run_details', run_id=run.id) }}" style="text-decoration: none; color: var(--primary-color);">
+                    {{ run.pipeline.name.split(' ')[0] }}
+                  </a>
+                {% else %}
+                  {{ run.pipeline.name.split(' ')[0] }}
+                {% endif %}
+              </td>
+              <td>{{ run.records_processed }}</td>
+              <td>
+                <span class="badge badge-{{ run.status.lower() }}">{{ run.status }}</span>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="3" style="text-align: center; color: var(--secondary-color); padding: 2rem;">
+                No pipeline runs recorded.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

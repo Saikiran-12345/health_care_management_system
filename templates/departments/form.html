@@ -1,0 +1,53 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if department %}Edit Department{% else %}Add Department{% endif %}{% endblock %}
+{% block page_title %}{% if department %}Edit Clinical Department{% else %}Add Clinical Department{% endif %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('departments.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Department Specifications</span>
+  </div>
+  <div class="card-body">
+    <form action="{% if department %}{{ url_for('departments.edit', department_id=department.id) }}{% else %}{{ url_for('departments.create') }}{% endif %}" method="POST">
+      
+      <div class="form-group">
+        <label for="name" class="form-label">Department Name *</label>
+        <input type="text" id="name" name="name" class="form-control" value="{{ department.name if department else '' }}" required placeholder="e.g. General Medicine, Cardiology">
+      </div>
+      
+      <div class="form-group">
+        <label for="code" class="form-label">Department Code *</label>
+        <input type="text" id="code" name="code" class="form-control" value="{{ department.code if department else '' }}" required placeholder="e.g. CARD, GEN, PEDI" style="text-transform: uppercase;">
+      </div>
+      
+      <div class="form-group">
+        <label for="description" class="form-label">Description</label>
+        <textarea id="description" name="description" class="form-control" rows="4" placeholder="Brief outline of services, locations, etc.">{{ department.description if department else '' }}</textarea>
+      </div>
+      
+      {% if department and current_user_role == 'Administrator' %}
+      <div class="form-group">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-control">
+          <option value="Active" {% if department.status == 'Active' %}selected{% endif %}>Active</option>
+          <option value="Inactive" {% if department.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+      {% endif %}
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-save"></i> Save Department
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

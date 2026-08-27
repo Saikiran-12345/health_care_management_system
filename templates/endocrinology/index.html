@@ -1,0 +1,85 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Diabetic Registry{% endblock %}
+{% block page_title %}Diabetic & Glycemic Surveillance Registry{% endblock %}
+
+{% block content %}
+<div class="card-grid" style="margin-bottom: 2rem;">
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Patients Monitored</h3>
+      <div class="kpi-value">{{ stats.surveillance_count }}</div>
+      <small style="color: var(--secondary-color);">Glycemic surveillance list</small>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-stethoscope"></i>
+    </div>
+  </div>
+  
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Average Blood Glucose</h3>
+      <div class="kpi-value">{{ stats.overall_glucose_avg }} mg/dL</div>
+      <small style="color: var(--secondary-color);">Fasting normal < 100</small>
+    </div>
+    <div class="kpi-icon kpi-yellow">
+      <i class="fa fa-pills"></i>
+    </div>
+  </div>
+  
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Peak Blood Glucose</h3>
+      <div class="kpi-value">{{ stats.max_recorded_glucose }} mg/dL</div>
+      <small style="color: var(--secondary-color);">Max historical record</small>
+    </div>
+    <div class="kpi-icon kpi-danger">
+      <i class="fa fa-chart-line"></i>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Metabolic Surveillance Board</span>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Patient Code</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Status</th>
+            <th style="text-align: right;">Clinical Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pat in patients %}
+          <tr>
+            <td><code>{{ pat.patient_code }}</code></td>
+            <td><strong>{{ pat.full_name }}</strong></td>
+            <td>{{ pat.gender }}</td>
+            <td>{{ pat.age }} yrs</td>
+            <td><span class="badge badge-active">Monitored</span></td>
+            <td style="text-align: right;">
+              <a href="{{ url_for('endocrinology.evaluate', patient_id=pat.id) }}" class="btn btn-primary btn-sm">
+                <i class="fa fa-chart-line"></i> Glycemic Control
+              </a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No patients registered under diabetic surveillance.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,398 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Patient Chart - {{ patient.full_name }}{% endblock %}
+{% block page_title %}Patient Medical Chart{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('patients.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Back to Patient Directory
+  </a>
+</div>
+
+<div class="detail-grid">
+  <!-- Left Side: Demographics Card -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Patient Info Summary</span>
+        <span class="badge badge-{{ 'active' if patient.status == 'Active' else 'danger' }}">{{ patient.status }}</span>
+      </div>
+      <div class="card-body">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <div class="user-avatar" style="width: 64px; height: 64px; font-size: 1.8rem; margin: 0 auto 0.5rem;">
+            {{ patient.first_name[0] | upper }}{{ patient.last_name[0] | upper }}
+          </div>
+          <h2 style="font-size: 1.25rem;">{{ patient.full_name }}</h2>
+          <small style="color: var(--secondary-color); font-weight: bold;">Code: {{ patient.patient_code }}</small>
+        </div>
+        
+        <ul class="info-list" style="margin-bottom: 1.5rem;">
+          <li>
+            <span>Date of Birth</span>
+            <span>{{ patient.dob.strftime('%Y-%m-%d') }} (Age: {{ patient.age }})</span>
+          </li>
+          <li>
+            <span>Gender</span>
+            <span>{{ patient.gender }}</span>
+          </li>
+          <li>
+            <span>Phone</span>
+            <span>{{ patient.phone }}</span>
+          </li>
+          <li>
+            <span>Email</span>
+            <span>{{ patient.email or 'Not Provided' }}</span>
+          </li>
+          <li>
+            <span>Blood Group</span>
+            <span><strong>{{ patient.blood_group or 'Not Checked' }}</strong></span>
+          </li>
+          <li>
+            <span>Home Address</span>
+            <span>{{ patient.address or 'N/A' }}</span>
+          </li>
+        </ul>
+        
+        <h3 style="font-size: 0.9rem; text-transform: uppercase; color: var(--secondary-color); border-top: 1px solid var(--border-color); padding-top: 1rem; margin-bottom: 0.5rem;">
+          Emergency Contact
+        </h3>
+        <ul class="info-list" style="margin-bottom: 1.5rem;">
+          <li>
+            <span>Contact Name</span>
+            <span>{{ patient.emergency_contact_name or 'N/A' }}</span>
+          </li>
+          <li>
+            <span>Relationship</span>
+            <span>{{ patient.emergency_contact_relationship or 'N/A' }}</span>
+          </li>
+          <li>
+            <span>Contact Phone</span>
+            <span>{{ patient.emergency_contact_phone or 'N/A' }}</span>
+          </li>
+        </ul>
+        
+        <!-- Profile Action Controls -->
+        {% if current_user_role in ['Administrator', 'Receptionist', 'Doctor'] %}
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+          <a href="{{ url_for('patients.edit', patient_id=patient.id) }}" class="btn btn-secondary" style="width: 100%;">
+            <i class="fa fa-edit"></i> Edit Demographics
+          </a>
+          
+          {% if current_user_role in ['Administrator', 'Receptionist'] %}
+            {% if patient.status == 'Active' %}
+            <form action="{{ url_for('patients.deactivate', patient_id=patient.id) }}" method="POST" onsubmit="return confirm('Deactivate patient profile?');">
+              <button type="submit" class="btn btn-danger" style="width: 100%;">
+                <i class="fa fa-ban"></i> Deactivate Profile
+              </button>
+            </form>
+            {% else %}
+            <form action="{{ url_for('patients.activate', patient_id=patient.id) }}" method="POST">
+              <button type="submit" class="btn btn-success" style="width: 100%;">
+                <i class="fa fa-check"></i> Activate Profile
+              </button>
+            </form>
+            {% endif %}
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Allergies Card -->
+    <div class="card" style="margin-top: 1rem;">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="card-title">Allergies & Alerts</span>
+        {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] and patient.status == 'Active' %}
+        <a href="{{ url_for('allergies.create', patient_id=patient.id) }}" style="font-size: 0.85rem; text-decoration: none; color: var(--primary-color);">
+          <i class="fa fa-plus"></i> Add
+        </a>
+        {% endif %}
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          {% for allergy in patient.allergies %}
+          {% if allergy.status == 'Active' %}
+          <li style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <strong style="color: var(--danger-color);">{{ allergy.substance }}</strong> <br>
+              <small style="color: var(--secondary-color);">Category: {{ allergy.allergy_type }} | Reaction: {{ allergy.reaction_details or 'None' }}</small>
+            </div>
+            <span class="badge badge-danger" style="background-color: var(--danger-color); color: #fff; font-size: 0.75rem; padding: 0.15rem 0.45rem;">
+              {{ allergy.severity }}
+            </span>
+          </li>
+          {% endif %}
+          {% else %}
+          <li style="padding: 1rem; text-align: center; color: var(--secondary-color); font-size: 0.9rem;">
+            No active allergies logged.
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Immunization Ledger Card -->
+    <div class="card" style="margin-top: 1rem;">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="card-title">Immunization Ledger</span>
+        {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] and patient.status == 'Active' %}
+        <a href="{{ url_for('immunizations.create', patient_id=patient.id) }}" style="font-size: 0.85rem; text-decoration: none; color: var(--primary-color);">
+          <i class="fa fa-plus"></i> Record
+        </a>
+        {% endif %}
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          {% for imm in patient.immunizations %}
+          <li style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <strong>{{ imm.vaccine_name }}</strong>
+              <small style="color: var(--secondary-color);">{{ imm.date_administered.strftime('%Y-%m-%d') }}</small>
+            </div>
+            <small style="color: var(--secondary-color);">Code: {{ imm.code }} | Dose: {{ imm.dosage or 'N/A' }} | Lot: {{ imm.batch_number or 'N/A' }}</small>
+          </li>
+          {% else %}
+          <li style="padding: 1rem; text-align: center; color: var(--secondary-color); font-size: 0.9rem;">
+            No vaccine records logged.
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Insurance Coverage Card -->
+    <div class="card" style="margin-top: 1rem;">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="card-title">Insurance Card Log</span>
+        {% if current_user_role in ['Administrator', 'Receptionist'] and patient.status == 'Active' %}
+        <a href="{{ url_for('insurance.create_policy', patient_id=patient.id) }}" style="font-size: 0.85rem; text-decoration: none; color: var(--primary-color);">
+          <i class="fa fa-plus"></i> Add
+        </a>
+        {% endif %}
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          {% for pol in patient.insurance_policies %}
+          {% if pol.status == 'Active' %}
+          <li style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <strong>{{ pol.provider_name }}</strong>
+              <span class="badge badge-active">{{ pol.status }}</span>
+            </div>
+            <small style="color: var(--secondary-color);">Policy: <code>{{ pol.policy_number }}</code> | Expiry: {{ pol.expiry_date.strftime('%Y-%m-%d') }}</small>
+          </li>
+          {% endif %}
+          {% else %}
+          <li style="padding: 1rem; text-align: center; color: var(--secondary-color); font-size: 0.9rem;">
+            No active insurance policies logged.
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  
+  <!-- Right Side: Vitals and Medical Timeline -->
+  <div>
+    <!-- Clinical Action Buttons Toolbar -->
+    {% if current_user_role in ['Administrator', 'Doctor', 'Receptionist'] and patient.status == 'Active' %}
+    <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+      {% if current_user_role in ['Administrator', 'Doctor'] %}
+      <a href="{{ url_for('health_records.create', patient_id=patient.id) }}" class="btn btn-primary">
+        <i class="fa fa-file-medical"></i> Log Consultation Notes
+      </a>
+      <a href="{{ url_for('prescriptions.create', patient_id=patient.id) }}" class="btn btn-primary" style="background-color: var(--success-color);">
+        <i class="fa fa-prescription"></i> Write Prescription
+      </a>
+      {% endif %}
+      <a href="{{ url_for('vitals.create', patient_id=patient.id) }}" class="btn btn-secondary">
+        <i class="fa fa-heartbeat"></i> Log Vitals
+      </a>
+      <a href="{{ url_for('vitals.trends', patient_id=patient.id) }}" class="btn btn-secondary" style="background: none; border: 1px solid var(--border-color); color: var(--text-dark);">
+        <i class="fa fa-chart-line"></i> View Trends
+      </a>
+    </div>
+    {% endif %}
+    
+    <!-- Latest Vitals Panel Card -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Latest Vital Sign Measurements</span>
+        <span style="font-size: 0.8rem; color: var(--secondary-color);">Standard bounds checking</span>
+      </div>
+      <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem;">
+          <!-- Temperature -->
+          <div style="background-color: #f8f9fa; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.75rem; text-align: center;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--secondary-color);">Body Temp</div>
+            {% if vitals_summary.get('Temperature') %}
+              <div style="font-size: 1.25rem; font-weight: bold; margin: 0.25rem 0;">
+                {{ vitals_summary.get('Temperature').value }} °C
+              </div>
+              <span class="badge badge-{{ 'active' if vitals_summary.get('Temperature').status == 'Normal' else 'danger' }}">
+                {{ vitals_summary.get('Temperature').status }}
+              </span>
+            {% else %}
+              <div style="color: var(--secondary-color); font-size: 0.9rem; padding: 0.5rem 0;">--</div>
+            {% endif %}
+          </div>
+          
+          <!-- Heart Rate -->
+          <div style="background-color: #f8f9fa; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.75rem; text-align: center;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--secondary-color);">Heart Rate</div>
+            {% if vitals_summary.get('HeartRate') %}
+              <div style="font-size: 1.25rem; font-weight: bold; margin: 0.25rem 0;">
+                {{ vitals_summary.get('HeartRate').value }} bpm
+              </div>
+              <span class="badge badge-{{ 'active' if vitals_summary.get('HeartRate').status == 'Normal' else 'danger' }}">
+                {{ vitals_summary.get('HeartRate').status }}
+              </span>
+            {% else %}
+              <div style="color: var(--secondary-color); font-size: 0.9rem; padding: 0.5rem 0;">--</div>
+            {% endif %}
+          </div>
+          
+          <!-- Blood Pressure -->
+          <div style="background-color: #f8f9fa; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.75rem; text-align: center; grid-column: span 2;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--secondary-color);">Blood Pressure</div>
+            {% if vitals_summary.get('SystolicBP') and vitals_summary.get('DiastolicBP') %}
+              <div style="font-size: 1.25rem; font-weight: bold; margin: 0.25rem 0;">
+                {{ vitals_summary.get('SystolicBP').value | int }}/{{ vitals_summary.get('DiastolicBP').value | int }} mmHg
+              </div>
+              <span class="badge badge-{{ 'active' if (vitals_summary.get('SystolicBP').status == 'Normal' and vitals_summary.get('DiastolicBP').status == 'Normal') else 'danger' }}">
+                {% if vitals_summary.get('SystolicBP').status == 'Normal' and vitals_summary.get('DiastolicBP').status == 'Normal' %}Normal{% else %}Out of Range{% endif %}
+              </span>
+            {% else %}
+              <div style="color: var(--secondary-color); font-size: 0.9rem; padding: 0.5rem 0;">--</div>
+            {% endif %}
+          </div>
+          
+          <!-- Blood Glucose -->
+          <div style="background-color: #f8f9fa; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.75rem; text-align: center;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--secondary-color);">Blood Glucose</div>
+            {% if vitals_summary.get('BloodGlucose') %}
+              <div style="font-size: 1.25rem; font-weight: bold; margin: 0.25rem 0;">
+                {{ vitals_summary.get('BloodGlucose').value | int }} mg/dL
+              </div>
+              <span class="badge badge-{{ 'active' if vitals_summary.get('BloodGlucose').status == 'Normal' else 'danger' }}">
+                {{ vitals_summary.get('BloodGlucose').status }}
+              </span>
+            {% else %}
+              <div style="color: var(--secondary-color); font-size: 0.9rem; padding: 0.5rem 0;">--</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lab Orders & Diagnostics Card -->
+    <div class="card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="card-title">Laboratory Diagnostic Orders</span>
+        {% if current_user_role in ['Administrator', 'Doctor'] and patient.status == 'Active' %}
+        <a href="{{ url_for('lab_orders.create', patient_id=patient.id) }}" class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: var(--primary-color); border-color: var(--primary-color); color: #fff;">
+          <i class="fa fa-plus"></i> Order Lab Test
+        </a>
+        {% endif %}
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-container">
+          <table class="table" style="margin-bottom: 0;">
+            <thead>
+              <tr>
+                <th>Test Name</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Date Ordered</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in patient.lab_orders %}
+              <tr>
+                <td>
+                  <strong>{{ order.test_name }}</strong><br>
+                  <small style="color: var(--secondary-color); font-family: monospace;">Code: {{ order.code }}</small>
+                </td>
+                <td>
+                  <span class="badge badge-{{ 'danger' if order.priority == 'STAT' else ('warning' if order.priority == 'Urgent' else 'active') }}">
+                    {{ order.priority }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge badge-{{ 'success' if order.status == 'Completed' else ('danger' if order.status == 'Cancelled' else 'warning') }}">
+                    {{ order.status }}
+                  </span>
+                </td>
+                <td><small>{{ order.created_at.strftime('%Y-%m-%d') }}</small></td>
+                <td style="text-align: right;">
+                  <a href="{{ url_for('lab_orders.detail', order_id=order.id) }}" style="text-decoration: none; font-weight: bold; font-size: 0.9rem; color: var(--primary-color);">
+                    View
+                  </a>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--secondary-color); padding: 1.5rem;">
+                  No laboratory orders recorded.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chronological Clinical Medical History Timeline -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Chronological Medical Timeline</span>
+        <span style="font-size: 0.8rem; color: var(--secondary-color);">Most recent events first</span>
+      </div>
+      <div class="card-body">
+        <div style="position: relative; border-left: 2px solid var(--border-color); margin-left: 1rem; padding-left: 1.5rem;">
+          {% for event in timeline %}
+          <div style="position: relative; margin-bottom: 1.5rem;">
+            <!-- Circle Dot indicator -->
+            <div style="position: absolute; left: calc(-1.5rem - 6px); top: 4px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--primary-color); background-color: #fff;"></div>
+            
+            <small style="color: var(--secondary-color); font-weight: bold; display: block; margin-bottom: 0.25rem;">
+              {{ event.date }}
+            </small>
+            
+            <div style="background-color: #f8f9fa; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.75rem 1rem;">
+              <span style="font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
+                <!-- Icon indicators based on event type -->
+                {% if event.type == 'Appointment' %}
+                  <i class="fa fa-calendar-alt" style="color: var(--primary-color);"></i>
+                {% elif event.type == 'HealthRecord' %}
+                  <i class="fa fa-file-medical" style="color: var(--primary-color);"></i>
+                {% elif event.type == 'Vital' %}
+                  <i class="fa fa-heartbeat" style="color: var(--secondary-color);"></i>
+                {% elif event.type == 'Condition' %}
+                  <i class="fa fa-notes-medical" style="color: var(--danger-color);"></i>
+                {% elif event.type == 'Prescription' %}
+                  <i class="fa fa-prescription" style="color: var(--success-color);"></i>
+                {% endif %}
+                
+                {{ event.label }}
+              </span>
+              <p style="font-size: 0.9rem; color: #495057; margin-top: 0.25rem;">
+                {{ event.detail }}
+              </p>
+            </div>
+          </div>
+          {% else %}
+          <div style="text-align: center; color: var(--secondary-color); padding: 2rem 0;">
+            No historical entries logged in this patient timeline.
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

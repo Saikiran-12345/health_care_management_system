@@ -1,0 +1,51 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Compose Message{% endblock %}
+{% block page_title %}Compose Staff Message{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('messages.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-header">
+    <span class="card-title">New Internal Message</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('messages.compose') }}" method="POST">
+      
+      {% set reply_to = request.args.get('reply_to', type=int) %}
+      {% set req_subject = request.args.get('subject', '') %}
+      
+      <div class="form-group">
+        <label for="recipient_id" class="form-label">Recipient Staff Account *</label>
+        <select id="recipient_id" name="recipient_id" class="form-control" required>
+          <option value="">Select Recipient</option>
+          {% for usr in users %}
+            <option value="{{ usr.id }}" {% if reply_to == usr.id %}selected{% endif %}>{{ usr.name }} ({{ usr.role }} - {{ usr.email }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="subject" class="form-label">Subject Title *</label>
+        <input type="text" id="subject" name="subject" class="form-control" required placeholder="Subject of correspondence" value="{{ req_subject }}">
+      </div>
+      
+      <div class="form-group">
+        <label for="body" class="form-label">Message Body *</label>
+        <textarea id="body" name="body" class="form-control" rows="8" required placeholder="Write clinical correspondence notes, coordination items, or inquiries here..."></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-paper-plane"></i> Send Message
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

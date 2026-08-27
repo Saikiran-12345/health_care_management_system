@@ -1,0 +1,103 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Messages Inbox{% endblock %}
+{% block page_title %}Internal Staff Message Center{% endblock %}
+
+{% block content %}
+<div style="display: flex; gap: 2rem;">
+  
+  <!-- Inbox Navigation Sidebar -->
+  <div style="width: 220px; flex-shrink: 0;">
+    <div style="margin-bottom: 1.5rem;">
+      <a href="{{ url_for('messages.compose') }}" class="btn btn-primary" style="width: 100%; text-align: center;">
+        <i class="fa fa-edit"></i> Compose Message
+      </a>
+    </div>
+    
+    <div class="card" style="padding: 0.5rem 0;">
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 0.25rem;">
+          <a href="{{ url_for('messages.index') }}" style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; text-decoration: none; color: {% if folder == 'inbox' %}var(--primary-color){% else %}var(--secondary-color){% endif %}; font-weight: {% if folder == 'inbox' %}bold{% else %}normal{% endif %}; background-color: {% if folder == 'inbox' %}var(--bg-light){% else %}transparent{% endif %}; border-radius: var(--border-radius);">
+            <span><i class="fa fa-inbox" style="margin-right: 0.5rem;"></i> Inbox</span>
+            {% if unread_messages_count > 0 %}
+              <span class="badge badge-danger" style="font-size: 0.8rem; padding: 0.2rem 0.5rem; background-color: var(--danger-color); color: #fff;">{{ unread_messages_count }}</span>
+            {% endif %}
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('messages.outbox') }}" style="display: flex; align-items: center; padding: 0.75rem 1.25rem; text-decoration: none; color: {% if folder == 'outbox' %}var(--primary-color){% else %}var(--secondary-color){% endif %}; font-weight: {% if folder == 'outbox' %}bold{% else %}normal{% endif %}; background-color: {% if folder == 'outbox' %}var(--bg-light){% else %}transparent{% endif %}; border-radius: var(--border-radius);">
+            <i class="fa fa-paper-plane" style="margin-right: 0.5rem;"></i> Sent Messages
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <!-- Messages List Pane -->
+  <div style="flex-grow: 1;">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">
+          {% if folder == 'inbox' %}Incoming Messages Folder{% else %}Sent Messages Outbox{% endif %}
+        </span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-container">
+          <table class="table" style="margin-bottom: 0;">
+            <thead>
+              <tr>
+                <th style="width: 200px;">{% if folder == 'inbox' %}Sender{% else %}Recipient{% endif %}</th>
+                <th>Subject Topic</th>
+                <th style="width: 150px;">Date</th>
+                <th style="width: 100px; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for msg in messages %}
+              <tr style="{% if folder == 'inbox' and msg.status == 'Unread' %}font-weight: bold; background-color: #f7f9ff;{% endif %}">
+                <td>
+                  {% if folder == 'inbox' %}
+                    <i class="fa fa-user" style="color: var(--secondary-color); margin-right: 0.35rem;"></i>
+                    {{ msg.sender.name }} <br><small style="color: var(--secondary-color); font-weight: normal;">{{ msg.sender.role }}</small>
+                  {% else %}
+                    <i class="fa fa-paper-plane" style="color: var(--secondary-color); margin-right: 0.35rem;"></i>
+                    {{ msg.recipient.name }} <br><small style="color: var(--secondary-color); font-weight: normal;">{{ msg.recipient.role }}</small>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if folder == 'inbox' and msg.status == 'Unread' %}
+                    <span class="badge badge-danger" style="background-color: var(--danger-color); color: #fff; font-size: 0.75rem; padding: 0.15rem 0.35rem; margin-right: 0.5rem; font-weight: normal;">NEW</span>
+                  {% endif %}
+                  <a href="{{ url_for('messages.detail', message_id=msg.id) }}" style="text-decoration: none; color: var(--text-color);">
+                    {{ msg.subject }}
+                  </a><br>
+                  <span style="font-size: 0.85rem; color: var(--secondary-color); font-weight: normal;">{{ msg.body | truncate(60) }}</span>
+                </td>
+                <td style="font-size: 0.85rem; color: var(--secondary-color); font-weight: normal;">
+                  {{ msg.created_at.strftime('%Y-%m-%d') }}<br>
+                  {{ msg.created_at.strftime('%H:%M') }}
+                </td>
+                <td style="text-align: right;">
+                  <form action="{{ url_for('messages.delete', message_id=msg.id) }}" method="POST" onsubmit="return confirm('Delete message permanently?');" style="display: inline-block;">
+                    <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger-color); border-color: var(--border-color); background: none; padding: 0.25rem 0.5rem;" title="Delete Message">
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+                  No messages found in this folder.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+{% endblock %}

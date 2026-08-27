@@ -1,0 +1,77 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Execute Ingestion - {{ pipeline.name }}{% endblock %}
+{% block page_title %}Execute Ingestion Pipeline{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('pipelines.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-header">
+    <span class="card-title">Run Pipeline: {{ pipeline.name }}</span>
+    <span class="badge badge-active">{{ pipeline.pipeline_type }} Format</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('pipelines.run_pipeline', pipeline_id=pipeline.id) }}" method="POST" enctype="multipart/form-data">
+      
+      <!-- Option 1: File Upload -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.25rem;">
+        Option A: Upload Data File
+      </h3>
+      
+      <div class="form-group">
+        <label for="upload_file" class="form-label">Select Ingestion File (.csv or .json)</label>
+        <input type="file" id="upload_file" name="upload_file" class="form-control">
+        <small style="color: var(--secondary-color); display: block; margin-top: 0.25rem;">
+          Make sure the columns match the specifications.
+        </small>
+      </div>
+      
+      <!-- Option 2: Textarea input -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.25rem; margin-top: 2rem;">
+        Option B: Paste Raw Text Area Payload
+      </h3>
+      
+      <div class="form-group">
+        <label for="content_type" class="form-label">Input Format</label>
+        <select id="content_type" name="content_type" class="form-control" style="width: 150px;">
+          <option value="csv" {% if pipeline.pipeline_type == 'CSV' %}selected{% endif %}>CSV Format</option>
+          <option value="json" {% if pipeline.pipeline_type == 'JSON' %}selected{% endif %}>JSON Format</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="raw_content" class="form-label">Raw Text String</label>
+        <textarea id="raw_content" name="raw_content" class="form-control" rows="8" placeholder="Paste data here... (CSV rows or JSON array list)"></textarea>
+      </div>
+      
+      <!-- Instructions/Schemas details based on pipeline name -->
+      <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1rem; font-size: 0.85rem; color: #495057; margin-top: 1.5rem;">
+        <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Ingestion Template Column Headers:</h4>
+        
+        {% if 'patient' in pipeline.name.lower() %}
+          <code>first_name, last_name, dob, gender, phone, email, address, emergency_name, emergency_phone, emergency_rel, blood_group</code>
+        {% elif 'appointment' in pipeline.name.lower() %}
+          <code>patient_code, doctor_license, appointment_date, time_slot, reason, status, notes</code>
+        {% elif 'vital' in pipeline.name.lower() %}
+          <code>patient_code, measurement_type, value, unit, recorded_date, notes</code>
+        {% elif 'health' in pipeline.name.lower() %}
+          <code>patient_code, doctor_license, visit_date, symptoms, observations, treatment_notes, follow_up_date</code>
+        {% elif 'prescription' in pipeline.name.lower() %}
+          <code>patient_code, doctor_license, date_prescribed, medicine_code, dosage, frequency, duration, instructions</code>
+        {% endif %}
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.5rem;">
+          <i class="fa fa-play"></i> Trigger Pipeline Ingestion
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

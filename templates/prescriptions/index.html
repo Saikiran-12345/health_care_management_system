@@ -1,0 +1,145 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Prescriptions Directory{% endblock %}
+{% block page_title %}Pharmacy Prescriptions{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <p style="color: var(--secondary-color);">Search and view clinical patient prescriptions.</p>
+  </div>
+  {% if current_user_role in ['Administrator', 'Doctor'] %}
+  <a href="{{ url_for('prescriptions.create') }}" class="btn btn-primary">
+    <i class="fa fa-prescription-bottle"></i> Write Prescription
+  </a>
+  {% endif %}
+</div>
+
+<!-- Filters Toolbar -->
+<form action="{{ url_for('prescriptions.index') }}" method="GET" class="toolbar">
+  <div class="toolbar-group">
+    <label class="form-label">Search Keyword</label>
+    <input type="text" name="query" class="form-control" placeholder="Search patient name, code, doctor..." value="{{ query }}">
+  </div>
+  
+  {% if current_user_role in ['Administrator', 'Doctor'] %}
+  <div class="toolbar-group">
+    <label class="form-label">Patient</label>
+    <select name="patient_id" class="form-control">
+      <option value="">All Patients</option>
+      {% for pat in patients %}
+        <option value="{{ pat.id }}" {% if patient_id == pat.id|string %}selected{% endif %}>{{ pat.full_name }} ({{ pat.patient_code }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  
+  {% if current_user_role in ['Administrator'] %}
+  <div class="toolbar-group">
+    <label class="form-label">Attending Doctor</label>
+    <select name="doctor_id" class="form-control">
+      <option value="">All Doctors</option>
+      {% for doc in doctors %}
+        <option value="{{ doc.id }}" {% if doctor_id == doc.id|string %}selected{% endif %}>Dr. {{ doc.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  
+  <div class="toolbar-group">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-control">
+      <option value="">All Statuses</option>
+      <option value="Active" {% if status == 'Active' %}selected{% endif %}>Active</option>
+      <option value="Completed" {% if status == 'Completed' %}selected{% endif %}>Completed</option>
+      <option value="Cancelled" {% if status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+    </select>
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<!-- Table list of prescriptions -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Prescription ID</th>
+            <th>Patient</th>
+            <th>Attending Doctor</th>
+            <th>Date Written</th>
+            <th>Medications List</th>
+            <th>Status</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rx in pagination.items %}
+          <tr>
+            <td><strong>#{{ rx.id }}</strong></td>
+            <td>
+              <a href="{{ url_for('patients.detail', patient_id=rx.patient_id) }}" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">
+                {{ rx.patient.full_name }}
+              </a><br>
+              <small style="color: var(--secondary-color);">Code: {{ rx.patient.patient_code }}</small>
+            </td>
+            <td>Dr. {{ rx.doctor.name }}</td>
+            <td>{{ rx.date_prescribed.strftime('%Y-%m-%d') }}</td>
+            <td>
+              <div style="font-size: 0.85rem; color: #495057; max-width: 300px;">
+                {% for item in rx.items %}
+                  <span style="font-weight: 500;">{{ item.medicine.name }}</span> ({{ item.dosage }} - {{ item.frequency }}){% if not loop.last %}, {% endif %}
+                {% else %}
+                  <span style="color: var(--secondary-color);">No medicines prescribed.</span>
+                {% endfor %}
+              </div>
+            </td>
+            <td>
+              <span class="badge badge-{{ rx.status.lower() }}">{{ rx.status }}</span>
+            </td>
+            <td style="text-align: right;">
+              <a href="{{ url_for('prescriptions.detail', prescription_id=rx.id) }}" class="btn btn-secondary btn-sm">
+                <i class="fa fa-eye"></i> View Chart
+              </a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="7" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No prescriptions found matching query.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('prescriptions.index', page=pagination.prev_num, query=query, doctor_id=doctor_id, patient_id=patient_id, status=status) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('prescriptions.index', page=page_num, query=query, doctor_id=doctor_id, patient_id=patient_id, status=status) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('prescriptions.index', page=pagination.next_num, query=query, doctor_id=doctor_id, patient_id=patient_id, status=status) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

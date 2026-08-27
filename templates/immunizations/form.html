@@ -1,0 +1,62 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Record Immunization{% endblock %}
+{% block page_title %}Record Vaccination{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('patients.detail', patient_id=patient.id) }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return to Chart
+  </a>
+</div>
+
+<div class="card" style="max-width: 650px;">
+  <div class="card-header">
+    <span class="card-title">Record Vaccine Administered - {{ patient.full_name }} ({{ patient.patient_code }})</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('immunizations.create', patient_id=patient.id) }}" method="POST">
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vaccine_name" class="form-label">Vaccine Name *</label>
+          <input type="text" id="vaccine_name" name="vaccine_name" class="form-control" required placeholder="e.g. MMR, Influenza, COVID-19 Pfizer">
+        </div>
+        
+        <div class="form-group">
+          <label for="code" class="form-label">Vaccine Code *</label>
+          <input type="text" id="code" name="code" class="form-control" required placeholder="e.g. MMR, INFL, CV-19" style="text-transform: uppercase;">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date_administered" class="form-label">Administration Date *</label>
+          <input type="date" id="date_administered" name="date_administered" class="form-control" value="{{ date.today() if date else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="dosage" class="form-label">Dosage Quantity</label>
+          <input type="text" id="dosage" name="dosage" class="form-control" placeholder="e.g. 0.5 mL, Dose 1">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="batch_number" class="form-label">Vaccine Lot / Batch Number</label>
+        <input type="text" id="batch_number" name="batch_number" class="form-control" placeholder="e.g. LOT-9988A">
+      </div>
+      
+      <div class="form-group">
+        <label for="notes" class="form-label">Administration Notes / Injection Site</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Injection site (e.g. Left Deltoid), manufacturer details, etc."></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-syringe"></i> Save Vaccination Log
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

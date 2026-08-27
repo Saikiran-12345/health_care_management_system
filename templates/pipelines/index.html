@@ -1,0 +1,40 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Data Pipelines{% endblock %}
+{% block page_title %}Ingestion Data Pipelines{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <p style="color: var(--secondary-color);">Configure and run batch files ingestion pipelines locally. Default settings are preloaded.</p>
+</div>
+
+<!-- Pipelines grid cards -->
+<div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+  {% for pipe in pipelines %}
+  <div class="card" style="margin-bottom: 0; display: flex; flex-direction: column;">
+    <div class="card-header">
+      <span class="card-title">{{ pipe.name }}</span>
+      <span class="badge badge-active">{{ pipe.pipeline_type }} Ingest</span>
+    </div>
+    <div class="card-body" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+      <p style="color: var(--secondary-color); font-size: 0.95rem;">
+        {{ pipe.description or 'Ingest batch rows into the database.' }}
+      </p>
+      
+      <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.8rem; color: var(--secondary-color);">
+          Status: <strong>{{ pipe.status }}</strong>
+        </span>
+        <a href="{{ url_for('pipelines.run_pipeline', pipeline_id=pipe.id) }}" class="btn btn-primary btn-sm">
+          <i class="fa fa-play"></i> Execute Pipeline
+        </a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--secondary-color);">
+    No pipelines defined in database. Default pipelines are automatically provisioned when opening this page. Try reloading.
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if doctor %}Edit Doctor Profile{% else %}Register Doctor{% endif %}{% endblock %}
+{% block page_title %}{% if doctor %}Edit Doctor details & Hours{% else %}Register Medical Doctor{% endif %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('doctors.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Professional Credentials & Weekly Hours</span>
+  </div>
+  <div class="card-body">
+    <form action="{% if doctor %}{{ url_for('doctors.edit', doctor_id=doctor.id) }}{% else %}{{ url_for('doctors.create') }}{% endif %}" method="POST">
+      
+      <!-- Basic details -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.25rem;">
+        General Credentials
+      </h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name" class="form-label">Doctor Name *</label>
+          <input type="text" id="name" name="name" class="form-control" value="{{ doctor.name if doctor else '' }}" required placeholder="e.g. John Smith">
+        </div>
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address *</label>
+          <input type="email" id="email" name="email" class="form-control" value="{{ doctor.email if doctor else '' }}" required placeholder="smith@careflow.com">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone" class="form-label">Contact Phone *</label>
+          <input type="text" id="phone" name="phone" class="form-control" value="{{ doctor.phone if doctor else '' }}" required placeholder="e.g. +12345678">
+        </div>
+        <div class="form-group">
+          <label for="specialization" class="form-label">Clinical Specialty *</label>
+          <input type="text" id="specialization" name="specialization" class="form-control" value="{{ doctor.specialization if doctor else '' }}" required placeholder="e.g. Cardiology, Pediatrics">
+        </div>
+        <div class="form-group">
+          <label for="department_id" class="form-label">Clinical Department *</label>
+          <select id="department_id" name="department_id" class="form-control" required>
+            <option value="">Select Department</option>
+            {% for d in departments %}
+              <option value="{{ d.id }}" {% if doctor and doctor.department_id == d.id %}selected{% endif %}>{{ d.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="license_reference" class="form-label">Medical License Reference *</label>
+          <input type="text" id="license_reference" name="license_reference" class="form-control" value="{{ doctor.license_reference if doctor else '' }}" required placeholder="e.g. LIC-998877">
+        </div>
+        
+        {% if doctor and current_user_role == 'Administrator' %}
+        <div class="form-group">
+          <label for="status" class="form-label">Record Status</label>
+          <select id="status" name="status" class="form-control">
+            <option value="Active" {% if doctor.status == 'Active' %}selected{% endif %}>Active</option>
+            <option value="Inactive" {% if doctor.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+          </select>
+        </div>
+        {% endif %}
+      </div>
+      
+      <!-- Login Setup (Only on Creation) -->
+      {% if not doctor %}
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.25rem; margin-top: 2rem;">
+        Login Account Provisioning
+      </h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password" class="form-label">Login Password *</label>
+          <input type="password" id="password" name="password" class="form-control" required placeholder="Minimum 8 characters">
+        </div>
+        <div class="form-group">
+          <label for="confirm_password" class="form-label">Confirm Password *</label>
+          <input type="password" id="confirm_password" name="confirm_password" class="form-control" required placeholder="Repeat password">
+        </div>
+      </div>
+      {% endif %}
+      
+      <!-- Weekly hours Plan -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.25rem; margin-top: 2rem;">
+        Weekly Work Availability Hours
+      </h3>
+      <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1.5rem;">
+        {% set days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] %}
+        {% for day in days %}
+          {% set active_day = False %}
+          {% set start_val = "09:00" %}
+          {% set end_val = "17:00" %}
+          
+          {% if doctor %}
+            {% set s_dict = doctor.get_availability() %}
+            {% if day in s_dict and s_dict[day] | length > 0 %}
+              {% set active_day = True %}
+              {% set times = s_dict[day][0].split('-') %}
+              {% set start_val = times[0] %}
+              {% set end_val = times[1] %}
+            {% endif %}
+          {% endif %}
+          
+          <div style="display: grid; grid-template-columns: 150px 100px 120px 120px; gap: 1rem; margin-bottom: 0.75rem; align-items: center;">
+            <label style="font-weight: 500;">
+              <input type="checkbox" name="day_{{ day }}" value="1" {% if active_day %}checked{% endif %}> {{ day }}
+            </label>
+            <span style="color: var(--secondary-color); font-size: 0.85rem;">Active hours:</span>
+            <input type="time" name="{{ day }}_start" class="form-control" value="{{ start_val }}" style="padding: 0.25rem 0.5rem;">
+            <input type="time" name="{{ day }}_end" class="form-control" value="{{ end_val }}" style="padding: 0.25rem 0.5rem;">
+          </div>
+        {% endfor %}
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.5rem;">
+          <i class="fa fa-save"></i> Save Doctor Profile
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

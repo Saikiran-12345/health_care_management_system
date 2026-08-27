@@ -1,0 +1,48 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Patient Registration{% endblock %}
+
+{% block content %}
+<div style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 3rem);">
+  <div class="card" style="width: 100%; max-width: 450px; padding: 2rem; box-shadow: var(--box-shadow); border: 1px solid var(--border-color);">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h1 style="color: var(--primary-color); font-size: 2.2rem; margin-bottom: 0.5rem;">
+        <i class="fa-solid fa-heart-pulse"></i> CareFlow
+      </h1>
+      <p style="color: var(--secondary-color);">Patient Registration Portal</p>
+    </div>
+    
+    <form action="{{ url_for('auth.register') }}" method="POST">
+      <div class="form-group">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required autocomplete="name">
+      </div>
+      
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="john.doe@example.com" required autocomplete="email">
+      </div>
+      
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="At least 8 characters" required autocomplete="new-password">
+      </div>
+      
+      <div class="form-group">
+        <label for="confirm_password" class="form-label">Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Repeat password" required autocomplete="new-password">
+      </div>
+      
+      <button type="submit" class="btn btn-success" style="width: 100%; padding: 0.75rem; font-size: 1rem; margin-top: 1rem;">
+        <i class="fa fa-user-plus"></i> Register
+      </button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+      <p style="font-size: 0.9rem; color: var(--secondary-color);">
+        Already have an account? <a href="{{ url_for('auth.login') }}" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">Login here</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

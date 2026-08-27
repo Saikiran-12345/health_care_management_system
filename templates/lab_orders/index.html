@@ -1,0 +1,135 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Lab Orders Ledger{% endblock %}
+{% block page_title %}Laboratory Orders Ledger{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <p style="color: var(--secondary-color);">Manage, track, and enter results for patient lab orders.</p>
+  </div>
+</div>
+
+<!-- Filters Toolbar -->
+<form action="{{ url_for('lab_orders.index') }}" method="GET" class="toolbar">
+  <div class="toolbar-group" style="flex-grow: 2;">
+    <label class="form-label">Search Keyword</label>
+    <input type="text" name="query" class="form-control" placeholder="Search by patient, code, test name..." value="{{ query }}">
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Order Priority</label>
+    <select name="priority" class="form-control">
+      <option value="">All Priorities</option>
+      <option value="Routine" {% if priority == 'Routine' %}selected{% endif %}>Routine</option>
+      <option value="Urgent" {% if priority == 'Urgent' %}selected{% endif %}>Urgent</option>
+      <option value="STAT" {% if priority == 'STAT' %}selected{% endif %}>STAT (Immediate)</option>
+    </select>
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Order Status</label>
+    <select name="status" class="form-control">
+      <option value="">All Statuses</option>
+      <option value="Ordered" {% if status == 'Ordered' %}selected{% endif %}>Ordered</option>
+      <option value="Sample Collected" {% if status == 'Sample Collected' %}selected{% endif %}>Sample Collected</option>
+      <option value="Completed" {% if status == 'Completed' %}selected{% endif %}>Completed</option>
+      <option value="Cancelled" {% if status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+    </select>
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<!-- Results List -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Patient</th>
+            <th>Ordering Doctor</th>
+            <th>Test Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Requested Date</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in pagination.items %}
+          <tr>
+            <td><strong>#{{ order.id }}</strong></td>
+            <td>
+              <a href="{{ url_for('patients.detail', patient_id=order.patient_id) }}" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">
+                {{ order.patient.full_name }}
+              </a><br>
+              <small style="color: var(--secondary-color);">Code: {{ order.patient.patient_code }}</small>
+            </td>
+            <td>Dr. {{ order.doctor.name }}</td>
+            <td>
+              <strong>{{ order.test_name }}</strong><br>
+              <small style="color: var(--secondary-color); font-family: monospace;">Code: {{ order.code }}</small>
+            </td>
+            <td>
+              <span class="badge badge-{{ 'danger' if order.priority == 'STAT' else ('warning' if order.priority == 'Urgent' else 'active') }}">
+                {{ order.priority }}
+              </span>
+            </td>
+            <td>
+              <span class="badge badge-{{ 'success' if order.status == 'Completed' else ('danger' if order.status == 'Cancelled' else 'warning') }}">
+                {{ order.status }}
+              </span>
+            </td>
+            <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              <a href="{{ url_for('lab_orders.detail', order_id=order.id) }}" class="btn btn-secondary btn-sm" title="View Lab Report">
+                <i class="fa fa-file-medical"></i> View Report
+              </a>
+              {% if current_user_role in ['Administrator', 'Doctor'] and order.status != 'Cancelled' %}
+              <a href="{{ url_for('lab_orders.add_result', order_id=order.id) }}" class="btn btn-primary btn-sm" title="Log Results Parameter">
+                <i class="fa fa-plus"></i> Enter Results
+              </a>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No laboratory orders found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('lab_orders.index', page=pagination.prev_num, query=query, priority=priority, status=status) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('lab_orders.index', page=page_num, query=query, priority=priority, status=status) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('lab_orders.index', page=pagination.next_num, query=query, priority=priority, status=status) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

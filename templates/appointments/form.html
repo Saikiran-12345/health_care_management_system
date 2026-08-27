@@ -1,0 +1,95 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Book Appointment{% endblock %}
+{% block page_title %}Schedule Appointment{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('appointments.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-header">
+    <span class="card-title">Schedule Visit Details</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('appointments.create') }}" method="POST">
+      
+      <!-- Patient Selection -->
+      <div class="form-group">
+        <label for="patient_id" class="form-label">Patient *</label>
+        {% if mapped_patient %}
+          <!-- Locked for patient role -->
+          <input type="hidden" name="patient_id" value="{{ mapped_patient.id }}">
+          <input type="text" class="form-control" value="{{ mapped_patient.full_name }} ({{ mapped_patient.patient_code }})" disabled>
+        {% else %}
+          <!-- Dropdown for staff -->
+          <select id="patient_id" name="patient_id" class="form-control" required>
+            <option value="">Select Patient</option>
+            {% for pat in patients %}
+              <option value="{{ pat.id }}" {% if mapped_patient and mapped_patient.id == pat.id %}selected{% endif %}>{{ pat.full_name }} ({{ pat.patient_code }})</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      </div>
+      
+      <!-- Doctor Selection -->
+      <div class="form-group">
+        <label for="doctor_id" class="form-label">Doctor *</label>
+        <select id="doctor_id" name="doctor_id" class="form-control" required>
+          <option value="">Select Doctor</option>
+          {% for doc in doctors %}
+            <option value="{{ doc.id }}">Dr. {{ doc.name }} ({{ doc.specialization }} - {{ doc.department.name }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <!-- Date & Timeslot -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="appointment_date" class="form-label">Appointment Date *</label>
+          <input type="date" id="appointment_date" name="appointment_date" class="form-control" min="{{ date.today if date else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="time_slot" class="form-label">Preferred Timeslot *</label>
+          <select id="time_slot" name="time_slot" class="form-control" required>
+            <option value="">Select Slot</option>
+            <option value="09:00-09:30">09:00 AM - 09:30 AM</option>
+            <option value="09:30-10:00">09:30 AM - 10:00 AM</option>
+            <option value="10:00-10:30">10:00 AM - 10:30 AM</option>
+            <option value="10:30-11:00">10:30 AM - 11:00 AM</option>
+            <option value="11:00-11:30">11:00 AM - 11:30 AM</option>
+            <option value="11:30-12:00">11:30 AM - 12:00 PM</option>
+            <option value="14:00-14:30">02:00 PM - 02:30 PM</option>
+            <option value="14:30-15:00">02:30 PM - 03:00 PM</option>
+            <option value="15:00-15:30">03:00 PM - 03:30 PM</option>
+            <option value="15:30-16:00">03:30 PM - 04:00 PM</option>
+            <option value="16:00-16:30">04:00 PM - 04:30 PM</option>
+            <option value="16:30-17:00">04:30 PM - 05:00 PM</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- Reason & Notes -->
+      <div class="form-group">
+        <label for="reason" class="form-label">Reason for Visit *</label>
+        <input type="text" id="reason" name="reason" class="form-control" placeholder="e.g. Annual physical, persistent cough" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="notes" class="form-label">Notes (Optional)</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Provide any details for the doctor..."></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-calendar-check"></i> Book Appointment
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Security Audit Trail{% endblock %}
+{% block page_title %}Security Audit Trail{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <p style="color: var(--secondary-color);">Search and monitor administrative operations and user authentication history logs.</p>
+  </div>
+  
+  <form action="{{ url_for('audit.prune') }}" method="POST" onsubmit="return confirm('Prune old logs from database?');">
+    <button type="submit" class="btn btn-danger">
+      <i class="fa fa-trash-alt"></i> Prune Historical Logs
+    </button>
+  </form>
+</div>
+
+<!-- Filters Toolbar -->
+<form action="{{ url_for('audit.index') }}" method="GET" class="toolbar">
+  <div class="toolbar-group">
+    <label class="form-label">Search Description</label>
+    <input type="text" name="query" class="form-control" placeholder="Search logs description, IP, user name..." value="{{ query }}">
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Action</label>
+    <select name="action" class="form-control">
+      <option value="">All Actions</option>
+      {% for act in actions %}
+        <option value="{{ act }}" {% if action == act %}selected{% endif %}>{{ act }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Module</label>
+    <select name="module" class="form-control">
+      <option value="">All Modules</option>
+      {% for mod in modules %}
+        <option value="{{ mod }}" {% if module == mod %}selected{% endif %}>{{ mod }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Date From</label>
+    <input type="date" name="date_from" class="form-control" value="{{ date_from }}">
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Date To</label>
+    <input type="date" name="date_to" class="form-control" value="{{ date_to }}">
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<!-- Table Grid of Logs -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Operator</th>
+            <th>Action</th>
+            <th>Module</th>
+            <th>Record ID</th>
+            <th>Details Description</th>
+            <th>IP Address</th>
+            <th>User Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in pagination.items %}
+          <tr>
+            <td>
+              <strong>{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</strong>
+            </td>
+            <td>
+              {% if log.user %}
+                {{ log.user.name }}<br>
+                <small style="color: var(--secondary-color); font-weight: bold; text-transform: uppercase;">{{ log.user.role }}</small>
+              {% else %}
+                <span style="color: var(--secondary-color);">Anonymous</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="badge badge-{{ 'active' if log.action in ['LOGIN_SUCCESS', 'REGISTER', 'CREATE'] else ('warning' if log.action in ['UPDATE', 'EXPORT', 'BACKUP'] else 'danger') }}" style="font-family: monospace;">
+                {{ log.action }}
+              </span>
+            </td>
+            <td>{{ log.module }}</td>
+            <td>{{ log.record_id or '--' }}</td>
+            <td>{{ log.description }}</td>
+            <td><code>{{ log.ip_address or '--' }}</code></td>
+            <td>
+              <div style="font-size: 0.75rem; color: var(--secondary-color); max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ log.user_agent }}">
+                {{ log.user_agent or '--' }}
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No audit logs found matching parameters.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('audit.index', page=pagination.prev_num, query=query, action=action, module=module, date_from=date_from, date_to=date_to) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('audit.index', page=page_num, query=query, action=action, module=module, date_from=date_from, date_to=date_to) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('audit.index', page=pagination.next_num, query=query, action=action, module=module, date_from=date_from, date_to=date_to) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

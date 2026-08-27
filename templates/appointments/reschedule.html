@@ -1,0 +1,52 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Reschedule Appointment{% endblock %}
+{% block page_title %}Reschedule Appointment{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('appointments.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 550px;">
+  <div class="card-header">
+    <span class="card-title">Reschedule Visit #{{ appointment.id }}</span>
+  </div>
+  <div class="card-body">
+    <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem;">
+      <p><strong>Patient:</strong> {{ appointment.patient.full_name }} ({{ appointment.patient.patient_code }})</p>
+      <p><strong>Doctor:</strong> Dr. {{ appointment.doctor.name }} ({{ appointment.doctor.specialization }})</p>
+      <p><strong>Current Slot:</strong> {{ appointment.appointment_date.strftime('%Y-%m-%d') }} @ {{ appointment.time_slot }}</p>
+    </div>
+    
+    <form action="{{ url_for('appointments.reschedule', appointment_id=appointment.id) }}" method="POST">
+      <div class="form-group">
+        <label for="appointment_date" class="form-label">New Appointment Date *</label>
+        <input type="date" id="appointment_date" name="appointment_date" class="form-control" value="{{ appointment.appointment_date.strftime('%Y-%m-%d') }}" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="time_slot" class="form-label">New Timeslot *</label>
+        <select id="time_slot" name="time_slot" class="form-control" required>
+          <option value="">Select Slot</option>
+          {% for slot in [
+            '09:00-09:30', '09:30-10:00', '10:00-10:30', '10:30-11:00', 
+            '11:00-11:30', '11:30-12:00', '14:00-14:30', '14:30-15:00', 
+            '15:00-15:30', '15:30-16:00', '16:00-16:30', '16:30-17:00'
+          ] %}
+            <option value="{{ slot }}" {% if appointment.time_slot == slot %}selected{% endif %}>{{ slot.replace('-', ' to ') }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-save"></i> Save Rescheduled Slot
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

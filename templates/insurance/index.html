@@ -1,0 +1,246 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Claims Billing Board{% endblock %}
+{% block page_title %}Insurance Claims & Billing Console{% endblock %}
+
+{% block content %}
+<!-- Claims aggregates widgets -->
+<div class="card-grid" style="margin-bottom: 2rem;">
+  <!-- Total claims -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Total Claims Filed</h3>
+      <div class="kpi-value">{{ stats.total_claims }}</div>
+      <small style="color: var(--secondary-color);">All processed billing claims</small>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-file-invoice-dollar"></i>
+    </div>
+  </div>
+  
+  <!-- Total Billed -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Total Amount Billed</h3>
+      <div class="kpi-value">${{ "{:,.2f}".format(stats.total_billed) }}</div>
+      <small style="color: var(--secondary-color);">Sum of billed invoice amounts</small>
+    </div>
+    <div class="kpi-icon kpi-yellow">
+      <i class="fa fa-money-bill-wave"></i>
+    </div>
+  </div>
+  
+  <!-- Total Approved -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Total Approved Claims</h3>
+      <div class="kpi-value">${{ "{:,.2f}".format(stats.total_approved) }}</div>
+      <small style="color: var(--secondary-color);">Amount cleared by payers</small>
+    </div>
+    <div class="kpi-icon kpi-green">
+      <i class="fa fa-hand-holding-dollar"></i>
+    </div>
+  </div>
+  
+  <!-- Claims Approval Rate -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Claims Approval Rate</h3>
+      <div class="kpi-value">{{ stats.approval_ratio }}%</div>
+      <small style="color: var(--secondary-color);">Payers approval quotient</small>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-percent"></i>
+    </div>
+  </div>
+</div>
+
+<form action="{{ url_for('insurance.index') }}" method="GET" class="toolbar">
+  <div class="toolbar-group" style="flex-grow: 2;">
+    <label class="form-label">Search Keywords</label>
+    <input type="text" name="query" class="form-control" placeholder="Search by provider, policy number, patient..." value="{{ query }}">
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Claim Status</label>
+    <select name="status" class="form-control">
+      <option value="">All Statuses</option>
+      <option value="Pending" {% if status == 'Pending' %}selected{% endif %}>Pending Adjudication</option>
+      <option value="Approved" {% if status == 'Approved' %}selected{% endif %}>Approved / Paid</option>
+      <option value="Denied" {% if status == 'Denied' %}selected{% endif %}>Denied / Rejected</option>
+    </select>
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Claims Billing Audit Ledger</span>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Claim ID</th>
+            <th>Patient Details</th>
+            <th>Insurance Provider</th>
+            <th>Policy Number</th>
+            <th>Billed Amount</th>
+            <th>Approved Amount</th>
+            <th>Claims Status</th>
+            {% if current_user_role == 'Administrator' %}
+            <th style="text-align: right;">Adjudicate Decision</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for claim in pagination.items %}
+          <tr>
+            <td><strong>#{{ claim.id }}</strong></td>
+            <td>
+              <a href="{{ url_for('patients.detail', patient_id=claim.policy.patient_id) }}" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">
+                {{ claim.policy.patient.full_name }}
+              </a><br>
+              <small style="color: var(--secondary-color);">Card: {{ claim.policy.patient.patient_code }}</small>
+            </td>
+            <td><strong>{{ claim.policy.provider_name }}</strong></td>
+            <td><code style="font-size: 0.95rem;">{{ claim.policy.policy_number }}</code></td>
+            <td><strong>${{ "{:,.2f}".format(claim.amount_billed) }}</strong></td>
+            <td>
+              {% if claim.status == 'Approved' %}
+                <strong style="color: var(--success-color);">${{ "{:,.2f}".format(claim.amount_approved) }}</strong>
+              {% else %}
+                $0.00
+              {% endif %}
+            </td>
+            <td>
+              <span class="badge badge-{{ 'success' if claim.status == 'Approved' else ('danger' if claim.status == 'Denied' else 'warning') }}">
+                {{ claim.status }}
+              </span>
+              {% if claim.notes %}
+                <br><small style="color: var(--secondary-color);">{{ claim.notes }}</small>
+              {% endif %}
+            </td>
+            
+            {% if current_user_role == 'Administrator' %}
+            <td style="text-align: right;">
+              {% if claim.status == 'Pending' %}
+                <button type="button" class="btn btn-primary btn-sm" onclick="showAdjudicateModal({{ claim.id }}, {{ claim.amount_billed }}, '{{ claim.policy.patient.full_name }}')">
+                  <i class="fa fa-gavel"></i> Adjudicate
+                </button>
+              {% endif %}
+            </td>
+            {% endif %}
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No insurance claims submitted yet.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('insurance.index', page=pagination.prev_num, query=query, status=status) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('insurance.index', page=page_num, query=query, status=status) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('insurance.index', page=pagination.next_num, query=query, status=status) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+
+<!-- Adjudication Dialog Modal -->
+<div id="adjudicateModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+  <div class="card" style="width: 100%; max-width: 500px; margin: auto; position: relative;">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="card-title">Adjudicate Claim Invoice</span>
+      <button type="button" onclick="closeAdjudicateModal()" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--secondary-color);"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="card-body">
+      <form id="adjudicateForm" method="POST" action="">
+        <p style="margin-bottom: 1rem;">Patient: <strong id="modalPatient"></strong></p>
+        <p style="margin-bottom: 1.5rem;">Billed Invoice Limit: <strong id="modalBilled"></strong></p>
+        
+        <div class="form-group">
+          <label for="modalStatus" class="form-label">Settlement Action *</label>
+          <select id="modalStatus" name="status" class="form-control" onchange="toggleApprovedField(this.value)" required>
+            <option value="Approved">Approve / Disburse Claims</option>
+            <option value="Denied">Deny / Reject Claim</option>
+          </select>
+        </div>
+        
+        <div class="form-group" id="approvedAmountGroup">
+          <label for="approved_amount" class="form-label">Approved Disbursement Amount ($) *</label>
+          <input type="number" step="0.01" id="approved_amount" name="approved_amount" class="form-control" required value="0.00">
+        </div>
+        
+        <div class="form-group">
+          <label for="notes" class="form-label">Adjudicator Settlement Notes</label>
+          <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Approval limits, exclusions, or denial reasons..."></textarea>
+        </div>
+        
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closeAdjudicateModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Process Adjudication</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function showAdjudicateModal(claimId, billedAmount, patientName) {
+  const modal = document.getElementById("adjudicateModal");
+  const form = document.getElementById("adjudicateForm");
+  
+  document.getElementById("modalPatient").innerText = patientName;
+  document.getElementById("modalBilled").innerText = "$" + billedAmount.toFixed(2);
+  document.getElementById("approved_amount").value = billedAmount.toFixed(2);
+  document.getElementById("approved_amount").max = billedAmount;
+  
+  form.action = "/insurance/claim/" + claimId + "/adjudicate";
+  
+  modal.style.display = "flex";
+}
+
+function closeAdjudicateModal() {
+  document.getElementById("adjudicateModal").style.display = "none";
+}
+
+function toggleApprovedField(val) {
+  const amtGroup = document.getElementById("approvedAmountGroup");
+  const amtInput = document.getElementById("approved_amount");
+  if (val === "Denied") {
+    amtGroup.style.display = "none";
+    amtInput.required = false;
+    amtInput.value = "0.00";
+  } else {
+    amtGroup.style.display = "block";
+    amtInput.required = true;
+  }
+}
+</script>
+{% endblock %}

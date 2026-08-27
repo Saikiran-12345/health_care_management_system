@@ -1,0 +1,204 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Reporting Center{% endblock %}
+{% block page_title %}Operational Reporting Center{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <p style="color: var(--secondary-color);">Generate, filter, and export tabular records to CSV or JSON formats using local Pandas serializations.</p>
+</div>
+
+<!-- Report configuration filters toolbar -->
+<form action="{{ url_for('reports.index') }}" method="GET" class="toolbar" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: flex-end;">
+  <div class="form-group" style="margin-bottom: 0;">
+    <label class="form-label">Report Category *</label>
+    <select name="report_type" class="form-control" onchange="toggleReportFilters(this.value)" required>
+      <option value="Patient" {% if report_type == 'Patient' %}selected{% endif %}>Patient Directory</option>
+      <option value="Doctor" {% if report_type == 'Doctor' %}selected{% endif %}>Doctors Directory</option>
+      <option value="Appointment" {% if report_type == 'Appointment' %}selected{% endif %}>Appointments Ledger</option>
+      <option value="Vital" {% if report_type == 'Vital' %}selected{% endif %}>Vital Records Log</option>
+      <option value="Prescription" {% if report_type == 'Prescription' %}selected{% endif %}>Prescription Registry</option>
+      <option value="Pipeline" {% if report_type == 'Pipeline' %}selected{% endif %}>Pipeline Execution History</option>
+    </select>
+  </div>
+  
+  <!-- Common: Date From -->
+  <div class="form-group filter-date" style="margin-bottom: 0;">
+    <label class="form-label">Date From</label>
+    <input type="date" name="date_from" class="form-control" value="{{ date_from }}">
+  </div>
+  
+  <!-- Common: Date To -->
+  <div class="form-group filter-date" style="margin-bottom: 0;">
+    <label class="form-label">Date To</label>
+    <input type="date" name="date_to" class="form-control" value="{{ date_to }}">
+  </div>
+  
+  <!-- Filter: Doctor selection (conditional) -->
+  <div class="form-group filter-doctor" style="margin-bottom: 0;">
+    <label class="form-label">Doctor</label>
+    <select name="doctor_id" class="form-control">
+      <option value="">All Doctors</option>
+      {% for d in doctors %}
+        <option value="{{ d.id }}" {% if doctor_id == d.id|string %}selected{% endif %}>Dr. {{ d.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <!-- Filter: Patient selection (conditional) -->
+  <div class="form-group filter-patient" style="margin-bottom: 0;">
+    <label class="form-label">Patient</label>
+    <select name="patient_id" class="form-control">
+      <option value="">All Patients</option>
+      {% for p in patients %}
+        <option value="{{ p.id }}" {% if patient_id == p.id|string %}selected{% endif %}>{{ p.full_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <!-- Filter: Department selection (conditional) -->
+  <div class="form-group filter-department" style="margin-bottom: 0;">
+    <label class="form-label">Department</label>
+    <select name="department_id" class="form-control">
+      <option value="">All Departments</option>
+      {% for dept in departments %}
+        <option value="{{ dept.id }}" {% if department_id == dept.id|string %}selected{% endif %}>{{ dept.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <!-- Filter: Status -->
+  <div class="form-group filter-status" style="margin-bottom: 0;">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-control">
+      <option value="">All Statuses</option>
+      <option value="Active" {% if status == 'Active' %}selected{% endif %}>Active</option>
+      <option value="Completed" {% if status == 'Completed' %}selected{% endif %}>Completed</option>
+      <option value="Cancelled" {% if status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+      <option value="Scheduled" {% if status == 'Scheduled' %}selected{% endif %}>Scheduled</option>
+      <option value="Confirmed" {% if status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+    </select>
+  </div>
+  
+  <div style="display: flex; gap: 0.5rem;">
+    <button type="submit" class="btn btn-primary" style="flex-grow: 1;">
+      <i class="fa fa-sync"></i> Run Report
+    </button>
+  </div>
+</form>
+
+<!-- Exporters Toolbar & Table Results -->
+<div class="card">
+  <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <span class="card-title">{{ report_type }} Report Results ({{ results | length }} records)</span>
+    
+    {% if results %}
+    <div style="display: flex; gap: 0.5rem;">
+      <a href="{{ request.full_path ~ ('&' if '?' in request.full_path else '?') ~ 'export=csv' }}" class="btn btn-secondary btn-sm" style="background-color: var(--success-color);">
+        <i class="fa fa-file-csv"></i> Export to CSV
+      </a>
+      <a href="{{ request.full_path ~ ('&' if '?' in request.full_path else '?') ~ 'export=json' }}" class="btn btn-secondary btn-sm" style="background-color: var(--primary-color);">
+        <i class="fa fa-file-code"></i> Export to JSON
+      </a>
+    </div>
+    {% endif %}
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            {% for h in headers %}
+              <th>{{ h }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in results %}
+          <tr>
+            {% for col in row.values() %}
+              <td>
+                {% if col is none %}
+                  --
+                {% elif col is sameas true %}
+                  Yes
+                {% elif col is sameas false %}
+                  No
+                {% else %}
+                  {{ col }}
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="{{ headers | length or 1 }}" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              Click 'Run Report' to query data rows.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleReportFilters(type) {
+  // Hide all optional filters initially
+  const fd = document.querySelectorAll(".filter-date");
+  const fdoc = document.querySelector(".filter-doctor");
+  const fpat = document.querySelector(".filter-patient");
+  const fdept = document.querySelector(".filter-department");
+  const fstat = document.querySelector(".filter-status");
+  
+  // Show / Hide mapping logic
+  if (type === "Patient") {
+    fd.forEach(el => el.style.display = "none");
+    fdoc.style.display = "none";
+    fpat.style.display = "none";
+    fdept.style.display = "none";
+    fstat.style.display = "block";
+  } else if (type === "Doctor") {
+    fd.forEach(el => el.style.display = "none");
+    fdoc.style.display = "none";
+    fpat.style.display = "none";
+    fdept.style.display = "block";
+    fstat.style.display = "block";
+  } else if (type === "Appointment") {
+    fd.forEach(el => el.style.display = "block");
+    fdoc.style.display = "block";
+    fpat.style.display = "block";
+    fdept.style.display = "block";
+    fstat.style.display = "block";
+  } else if (type === "Vital") {
+    fd.forEach(el => el.style.display = "block");
+    fdoc.style.display = "none";
+    fpat.style.display = "block";
+    fdept.style.display = "none";
+    fstat.style.display = "block";
+  } else if (type === "Prescription") {
+    fd.forEach(el => el.style.display = "none");
+    fdoc.style.display = "block";
+    fpat.style.display = "block";
+    fdept.style.display = "none";
+    fstat.style.display = "block";
+  } else if (type === "Pipeline") {
+    fd.forEach(el => el.style.display = "none");
+    fdoc.style.display = "none";
+    fpat.style.display = "none";
+    fdept.style.display = "none";
+    fstat.style.display = "block";
+  }
+}
+
+// Initial trigger on load
+document.addEventListener("DOMContentLoaded", () => {
+  const select = document.querySelector("select[name='report_type']");
+  if (select) toggleReportFilters(select.value);
+});
+</script>
+{% endblock %}

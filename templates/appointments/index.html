@@ -1,0 +1,210 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Appointments Ledger{% endblock %}
+{% block page_title %}Appointments Ledger{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <p style="color: var(--secondary-color);">Book, reschedule, and update clinical appointments.</p>
+  </div>
+  {% if current_user_role in ['Administrator', 'Receptionist', 'Patient'] %}
+  <a href="{{ url_for('appointments.create') }}" class="btn btn-primary">
+    <i class="fa fa-calendar-plus"></i> Schedule Appointment
+  </a>
+  {% endif %}
+</div>
+
+<!-- Filters Toolbar -->
+<form action="{{ url_for('appointments.index') }}" method="GET" class="toolbar">
+  <div class="toolbar-group">
+    <label class="form-label">Search Keyword</label>
+    <input type="text" name="query" class="form-control" placeholder="Search reason or patient..." value="{{ query }}">
+  </div>
+  
+  {% if current_user_role in ['Administrator', 'Receptionist'] %}
+  <div class="toolbar-group">
+    <label class="form-label">Patient</label>
+    <select name="patient_id" class="form-control">
+      <option value="">All Patients</option>
+      {% for pat in patients %}
+        <option value="{{ pat.id }}" {% if patient_id == pat.id|string %}selected{% endif %}>{{ pat.full_name }} ({{ pat.patient_code }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  
+  {% if current_user_role in ['Administrator', 'Receptionist', 'Patient'] %}
+  <div class="toolbar-group">
+    <label class="form-label">Doctor</label>
+    <select name="doctor_id" class="form-control">
+      <option value="">All Doctors</option>
+      {% for doc in doctors %}
+        <option value="{{ doc.id }}" {% if doctor_id == doc.id|string %}selected{% endif %}>Dr. {{ doc.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  
+  <div class="toolbar-group">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-control">
+      <option value="">All Statuses</option>
+      {% for s in ['Scheduled', 'Confirmed', 'Completed', 'Cancelled', 'No-show'] %}
+        <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Date From</label>
+    <input type="date" name="date_from" class="form-control" value="{{ date_from }}">
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Date To</label>
+    <input type="date" name="date_to" class="form-control" value="{{ date_to }}">
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<!-- Table Grid -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Department</th>
+            <th>Date</th>
+            <th>Time Slot</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Reschedules</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in pagination.items %}
+          <tr>
+            <td>#{{ appt.id }}</td>
+            <td>
+              <strong>{{ appt.patient.full_name }}</strong><br>
+              <small style="color: var(--secondary-color);">Code: {{ appt.patient.patient_code }}</small>
+            </td>
+            <td>Dr. {{ appt.doctor.name }}</td>
+            <td>{{ appt.department.name }}</td>
+            <td><strong>{{ appt.appointment_date.strftime('%Y-%m-%d') }}</strong></td>
+            <td><code>{{ appt.time_slot }}</code></td>
+            <td>{{ appt.reason }}</td>
+            <td>
+              <span class="badge badge-{{ appt.status.lower() }}">{{ appt.status }}</span>
+            </td>
+            <td style="text-align: center;">{{ appt.rescheduled_counter }}</td>
+            <td style="text-align: right; white-space: nowrap;">
+              {% if appt.status in ['Scheduled', 'Confirmed'] %}
+                <!-- Doctors can mark confirmed / complete / no-show -->
+                {% if current_user_role in ['Administrator', 'Doctor'] %}
+                  {% if appt.status == 'Scheduled' %}
+                  <form action="{{ url_for('appointments.update_status', appointment_id=appt.id) }}" method="POST" style="display: inline-block;">
+                    <input type="hidden" name="status" value="Confirmed">
+                    <button type="submit" class="btn btn-success btn-sm" title="Confirm Appointment">Confirm</button>
+                  </form>
+                  {% endif %}
+                  
+                  <a href="{{ url_for('health_records.create', appointment_id=appt.id) }}" class="btn btn-primary btn-sm" title="Log Visit Notes">
+                    <i class="fa fa-file-medical"></i> Complete
+                  </a>
+                  
+                  <form action="{{ url_for('appointments.update_status', appointment_id=appt.id) }}" method="POST" style="display: inline-block;">
+                    <input type="hidden" name="status" value="No-show">
+                    <button type="submit" class="btn btn-secondary btn-sm" title="Mark No-show">No-Show</button>
+                  </form>
+                {% endif %}
+                
+                <!-- Reschedule link -->
+                {% if current_user_role in ['Administrator', 'Receptionist', 'Patient'] %}
+                <a href="{{ url_for('appointments.reschedule', appointment_id=appt.id) }}" class="btn btn-secondary btn-sm">
+                  <i class="fa fa-clock"></i> Reschedule
+                </a>
+                {% endif %}
+                
+                <!-- Cancel block -->
+                <button onclick="triggerCancellationModal({{ appt.id }})" class="btn btn-danger btn-sm">
+                  Cancel
+                </button>
+              {% endif %}
+              
+              {% if appt.status == 'Completed' and appt.health_record %}
+                <a href="{{ url_for('health_records.detail', record_id=appt.health_record.id) }}" class="btn btn-secondary btn-sm">
+                  <i class="fa fa-file-medical"></i> View Notes
+                </a>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="10" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No appointments found matching the filters.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Dialog backdrop element -->
+<dialog id="cancel-dialog" style="border: none; border-radius: var(--border-radius); box-shadow: var(--box-shadow); padding: 1.5rem; margin: auto; max-width: 400px; width: 100%;">
+  <h3 style="margin-bottom: 1rem; color: var(--danger-color);">Cancel Appointment</h3>
+  <form id="cancel-form" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+    <div class="form-group">
+      <label class="form-label">Reason for cancellation:</label>
+      <textarea name="cancellation_reason" class="form-control" rows="3" required placeholder="Patient request, doctor unavailable, etc."></textarea>
+    </div>
+    <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+      <button type="button" onclick="document.getElementById('cancel-dialog').close()" class="btn btn-secondary">Close</button>
+      <button type="submit" class="btn btn-danger">Confirm Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+function triggerCancellationModal(apptId) {
+  const dialog = document.getElementById("cancel-dialog");
+  const form = document.getElementById("cancel-form");
+  form.action = `/appointments/${apptId}/cancel`;
+  dialog.showModal();
+}
+</script>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('appointments.index', page=pagination.prev_num, query=query, doctor_id=doctor_id, patient_id=patient_id, department_id=department_id, status=status, date_from=date_from, date_to=date_to) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('appointments.index', page=page_num, query=query, doctor_id=doctor_id, patient_id=patient_id, department_id=department_id, status=status, date_from=date_from, date_to=date_to) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('appointments.index', page=pagination.next_num, query=query, doctor_id=doctor_id, patient_id=patient_id, department_id=department_id, status=status, date_from=date_from, date_to=date_to) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Consultation Notes - Visit #{{ record.id }}{% endblock %}
+{% block page_title %}Consultation Details{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+  <a href="{{ url_for('health_records.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Back to Consultation Log
+  </a>
+  
+  {% if current_user_role == 'Administrator' or (current_user_role == 'Doctor' and record.doctor_id == session.get('user_id')) %}
+  <a href="{{ url_for('health_records.edit', record_id=record.id) }}" class="btn btn-secondary btn-sm">
+    <i class="fa fa-edit"></i> Edit Consultation Notes
+  </a>
+  {% endif %}
+</div>
+
+<!-- Safety Notice Boundary -->
+<div style="background-color: #f8f9fa; border-left: 4px solid var(--primary-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: #495057; display: flex; align-items: center; gap: 0.75rem;">
+  <i class="fa fa-info-circle" style="color: var(--primary-color); font-size: 1.2rem;"></i>
+  <span>
+    <strong>EHR Safety Boundary Compliance:</strong> All clinical details displayed below are recorded manually by attending medical practitioners. This software platform does not automate diagnosis, suggest treatments, or prescribe medicines.
+  </span>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Consultation Notes - Visit ID: #{{ record.id }}</span>
+    <span style="font-weight: bold;">Visit Date: {{ record.visit_date.strftime('%Y-%m-%d') }}</span>
+  </div>
+  <div class="card-body">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+      <div>
+        <h4 style="color: var(--secondary-color); font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase;">Attending Doctor</h4>
+        <p style="font-size: 1.1rem; font-weight: bold;">Dr. {{ record.doctor.name }}</p>
+        <p style="color: var(--secondary-color); font-size: 0.9rem;">License Ref: {{ record.doctor.license_reference }}</p>
+      </div>
+      <div>
+        <h4 style="color: var(--secondary-color); font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase;">Patient Chart</h4>
+        <p style="font-size: 1.1rem; font-weight: bold;">
+          <a href="{{ url_for('patients.detail', patient_id=record.patient_id) }}" style="text-decoration: none; color: var(--primary-color);">
+            {{ record.patient.full_name }}
+          </a>
+        </p>
+        <p style="color: var(--secondary-color); font-size: 0.9rem;">Patient Code: {{ record.patient.patient_code }} | Age: {{ record.patient.age }} yrs</p>
+      </div>
+    </div>
+    
+    <!-- Symptoms -->
+    <div style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; margin-bottom: 0.75rem;">
+        Patient Symptoms / Chief Complaint
+      </h3>
+      <p style="white-space: pre-line; background-color: var(--bg-light); padding: 1rem; border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+        {{ record.symptoms }}
+      </p>
+    </div>
+    
+    <!-- Clinical Observations -->
+    <div style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; margin-bottom: 0.75rem;">
+        Clinical Observations & Physical Exam Notes
+      </h3>
+      <p style="white-space: pre-line; background-color: var(--bg-light); padding: 1rem; border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+        {{ record.observations }}
+      </p>
+    </div>
+    
+    <!-- Treatment Notes -->
+    <div style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; margin-bottom: 0.75rem;">
+        Treatment Plan & Medical Advice
+      </h3>
+      <p style="white-space: pre-line; background-color: var(--bg-light); padding: 1rem; border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+        {{ record.treatment_notes }}
+      </p>
+    </div>
+    
+    <!-- Follow up and metadata -->
+    <div style="display: flex; justify-content: space-between; background-color: var(--bg-light); padding: 1rem; border-radius: var(--border-radius); border: 1px solid var(--border-color); font-size: 0.9rem; color: var(--secondary-color);">
+      <div>
+        <span>Follow-up scheduled: </span>
+        <strong style="color: var(--text-dark);">
+          {{ record.follow_up_date.strftime('%Y-%m-%d') if record.follow_up_date else 'No follow-up visit scheduled.' }}
+        </strong>
+      </div>
+      <div>
+        <span>Logged by: </span>
+        <strong>{{ record.recorded_by.name }}</strong>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

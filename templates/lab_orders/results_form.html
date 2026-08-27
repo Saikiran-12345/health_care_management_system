@@ -1,0 +1,88 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Log Lab Results - Order #{{ order.id }}{% endblock %}
+{% block page_title %}Log Lab Results Parameter{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('lab_orders.detail', order_id=order.id) }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return to Report
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Enter Results Parameter: {{ order.test_name }} (#{{ order.id }})</span>
+  </div>
+  <div class="card-body">
+    <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem;">
+      <p><strong>Patient:</strong> {{ order.patient.full_name }} ({{ order.patient.patient_code }})</p>
+      <p><strong>Test Code:</strong> {{ order.code }} | <strong>Priority:</strong> {{ order.priority }}</p>
+    </div>
+    
+    <form action="{{ url_for('lab_orders.add_result', order_id=order.id) }}" method="POST">
+      
+      <div class="form-group">
+        <label for="parameter_name" class="form-label">Analyte Parameter Name *</label>
+        <select id="parameter_name" name="parameter_name" class="form-control" onchange="suggestUnits(this.value)" required>
+          <option value="">Select Parameter</option>
+          <option value="Hemoglobin">Hemoglobin (Hb)</option>
+          <option value="HbA1c">Glycated Hemoglobin (HbA1c)</option>
+          <option value="Cholesterol">Total Cholesterol</option>
+          <option value="Glucose">Fasting Blood Glucose</option>
+          <option value="Potassium">Potassium (Serum K)</option>
+          <option value="Sodium">Sodium (Serum Na)</option>
+          <option value="WBC">White Blood Cell Count (WBC)</option>
+          <option value="Creatinine">Creatinine (Serum)</option>
+        </select>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="value" class="form-label">Measured Value *</label>
+          <input type="number" step="0.01" id="value" name="value" class="form-control" required placeholder="0.0">
+        </div>
+        
+        <div class="form-group">
+          <label for="unit" class="form-label">Unit of Measure *</label>
+          <input type="text" id="unit" name="unit" class="form-control" required placeholder="e.g. g/dL, mg/dL, mmol/L">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="remarks" class="form-label">Remarks / Findings Comments</label>
+        <textarea id="remarks" name="remarks" class="form-control" rows="3" placeholder="Additional remarks (e.g. Hemolyzed sample, confirmed by recheck)"></textarea>
+      </div>
+      
+      <div class="form-group" style="display: flex; align-items: center; margin-top: 1rem;">
+        <label style="font-weight: 500; cursor: pointer;">
+          <input type="checkbox" name="add_another" value="1"> Save and log another parameter for this report
+        </label>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-save"></i> Save Lab Result Parameter
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function suggestUnits(param) {
+  const unitInput = document.getElementById("unit");
+  const units = {
+    "Hemoglobin": "g/dL",
+    "HbA1c": "%",
+    "Cholesterol": "mg/dL",
+    "Glucose": "mg/dL",
+    "Potassium": "mmol/L",
+    "Sodium": "mmol/L",
+    "WBC": "10^3/uL",
+    "Creatinine": "mg/dL"
+  };
+  unitInput.value = units[param] || "";
+}
+</script>
+{% endblock %}

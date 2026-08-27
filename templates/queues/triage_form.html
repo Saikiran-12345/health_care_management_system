@@ -1,0 +1,66 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Check-in Patient{% endblock %}
+{% block page_title %}Patient Clinic Check-in Triage{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('queues.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Patient Check-in Information</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('queues.check_in') }}" method="POST">
+      
+      <!-- Appointment details linked if check-in from appointments list -->
+      {% if appointment %}
+        <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+        <input type="hidden" name="patient_id" value="{{ appointment.patient_id }}">
+        <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem;">
+          <p><strong>Checking in for Appointment:</strong> #{{ appointment.id }}</p>
+          <p><strong>Patient Chart:</strong> {{ appointment.patient.full_name }} ({{ appointment.patient.patient_code }})</p>
+          <p><strong>Doctor booked:</strong> Dr. {{ appointment.doctor.name }}</p>
+          <p><strong>Timeslot:</strong> {{ appointment.appointment_date.strftime('%Y-%m-%d') }} @ {{ appointment.time_slot }}</p>
+        </div>
+      {% else %}
+        <!-- Select Patient drop down -->
+        <div class="form-group">
+          <label for="patient_id" class="form-label">Select Patient Chart *</label>
+          <select id="patient_id" name="patient_id" class="form-control" required>
+            <option value="">Select Patient</option>
+            {% for pat in patients %}
+              <option value="{{ pat.id }}" {% if patient_id == pat.id %}selected{% endif %}>{{ pat.full_name }} ({{ pat.patient_code }})</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+      
+      <!-- Triage selection -->
+      <div class="form-group">
+        <label for="triage_priority" class="form-label">Triage Priority classification *</label>
+        <select id="triage_priority" name="triage_priority" class="form-control" required>
+          <option value="Normal" selected>Normal / Routine checkup</option>
+          <option value="Urgent">Urgent / Acute symptoms (Fevers, pain)</option>
+          <option value="Emergent">Emergent / Immediate clinical attention (STAT)</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="notes" class="form-label">Chief Complaint / Check-in Notes</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Chief complaints on arrival (e.g. Cough, sore throat, blood draw)..."></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-user-check"></i> Complete Lobby Check-in
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

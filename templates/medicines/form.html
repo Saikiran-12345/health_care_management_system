@@ -1,0 +1,78 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if medicine %}Edit Medicine{% else %}Add Medicine{% endif %}{% endblock %}
+{% block page_title %}{% if medicine %}Edit Catalog Item{% else %}Add Medicine to Catalog{% endif %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('medicines.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Medicine Specifications</span>
+  </div>
+  <div class="card-body">
+    <form action="{% if medicine %}{{ url_for('medicines.edit', medicine_id=medicine.id) }}{% else %}{{ url_for('medicines.create') }}{% endif %}" method="POST">
+      
+      <div class="form-group">
+        <label for="medicine_code" class="form-label">Medicine Unique Code *</label>
+        <input type="text" id="medicine_code" name="medicine_code" class="form-control" value="{{ medicine.medicine_code if medicine else '' }}" {% if medicine %}disabled{% endif %} required placeholder="e.g. MED-10001" style="text-transform: uppercase;">
+        {% if medicine %}
+          <small style="color: var(--secondary-color);">Codes are unchangeable after creation.</small>
+        {% endif %}
+      </div>
+      
+      <div class="form-group">
+        <label for="name" class="form-label">Medicine Brand Name *</label>
+        <input type="text" id="name" name="name" class="form-control" value="{{ medicine.name if medicine else '' }}" required placeholder="e.g. Aspirin, Panadol">
+      </div>
+      
+      <div class="form-group">
+        <label for="generic_name" class="form-label">Generic Name *</label>
+        <input type="text" id="generic_name" name="generic_name" class="form-control" value="{{ medicine.generic_name if medicine else '' }}" required placeholder="e.g. Acetaminophen, Ibuprofen">
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dosage_description" class="form-label">Dosage Size *</label>
+          <input type="text" id="dosage_description" name="dosage_description" class="form-control" value="{{ medicine.dosage_description if medicine else '' }}" required placeholder="e.g. 500mg, 10ml, 100mcg">
+        </div>
+        
+        <div class="form-group">
+          <label for="form" class="form-label">Form Type *</label>
+          <select id="form" name="form" class="form-control" required>
+            <option value="">Select Form</option>
+            {% for f in ['Tablet', 'Capsule', 'Liquid / Syrup', 'Injection', 'Inhaler', 'Ointment / Topical', 'Suppository'] %}
+              <option value="{{ f }}" {% if medicine and medicine.form == f %}selected{% endif %}>{{ f }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="notes" class="form-label">Notes (Optional)</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Storage advice, warnings, contraindications...">{{ medicine.notes if medicine else '' }}</textarea>
+      </div>
+      
+      {% if medicine and current_user_role == 'Administrator' %}
+      <div class="form-group">
+        <label for="status" class="form-label">Catalog Status</label>
+        <select id="status" name="status" class="form-control">
+          <option value="Active" {% if medicine.status == 'Active' %}selected{% endif %}>Active</option>
+          <option value="Inactive" {% if medicine.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+      {% endif %}
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-save"></i> Save Medicine Record
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

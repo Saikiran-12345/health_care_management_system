@@ -1,0 +1,294 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Operational Analytics{% endblock %}
+{% block page_title %}Operational Analytics & Dashboards{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <p style="color: var(--secondary-color);">Operational metrics summaries compiled dynamically using local Pandas and NumPy aggregations.</p>
+</div>
+
+<!-- Charts Grid -->
+<div class="dashboard-row" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+  
+  <!-- Department Load (Bar Chart) -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Patient Load by Department</span>
+    </div>
+    <div class="card-body">
+      <canvas id="departmentsBarChart" width="400" height="280" style="width: 100%; max-height: 280px;"></canvas>
+    </div>
+  </div>
+  
+  <!-- Appointments Load (Line Chart) -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Monthly Appointment Workloads</span>
+    </div>
+    <div class="card-body">
+      <canvas id="appointmentsLineChart" width="400" height="280" style="width: 100%; max-height: 280px;"></canvas>
+    </div>
+  </div>
+  
+  <!-- Ingestion Success Rate (Pie Chart) -->
+  <div class="card" style="grid-column: span 2; max-width: 500px; margin: 0 auto 1.5rem; width: 100%;">
+    <div class="card-header">
+      <span class="card-title">Ingestion Pipeline Run Success Ratio</span>
+    </div>
+    <div class="card-body">
+      <canvas id="pipelinesPieChart" width="300" height="250" style="width: 100%; max-height: 250px;"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  renderDepartmentBarChart();
+  renderAppointmentLineChart();
+  renderPipelinePieChart();
+});
+
+function renderDepartmentBarChart() {
+  const canvas = document.getElementById("departmentsBarChart");
+  if (!canvas) return;
+  
+  fetch("/analytics/data/departments")
+    .then(res => res.json())
+    .then(data => {
+      const keys = Object.keys(data);
+      const values = Object.values(data);
+      
+      if (keys.length === 0) {
+        drawEmptyState(canvas, "No department visit data recorded.");
+        return;
+      }
+      
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      
+      const paddingLeft = 50;
+      const paddingBottom = 40;
+      const paddingTop = 20;
+      const paddingRight = 20;
+      
+      const gw = w - paddingLeft - paddingRight;
+      const gh = h - paddingTop - paddingBottom;
+      
+      // Draw grid lines
+      ctx.strokeStyle = "#dee2e6";
+      ctx.strokeRect(paddingLeft, paddingTop, gw, gh);
+      
+      const maxVal = Math.max(...values) * 1.1 || 10;
+      
+      // Draw Y Guidelines
+      ctx.font = "10px Segoe UI";
+      ctx.fillStyle = "#6c757d";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxVal / 4) * i;
+        const y = paddingTop + gh - ((val / maxVal) * gh);
+        ctx.fillText(Math.round(val), paddingLeft - 8, y + 4);
+        
+        ctx.beginPath();
+        ctx.moveTo(paddingLeft, y);
+        ctx.lineTo(w - paddingRight, y);
+        ctx.strokeStyle = "#f1f3f5";
+        ctx.stroke();
+      }
+      
+      // Draw Bars
+      const barSpacing = gw / keys.length;
+      const barWidth = barSpacing * 0.6;
+      ctx.textAlign = "center";
+      
+      keys.forEach((key, idx) => {
+        const val = values[idx];
+        const barHeight = (val / maxVal) * gh;
+        const x = paddingLeft + (idx * barSpacing) + (barSpacing - barWidth) / 2;
+        const y = paddingTop + gh - barHeight;
+        
+        // Draw Fill
+        ctx.fillStyle = "#0d6efd";
+        ctx.fillRect(x, y, barWidth, barHeight);
+        
+        // Value Text above bar
+        ctx.fillStyle = "#212529";
+        ctx.fillText(val, x + barWidth / 2, y - 6);
+        
+        // Label below bar
+        ctx.fillStyle = "#6c757d";
+        // truncate if too long
+        let label = key;
+        if (label.length > 8) label = label.slice(0, 7) + "..";
+        ctx.fillText(label, x + barWidth / 2, h - paddingBottom + 16);
+      });
+    });
+}
+
+function renderAppointmentLineChart() {
+  const canvas = document.getElementById("appointmentsLineChart");
+  if (!canvas) return;
+  
+  fetch("/analytics/data/appointments")
+    .then(res => res.json())
+    .then(data => {
+      const trends = data.monthly_trends;
+      const months = Object.keys(trends);
+      
+      if (months.length === 0) {
+        drawEmptyState(canvas, "No appointment logs recorded.");
+        return;
+      }
+      
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      
+      const paddingLeft = 50;
+      const paddingBottom = 40;
+      const paddingTop = 20;
+      const paddingRight = 20;
+      
+      const gw = w - paddingLeft - paddingRight;
+      const gh = h - paddingTop - paddingBottom;
+      
+      ctx.strokeStyle = "#dee2e6";
+      ctx.strokeRect(paddingLeft, paddingTop, gw, gh);
+      
+      // Calculate totals per month
+      const monthlyTotals = months.map(m => {
+        return Object.values(trends[m]).reduce((sum, current) => sum + current, 0);
+      });
+      
+      const maxVal = Math.max(...monthlyTotals) * 1.1 || 10;
+      
+      // Draw Y guidelines
+      ctx.font = "10px Segoe UI";
+      ctx.fillStyle = "#6c757d";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxVal / 4) * i;
+        const y = paddingTop + gh - ((val / maxVal) * gh);
+        ctx.fillText(Math.round(val), paddingLeft - 8, y + 4);
+      }
+      
+      // Draw Line
+      const stepX = gw / (months.length - 1 || 1);
+      const points = [];
+      
+      months.forEach((month, idx) => {
+        const val = monthlyTotals[idx];
+        const x = paddingLeft + (idx * stepX);
+        const y = paddingTop + gh - ((val / maxVal) * gh);
+        points.push({ x, y, val, label: month });
+      });
+      
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      ctx.strokeStyle = "#198754";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      // Draw dots
+      ctx.textAlign = "center";
+      points.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = "#198754";
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        
+        ctx.fillStyle = "#212529";
+        ctx.fillText(p.val, p.x, p.y - 10);
+        
+        ctx.fillStyle = "#6c757d";
+        ctx.fillText(p.label, p.x, h - paddingBottom + 16);
+      });
+    });
+}
+
+function renderPipelinePieChart() {
+  const canvas = document.getElementById("pipelinesPieChart");
+  if (!canvas) return;
+  
+  fetch("/analytics/data/pipelines")
+    .then(res => res.json())
+    .then(data => {
+      if (data.total_runs === 0) {
+        drawEmptyState(canvas, "No ingestion runs recorded.");
+        return;
+      }
+      
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      
+      const centerX = w / 3;
+      const centerY = h / 2;
+      const radius = Math.min(centerX, centerY) * 0.8;
+      
+      const values = [data.completed, data.failed, data.cancelled];
+      const colors = ["#198754", "#dc3545", "#6c757d"];
+      const labels = ["Success", "Failed", "Cancelled"];
+      const total = data.total_runs;
+      
+      let startAngle = 0;
+      
+      // Draw pie slices
+      values.forEach((val, idx) => {
+        if (val === 0) return;
+        const sliceAngle = (val / total) * 2 * Math.PI;
+        
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+        ctx.closePath();
+        
+        ctx.fillStyle = colors[idx];
+        ctx.fill();
+        
+        startAngle += sliceAngle;
+      });
+      
+      // Draw Legend
+      ctx.textAlign = "left";
+      ctx.font = "12px Segoe UI";
+      
+      labels.forEach((label, idx) => {
+        const val = values[idx];
+        const percent = ((val / total) * 100).toFixed(1);
+        const y = centerY - 40 + (idx * 30);
+        
+        // Color block
+        ctx.fillStyle = colors[idx];
+        ctx.fillRect(w * 0.6, y - 10, 16, 16);
+        
+        // Text
+        ctx.fillStyle = "#212529";
+        ctx.fillText(`${label}: ${val} (${percent}%)`, w * 0.68, y + 2);
+      });
+    });
+}
+
+function drawEmptyState(canvas, text) {
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#6c757d";
+  ctx.font = "14px Segoe UI";
+  ctx.textAlign = "center";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+}
+</script>
+{% endblock %}

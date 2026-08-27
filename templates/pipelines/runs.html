@@ -1,0 +1,113 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Pipeline Execution History{% endblock %}
+{% block page_title %}Pipeline Execution History{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <p style="color: var(--secondary-color);">Review batch ingestion runs, processed records counters, and error statistics.</p>
+</div>
+
+<!-- Filters Toolbar -->
+<form action="{{ url_for('pipelines.runs_list') }}" method="GET" class="toolbar">
+  <div class="toolbar-group">
+    <label class="form-label">Pipeline Ingestion</label>
+    <select name="pipeline_id" class="form-control">
+      <option value="">All Pipelines</option>
+      {% for pipe in pipelines %}
+        <option value="{{ pipe.id }}" {% if pipeline_id == pipe.id|string %}selected{% endif %}>{{ pipe.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Execution Status</label>
+    <select name="status" class="form-control">
+      <option value="">All Statuses</option>
+      <option value="Pending" {% if status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="Running" {% if status == 'Running' %}selected{% endif %}>Running</option>
+      <option value="Completed" {% if status == 'Completed' %}selected{% endif %}>Completed</option>
+      <option value="Failed" {% if status == 'Failed' %}selected{% endif %}>Failed</option>
+    </select>
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<!-- Table Grid of Runs -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Run ID</th>
+            <th>Pipeline Ingest</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Processed</th>
+            <th>Accepted</th>
+            <th>Rejected</th>
+            <th>Error Count</th>
+            <th>Status</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for run in pagination.items %}
+          <tr>
+            <td><strong>#{{ run.id }}</strong></td>
+            <td>{{ run.pipeline.name }}</td>
+            <td>{{ run.start_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>{{ run.end_time.strftime('%Y-%m-%d %H:%M:%S') if run.end_time else 'Running...' }}</td>
+            <td><strong>{{ run.records_processed }}</strong></td>
+            <td><span style="color: var(--success-color); font-weight: bold;">{{ run.records_accepted }}</span></td>
+            <td><span style="color: var(--danger-color); font-weight: bold;">{{ run.records_rejected }}</span></td>
+            <td>{{ run.error_count }}</td>
+            <td>
+              <span class="badge badge-{{ run.status.lower() }}">{{ run.status }}</span>
+            </td>
+            <td style="text-align: right; white-space: nowrap;">
+              <a href="{{ url_for('pipelines.run_details', run_id=run.id) }}" class="btn btn-secondary btn-sm">
+                <i class="fa fa-scroll"></i> View Audit Logs
+              </a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="10" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No pipeline run records found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('pipelines.runs_list', page=pagination.prev_num, pipeline_id=pipeline_id, status=status) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('pipelines.runs_list', page=page_num, pipeline_id=pipeline_id, status=status) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('pipelines.runs_list', page=pagination.next_num, pipeline_id=pipeline_id, status=status) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Write Prescription{% endblock %}
+{% block page_title %}Write Prescription{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{% if mapped_patient %}{{ url_for('patients.detail', patient_id=mapped_patient.id) }}{% else %}{{ url_for('prescriptions.index') }}{% endif %}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<!-- Safety Notice Boundary -->
+<div style="background-color: #f8f9fa; border-left: 4px solid var(--danger-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: #495057; display: flex; align-items: center; gap: 0.75rem;">
+  <i class="fa fa-exclamation-triangle" style="color: var(--danger-color); font-size: 1.2rem;"></i>
+  <span>
+    <strong>Safety Notice:</strong> CareFlow does not automatically recommend drugs, adjust dosages, or predict drug conflicts. ATTENDING PRACTITIONERS MUST MANUALLY INPUT ALL PRESCRIBED MEDICINES, DOSAGES, AND SCHEDULINGS.
+  </span>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Prescription Order Form</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('prescriptions.create', patient_id=mapped_patient.id if mapped_patient else '') }}" method="POST">
+      
+      <!-- Patient Chart -->
+      <div class="form-group">
+        <label for="patient_id" class="form-label">Patient Chart *</label>
+        {% if mapped_patient %}
+          <input type="hidden" name="patient_id" value="{{ mapped_patient.id }}">
+          <input type="text" class="form-control" value="{{ mapped_patient.full_name }} ({{ mapped_patient.patient_code }})" disabled>
+        {% else %}
+          <select id="patient_id" name="patient_id" class="form-control" required>
+            <option value="">Select Patient</option>
+            {% for pat in patients %}
+              <option value="{{ pat.id }}">{{ pat.full_name }} ({{ pat.patient_code }})</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      </div>
+      
+      <!-- Prescribing Doctor -->
+      <div class="form-group">
+        <label for="doctor_id" class="form-label">Prescribing Physician *</label>
+        {% if mapped_doctor %}
+          <input type="hidden" name="doctor_id" value="{{ mapped_doctor.id }}">
+          <input type="text" class="form-control" value="Dr. {{ mapped_doctor.name }} ({{ mapped_doctor.specialization }})" disabled>
+        {% else %}
+          <select id="doctor_id" name="doctor_id" class="form-control" required>
+            <option value="">Select Prescribing Doctor</option>
+            {% for doc in doctors %}
+              <option value="{{ doc.id }}">Dr. {{ doc.name }} ({{ doc.specialization }})</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      </div>
+      
+      <!-- Dynamic Prescription Items -->
+      <div style="margin-top: 2rem;">
+        <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Medications List</span>
+          <button id="add-prescription-row-btn" class="btn btn-secondary btn-sm">
+            <i class="fa fa-plus"></i> Add Medication
+          </button>
+        </h3>
+        
+        <!-- Table Column Headers -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 2fr 40px; gap: 0.5rem; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">
+          <div>Medicine Name *</div>
+          <div>Dosage *</div>
+          <div>Frequency *</div>
+          <div>Duration (Days) *</div>
+          <div>Instructions</div>
+          <div></div>
+        </div>
+        
+        <!-- Target container for dynamic rows -->
+        <div id="prescription-items-body">
+          <!-- Always start with one row initially -->
+          <div class="dynamic-prescription-row">
+            <div>
+              <select name="medicine_ids[]" class="form-control" required>
+                <option value="">Select Medicine</option>
+                {% for med in medicines %}
+                  <option value="{{ med.id }}">{{ med.name }} ({{ med.generic_name }} - {{ med.dosage_description }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <input type="text" name="dosages[]" class="form-control" placeholder="e.g. 1 tablet" required>
+            </div>
+            <div>
+              <input type="text" name="frequencies[]" class="form-control" placeholder="e.g. Twice daily" required>
+            </div>
+            <div>
+              <input type="number" name="durations[]" class="form-control" min="1" placeholder="Days" required>
+            </div>
+            <div>
+              <input type="text" name="instructions[]" class="form-control" placeholder="e.g. After meals">
+            </div>
+            <div style="text-align: center;">
+              <button class="btn btn-danger btn-sm delete-row-btn" style="padding: 0.4rem 0.6rem;"><i class="fa fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Prescription Notes -->
+      <div class="form-group" style="margin-top: 1.5rem;">
+        <label for="notes" class="form-label">General Prescription Notes (Optional)</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Provide general notes, renewal details, pharmacies notes..."></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-success" style="padding: 0.6rem 1.5rem;">
+          <i class="fa fa-prescription"></i> Authorize & Sign Prescription
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- HTML5 template element for dynamic rows cloning -->
+<template id="prescription-row-template">
+  <div class="dynamic-prescription-row">
+    <div>
+      <select name="medicine_ids[]" class="form-control" required>
+        <option value="">Select Medicine</option>
+        {% for med in medicines %}
+          <option value="{{ med.id }}">{{ med.name }} ({{ med.generic_name }} - {{ med.dosage_description }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <input type="text" name="dosages[]" class="form-control" placeholder="e.g. 1 tablet" required>
+    </div>
+    <div>
+      <input type="text" name="frequencies[]" class="form-control" placeholder="e.g. Twice daily" required>
+    </div>
+    <div>
+      <input type="number" name="durations[]" class="form-control" min="1" placeholder="Days" required>
+    </div>
+    <div>
+      <input type="text" name="instructions[]" class="form-control" placeholder="e.g. After meals">
+    </div>
+    <div style="text-align: center;">
+      <button class="btn btn-danger btn-sm delete-row-btn" style="padding: 0.4rem 0.6rem;"><i class="fa fa-trash"></i></button>
+    </div>
+  </div>
+</template>
+{% endblock %}

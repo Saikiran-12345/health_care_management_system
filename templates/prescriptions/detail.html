@@ -1,0 +1,114 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Prescription Chart #{{ prescription.id }}{% endblock %}
+{% block page_title %}Prescription Details{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+  <a href="{{ url_for('prescriptions.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Back to Prescriptions List
+  </a>
+  
+  {% if current_user_role in ['Administrator', 'Doctor'] and prescription.status == 'Active' %}
+    {% if current_user_role == 'Administrator' or prescription.doctor_id == session.get('user_id') %}
+    <form action="{{ url_for('prescriptions.cancel', prescription_id=prescription.id) }}" method="POST" onsubmit="return confirm('Cancel this prescription?');">
+      <button type="submit" class="btn btn-danger">
+        <i class="fa fa-ban"></i> Cancel Prescription
+      </button>
+    </form>
+    {% endif %}
+  {% endif %}
+</div>
+
+<!-- Safety Notice Boundary -->
+<div style="background-color: #f8f9fa; border-left: 4px solid var(--success-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: #495057; display: flex; align-items: center; gap: 0.75rem;">
+  <i class="fa fa-shield-halved" style="color: var(--success-color); font-size: 1.2rem;"></i>
+  <span>
+    <strong>Pharmacy Safety Compliance:</strong> Prescriptions are generated and signed off manually by the prescribing doctor. No automated drug recommendation routines are performed. Always check labels and instructions before administration.
+  </span>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Prescription Chart Record - ID: #{{ prescription.id }}</span>
+    <span class="badge badge-{{ prescription.status.lower() }}">{{ prescription.status }}</span>
+  </div>
+  <div class="card-body">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+      <div>
+        <h4 style="color: var(--secondary-color); font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase;">Prescribing Physician</h4>
+        <p style="font-size: 1.1rem; font-weight: bold;">Dr. {{ prescription.doctor.name }}</p>
+        <p style="color: var(--secondary-color); font-size: 0.9rem;">Specialization: {{ prescription.doctor.specialization }} | License: {{ prescription.doctor.license_reference }}</p>
+      </div>
+      <div>
+        <h4 style="color: var(--secondary-color); font-size: 0.95rem; margin-bottom: 0.5rem; text-transform: uppercase;">Patient Chart</h4>
+        <p style="font-size: 1.1rem; font-weight: bold;">
+          <a href="{{ url_for('patients.detail', patient_id=prescription.patient_id) }}" style="text-decoration: none; color: var(--primary-color);">
+            {{ prescription.patient.full_name }}
+          </a>
+        </p>
+        <p style="color: var(--secondary-color); font-size: 0.9rem;">Patient Code: {{ prescription.patient.patient_code }} | Age: {{ prescription.patient.age }} yrs</p>
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">
+        Prescribed Medications & Instructions
+      </h3>
+      
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Generic Name</th>
+              <th>Dosage</th>
+              <th>Frequency</th>
+              <th>Duration</th>
+              <th>Administration Instructions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in prescription.items %}
+            <tr>
+              <td>
+                <strong>{{ item.medicine.name }}</strong><br>
+                <small style="color: var(--secondary-color);">Code: {{ item.medicine.medicine_code }}</small>
+              </td>
+              <td><em>{{ item.medicine.generic_name }}</em></td>
+              <td><code>{{ item.dosage }}</code></td>
+              <td>{{ item.frequency }}</td>
+              <td>{{ item.duration }} days</td>
+              <td>{{ item.instructions or 'Take as directed.' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Notes and Metadata -->
+    {% if prescription.notes %}
+    <div style="margin-bottom: 1.5rem;">
+      <h4 style="color: var(--secondary-color); font-size: 0.9rem; margin-bottom: 0.5rem; text-transform: uppercase;">General Doctor Notes</h4>
+      <p style="background-color: var(--bg-light); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--border-radius); font-size: 0.95rem;">
+        {{ prescription.notes }}
+      </p>
+    </div>
+    {% endif %}
+    
+    <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: var(--secondary-color);">
+      <div>
+        <span>Date Prescribed: </span>
+        <strong style="color: var(--text-dark);">{{ prescription.date_prescribed.strftime('%Y-%m-%d') }}</strong>
+      </div>
+      <div style="text-align: right;">
+        <span style="font-family: 'Courier New', Courier, monospace; display: block; border-bottom: 1px dashed var(--secondary-color); padding-bottom: 2px;">
+          Dr. {{ prescription.doctor.name }}
+        </span>
+        <span style="font-size: 0.75rem;">Authorized Digital Signature</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

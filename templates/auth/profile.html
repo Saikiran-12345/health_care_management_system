@@ -1,0 +1,92 @@
+{% extends 'base/base.html' %}
+
+{% block title %}User Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Manage Account Settings</span>
+  </div>
+  <div class="card-body">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+      <!-- Update Form -->
+      <div>
+        <form action="{{ url_for('auth.profile') }}" method="POST">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" class="form-control" value="{{ user.name }}" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control" value="{{ user.email }}" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Change Password (Leave blank to keep current)</label>
+            <input type="password" name="password" class="form-control" placeholder="••••••••">
+          </div>
+          
+          <div style="margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa fa-save"></i> Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+      
+      <!-- User Info Card -->
+      <div style="background-color: var(--bg-light); padding: 1.5rem; border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+        <h4 style="margin-bottom: 1rem; color: var(--primary-color);">Account Metadata</h4>
+        
+        <ul class="info-list" style="margin-bottom: 1.5rem;">
+          <li>
+            <span>System Role</span>
+            <span class="badge badge-active" style="text-transform: uppercase;">{{ user.role }}</span>
+          </li>
+          <li>
+            <span>Account Status</span>
+            <span>{{ user.status }}</span>
+          </li>
+          <li>
+            <span>Registered Date</span>
+            <span>{{ user.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+          </li>
+          <li>
+            <span>Last Login Time</span>
+            <span>{{ user.last_login.strftime('%Y-%m-%d %H:%M') if user.last_login else 'Never' }}</span>
+          </li>
+        </ul>
+        
+        {% if patient %}
+        <h4 style="margin-bottom: 1rem; color: var(--primary-color); border-top: 1px solid var(--border-color); padding-top: 1rem;">Linked Patient Profile</h4>
+        <ul class="info-list">
+          <li>
+            <span>Patient ID Code</span>
+            <strong>{{ patient.patient_code }}</strong>
+          </li>
+          <li>
+            <span>Date of Birth</span>
+            <span>{{ patient.dob.strftime('%Y-%m-%d') }} (Age: {{ patient.age }})</span>
+          </li>
+          <li>
+            <span>Gender</span>
+            <span>{{ patient.gender }}</span>
+          </li>
+          <li>
+            <span>Blood Group</span>
+            <span>{{ patient.blood_group or 'Not Specified' }}</span>
+          </li>
+        </ul>
+        <div style="margin-top: 1rem;">
+          <a href="{{ url_for('patients.detail', patient_id=patient.id) }}" class="btn btn-secondary btn-sm">
+            <i class="fa fa-eye"></i> View Full Chart
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

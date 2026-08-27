@@ -1,0 +1,50 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Add Insurance Policy{% endblock %}
+{% block page_title %}Register Patient Insurance Policy{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('patients.detail', patient_id=patient.id) }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return to Chart
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Register Insurance Policy - {{ patient.full_name }} ({{ patient.patient_code }})</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('insurance.create_policy', patient_id=patient.id) }}" method="POST">
+      
+      <div class="form-group">
+        <label for="provider_name" class="form-label">Insurance Provider / Carrier Name *</label>
+        <input type="text" id="provider_name" name="provider_name" class="form-control" required placeholder="e.g. Blue Cross, Aetna, Cigna">
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="policy_number" class="form-label">Insurance Policy Number *</label>
+          <input type="text" id="policy_number" name="policy_number" class="form-control" required placeholder="e.g. POL-99881122">
+        </div>
+        
+        <div class="form-group">
+          <label for="expiry_date" class="form-label">Coverage Expiration Date *</label>
+          <input type="date" id="expiry_date" name="expiry_date" class="form-control" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="coverage_details" class="form-label">Coverage Exclusions / Co-pay Details</label>
+        <textarea id="coverage_details" name="coverage_details" class="form-control" rows="4" placeholder="e.g. $20 co-pay for primary visits, excludes elective procedures..."></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-save"></i> Save Insurance Card
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Clinic Waitlist Queue{% endblock %}
+{% block page_title %}Clinic Waiting Room Queue{% endblock %}
+
+{% block content %}
+<!-- Queue Analytics Row -->
+<div class="card-grid" style="margin-bottom: 2rem;">
+  <!-- Total Waiting -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Active Waiting List</h3>
+      <div class="kpi-value">{{ queue | length }}</div>
+      <small style="color: var(--secondary-color);">Patients in clinic lobby</small>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-users"></i>
+    </div>
+  </div>
+  
+  <!-- Average Wait Time -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Average Wait Time</h3>
+      <div class="kpi-value">{{ stats.overall_avg_minutes }} min</div>
+      <small style="color: var(--secondary-color);">Calculated via rolling wait durations</small>
+    </div>
+    <div class="kpi-icon kpi-green">
+      <i class="fa fa-clock"></i>
+    </div>
+  </div>
+  
+  <!-- Urgent Wait Time -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Urgent Avg Wait</h3>
+      <div class="kpi-value">{{ stats.urgent_avg_minutes }} min</div>
+      <small style="color: var(--secondary-color);">STAT / Urgent triage targets</small>
+    </div>
+    <div class="kpi-icon kpi-yellow">
+      <i class="fa fa-triangle-exclamation"></i>
+    </div>
+  </div>
+  
+  <!-- Total Processed -->
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Total Visits Processed</h3>
+      <div class="kpi-value">{{ stats.total_processed }}</div>
+      <small style="color: var(--secondary-color);">All-time patient check-ins</small>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-check-double"></i>
+    </div>
+  </div>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <h2 style="font-size: 1.2rem; color: var(--primary-color);">Waiting Room Live Registry Board</h2>
+  {% if current_user_role in ['Administrator', 'Receptionist'] %}
+  <a href="{{ url_for('queues.check_in') }}" class="btn btn-primary">
+    <i class="fa fa-user-check"></i> Check-in Patient
+  </a>
+  {% endif %}
+</div>
+
+<!-- Table Board -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Patient</th>
+            <th>Checked-in Time</th>
+            <th>Triage Priority</th>
+            <th>Triage Status</th>
+            <th>Notes</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in queue %}
+          <tr>
+            <td>
+              <strong style="font-size: 1.2rem; color: var(--secondary-color);">#{{ loop.index }}</strong>
+            </td>
+            <td>
+              <a href="{{ url_for('patients.detail', patient_id=entry.patient_id) }}" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">
+                {{ entry.patient.full_name }}
+              </a><br>
+              <small style="color: var(--secondary-color);">Code: {{ entry.patient.patient_code }}</small>
+            </td>
+            <td>{{ entry.arrival_time.strftime('%H:%M:%S') }} <small style="color: var(--secondary-color);">({{ entry.arrival_time.strftime('%Y-%m-%d') }})</small></td>
+            <td>
+              <span class="badge badge-{{ 'danger' if entry.triage_priority == 'Emergent' else ('warning' if entry.triage_priority == 'Urgent' else 'active') }}">
+                {{ entry.triage_priority }}
+              </span>
+            </td>
+            <td>
+              <span class="badge badge-{{ 'active' if entry.status == 'In Consultation' else 'warning' }}">{{ entry.status }}</span>
+            </td>
+            <td><small>{{ entry.notes or '' }}</small></td>
+            <td style="text-align: right; white-space: nowrap;">
+              {% if entry.status in ['Waiting', 'Triage'] %}
+                {% if current_user_role in ['Administrator', 'Doctor'] %}
+                <form action="{{ url_for('queues.start_consult', entry_id=entry.id) }}" method="POST" style="display: inline-block;">
+                  <button type="submit" class="btn btn-primary btn-sm">
+                    <i class="fa fa-stethoscope"></i> Call Patient
+                  </button>
+                </form>
+                {% endif %}
+              {% elif entry.status == 'In Consultation' %}
+                {% if current_user_role in ['Administrator', 'Doctor'] %}
+                <form action="{{ url_for('queues.discharge', entry_id=entry.id) }}" method="POST" style="display: inline-block;">
+                  <button type="submit" class="btn btn-success btn-sm">
+                    <i class="fa fa-door-open"></i> Conclude & Discharge
+                  </button>
+                </form>
+                {% endif %}
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="7" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              <i class="fa fa-circle-info" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+              No patients checked in. Clinic lobby waiting room is currently empty.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Pipeline Run #{{ run.id }}{% endblock %}
+{% block page_title %}Pipeline Execution Audit{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+  <a href="{{ url_for('pipelines.runs_list') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Back to Execution History
+  </a>
+</div>
+
+<div class="detail-grid">
+  <!-- Left Side: Run stats summary -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Run Statistics</span>
+        <span class="badge badge-{{ run.status.lower() }}">{{ run.status }}</span>
+      </div>
+      <div class="card-body">
+        <ul class="info-list" style="margin-bottom: 1.5rem;">
+          <li>
+            <span>Pipeline Name</span>
+            <strong>{{ run.pipeline.name }}</strong>
+          </li>
+          <li>
+            <span>Execution Start</span>
+            <span>{{ run.start_time.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+          </li>
+          <li>
+            <span>Execution End</span>
+            <span>{{ run.end_time.strftime('%Y-%m-%d %H:%M:%S') if run.end_time else 'N/A' }}</span>
+          </li>
+          <li>
+            <span>Total Processed</span>
+            <strong>{{ run.records_processed }}</strong>
+          </li>
+          <li>
+            <span>Accepted Records</span>
+            <span style="color: var(--success-color); font-weight: bold;">{{ run.records_accepted }}</span>
+          </li>
+          <li>
+            <span>Rejected Records</span>
+            <span style="color: var(--danger-color); font-weight: bold;">{{ run.records_rejected }}</span>
+          </li>
+          <li>
+            <span>Validation Errors</span>
+            <span>{{ run.error_count }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Right Side: Terminal log and Error details -->
+  <div>
+    <!-- Console logs output window -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Execution Console Output Logs</span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <pre style="background-color: #1e1e1e; color: #d4d4d4; font-family: 'Courier New', Courier, monospace; padding: 1.5rem; border-radius: 0 0 var(--border-radius) var(--border-radius); font-size: 0.85rem; overflow-y: auto; max-height: 250px; text-align: left; margin: 0; white-space: pre-wrap;">{{ run.logs or 'No execution output logged.' }}</pre>
+      </div>
+    </div>
+    
+    <!-- Table of row errors if any -->
+    <div class="card" style="margin-top: 1.5rem;">
+      <div class="card-header">
+        <span class="card-title">Row-Level Validation Failures ({{ errors | length }})</span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Row Index</th>
+                <th>Validation Error Reason</th>
+                <th>Failure Stage</th>
+                <th>Raw Record Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for err in errors %}
+              <tr>
+                <td><strong>#{{ err.record_index }}</strong></td>
+                <td>
+                  <span style="color: var(--danger-color); font-weight: 500;">{{ err.error_message }}</span>
+                </td>
+                <td><span class="badge badge-warning">{{ err.step }}</span></td>
+                <td>
+                  <code style="font-size: 0.75rem; background-color: #f1f3f5; padding: 0.2rem 0.4rem; border-radius: 3px; display: block; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ err.raw_data }}">
+                    {{ err.raw_data }}
+                  </code>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--success-color); padding: 2rem;">
+                  <i class="fa fa-circle-check"></i> Zero records rejected. All rows passed validation rules.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

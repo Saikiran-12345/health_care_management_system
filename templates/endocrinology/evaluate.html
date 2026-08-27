@@ -1,0 +1,47 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Glycemic Check - {{ patient.full_name }}{% endblock %}
+{% block page_title %}Glycemic Control Evaluation{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('endocrinology.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Glycemic Control: {{ patient.full_name }} ({{ patient.patient_code }})</span>
+  </div>
+  <div class="card-body">
+    <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; margin-bottom: 2rem;">
+      <div style="font-size: 1rem; color: var(--secondary-color); text-transform: uppercase; margin-bottom: 0.5rem;">Latest Blood Glucose</div>
+      {% if evaluation.glucose_value %}
+        <div style="font-size: 3rem; font-weight: bold; color: {% if evaluation.glucose_value >= 126.0 %}var(--danger-color){% elif evaluation.glucose_value >= 100.0 %}#ffc107{% else %}var(--success-color){% endif %}; margin-bottom: 0.5rem;">
+          {{ evaluation.glucose_value | int }} mg/dL
+        </div>
+      {% else %}
+        <div style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 0.5rem;">No Records</div>
+      {% endif %}
+      <span class="badge badge-{% if evaluation.glucose_value and evaluation.glucose_value >= 126.0 %}danger{% elif evaluation.glucose_value and evaluation.glucose_value >= 100.0 %}warning{% else %}active{% endif %}" style="font-size: 1rem; padding: 0.5rem 1rem;">
+        {{ evaluation.status }}
+      </span>
+    </div>
+    
+    <div style="background-color: #f7f9ff; border: 1px solid #e0e8ff; border-radius: var(--border-radius); padding: 1.25rem; margin-bottom: 2rem;">
+      <h4 style="font-size: 0.95rem; text-transform: uppercase; color: var(--primary-color); margin-bottom: 0.5rem;">Glycemic Alert Directive</h4>
+      <p style="font-size: 1.05rem; font-weight: bold; color: #333;">
+        {{ evaluation.action_alert }}
+      </p>
+      {% if evaluation.recorded_date %}
+        <small style="color: var(--secondary-color); display: block; margin-top: 0.5rem;">Last checked: {{ evaluation.recorded_date.strftime('%Y-%m-%d %H:%M') }} UTC</small>
+      {% endif %}
+    </div>
+    
+    <div style="background-color: #fff8f8; border: 1px solid #ffebeb; border-radius: var(--border-radius); padding: 1rem; font-size: 0.9rem; color: #721c24;">
+      <strong>Note:</strong> Metabolic evaluations represent screening indicators based on vital records. It does not replace medical diagnostics. Refer to endocrinology consultants.
+    </div>
+  </div>
+</div>
+{% endblock %}

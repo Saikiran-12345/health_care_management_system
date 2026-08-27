@@ -1,0 +1,126 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Medicines Registry{% endblock %}
+{% block page_title %}Pharmacy Medicines Catalog{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+  <div>
+    <p style="color: var(--secondary-color);">Search and view clinical medicines catalog.</p>
+  </div>
+  {% if current_user_role in ['Administrator', 'Receptionist', 'Doctor'] %}
+  <a href="{{ url_for('medicines.create') }}" class="btn btn-primary">
+    <i class="fa fa-plus"></i> Add Medicine
+  </a>
+  {% endif %}
+</div>
+
+<!-- Filters Toolbar -->
+<form action="{{ url_for('medicines.index') }}" method="GET" class="toolbar">
+  <div class="toolbar-group" style="flex-grow: 2;">
+    <label class="form-label">Search Keyword</label>
+    <input type="text" name="query" class="form-control" placeholder="Search by name, generic name, medicine code..." value="{{ query }}">
+  </div>
+  
+  <div class="toolbar-group">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-control">
+      <option value="Active" {% if status == 'Active' %}selected{% endif %}>Active</option>
+      <option value="Inactive" {% if status == 'Inactive' %}selected{% endif %}>Inactive</option>
+      <option value="" {% if status == '' %}selected{% endif %}>All States</option>
+    </select>
+  </div>
+  
+  <div>
+    <button type="submit" class="btn btn-secondary">
+      <i class="fa fa-filter"></i> Apply Filters
+    </button>
+  </div>
+</form>
+
+<!-- Results List -->
+<div class="card">
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Generic Name</th>
+            <th>Dosage Description</th>
+            <th>Form Type</th>
+            <th>Notes</th>
+            <th>Status</th>
+            {% if current_user_role in ['Administrator', 'Receptionist', 'Doctor'] %}
+              <th style="text-align: right;">Actions</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for med in pagination.items %}
+          <tr>
+            <td>
+              <span class="badge badge-active" style="font-family: monospace;">{{ med.medicine_code }}</span>
+            </td>
+            <td>
+              <strong>{{ med.name }}</strong>
+            </td>
+            <td><em>{{ med.generic_name }}</em></td>
+            <td><code>{{ med.dosage_description }}</code></td>
+            <td>{{ med.form }}</td>
+            <td>{{ med.notes or '' }}</td>
+            <td>
+              <span class="badge badge-{{ 'active' if med.status == 'Active' else 'danger' }}">{{ med.status }}</span>
+            </td>
+            {% if current_user_role in ['Administrator', 'Receptionist', 'Doctor'] %}
+            <td style="text-align: right; white-space: nowrap;">
+              <a href="{{ url_for('medicines.edit', medicine_id=med.id) }}" class="btn btn-secondary btn-sm" title="Edit Catalog Item">
+                <i class="fa fa-edit"></i> Edit
+              </a>
+              {% if med.status == 'Active' %}
+              <form action="{{ url_for('medicines.deactivate', medicine_id=med.id) }}" method="POST" style="display: inline-block;" onsubmit="return confirm('Deactivate medicine?');">
+                <button type="submit" class="btn btn-danger btn-sm">Deactivate</button>
+              </form>
+              {% else %}
+              <form action="{{ url_for('medicines.activate', medicine_id=med.id) }}" method="POST" style="display: inline-block;">
+                <button type="submit" class="btn btn-success btn-sm">Activate</button>
+              </form>
+              {% endif %}
+            </td>
+            {% endif %}
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No medicines found matching filter terms.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<ul class="pagination">
+  <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+    <a href="{{ url_for('medicines.index', page=pagination.prev_num, query=query, status=status) }}" class="page-link">Previous</a>
+  </li>
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a href="{{ url_for('medicines.index', page=page_num, query=query, status=status) }}" class="page-link">{{ page_num }}</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">...</span></li>
+    {% endif %}
+  {% endfor %}
+  <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+    <a href="{{ url_for('medicines.index', page=pagination.next_num, query=query, status=status) }}" class="page-link">Next</a>
+  </li>
+</ul>
+{% endif %}
+{% endblock %}

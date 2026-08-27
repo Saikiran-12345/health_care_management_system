@@ -1,0 +1,64 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Order Diagnostic Test{% endblock %}
+{% block page_title %}Order Diagnostic / Lab Test{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('patients.detail', patient_id=patient.id) }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return to Chart
+  </a>
+</div>
+
+<div class="card" style="max-width: 650px;">
+  <div class="card-header">
+    <span class="card-title">Order Request - Patient: {{ patient.full_name }} ({{ patient.patient_code }})</span>
+  </div>
+  <div class="card-body">
+    <form action="{{ url_for('lab_orders.create', patient_id=patient.id) }}" method="POST">
+      
+      <div class="form-group">
+        <label for="doctor_id" class="form-label">Ordering Physician *</label>
+        <select id="doctor_id" name="doctor_id" class="form-control" required>
+          <option value="">Select Ordering Physician</option>
+          {% for doc in doctors %}
+            <option value="{{ doc.id }}">Dr. {{ doc.name }} ({{ doc.specialization }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="test_name" class="form-label">Test Name *</label>
+          <input type="text" id="test_name" name="test_name" class="form-control" required placeholder="e.g. Complete Blood Count, Lipid Panel, HbA1c">
+        </div>
+        
+        <div class="form-group">
+          <label for="code" class="form-label">Lab Test Code *</label>
+          <input type="text" id="code" name="code" class="form-control" required placeholder="e.g. CBC, LIPID, HBA1C" style="text-transform: uppercase;">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="priority" class="form-label">Test Priority *</label>
+        <select id="priority" name="priority" class="form-control" required>
+          <option value="Routine">Routine</option>
+          <option value="Urgent">Urgent</option>
+          <option value="STAT">STAT (Immediate)</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="instructions" class="form-label">Lab Instructions / Sample Type</label>
+        <textarea id="instructions" name="instructions" class="form-control" rows="3" placeholder="e.g. 12-hour fasting required, blood draw, serum sample..."></textarea>
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-file-medical"></i> Place Lab Order
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

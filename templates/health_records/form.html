@@ -1,0 +1,119 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if record %}Edit Consultation Notes{% else %}Log Consultation Notes{% endif %}{% endblock %}
+{% block page_title %}{% if record %}Edit Consult Log{% else %}Log Consult Notes{% endif %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{% if record %}{{ url_for('health_records.detail', record_id=record.id) }}{% else %}{{ url_for('health_records.index') }}{% endif %}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<!-- Safety Notice Boundary -->
+<div style="background-color: #f8f9fa; border-left: 4px solid var(--danger-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: #495057; display: flex; align-items: center; gap: 0.75rem;">
+  <i class="fa fa-exclamation-triangle" style="color: var(--danger-color); font-size: 1.2rem;"></i>
+  <span>
+    <strong>Safety Boundary Notice:</strong> Attending practitioners must manually enter all diagnostic observations, symptom histories, and clinical advices. The CareFlow application does not calculate diagnostic recommendations, clinical suggestions, or automate medication selections.
+  </span>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Consultation Clinical Records Form</span>
+  </div>
+  <div class="card-body">
+    <form action="{% if record %}{{ url_for('health_records.edit', record_id=record.id) }}{% else %}{{ url_for('health_records.create', appointment_id=appointment.id if appointment else '') }}{% endif %}" method="POST">
+      
+      {% if not record %}
+        <!-- Patient Selector (Locked if pre-populated) -->
+        <div class="form-group">
+          <label for="patient_id" class="form-label">Patient Chart *</label>
+          {% if appointment %}
+            <input type="hidden" name="patient_id" value="{{ appointment.patient_id }}">
+            <input type="text" class="form-control" value="{{ appointment.patient.full_name }} ({{ appointment.patient.patient_code }})" disabled>
+          {% elif request.args.get('patient_id') %}
+            <!-- If patient_id passed in URL -->
+            {% set pat_arg = request.args.get('patient_id')|int %}
+            <select name="patient_id" class="form-control" required>
+              {% for pat in patients %}
+                {% if pat.id == pat_arg %}
+                  <option value="{{ pat.id }}" selected>{{ pat.full_name }} ({{ pat.patient_code }})</option>
+                {% endif %}
+              {% endfor %}
+            </select>
+          {% else %}
+            <select id="patient_id" name="patient_id" class="form-control" required>
+              <option value="">Select Patient</option>
+              {% for pat in patients %}
+                <option value="{{ pat.id }}">{{ pat.full_name }} ({{ pat.patient_code }})</option>
+              {% endfor %}
+            </select>
+          {% endif %}
+        </div>
+        
+        <!-- Doctor Selector (Locked if Doctor role) -->
+        <div class="form-group">
+          <label for="doctor_id" class="form-label">Attending Doctor *</label>
+          {% if mapped_doctor %}
+            <input type="hidden" name="doctor_id" value="{{ mapped_doctor.id }}">
+            <input type="text" class="form-control" value="Dr. {{ mapped_doctor.name }} ({{ mapped_doctor.specialization }})" disabled>
+          {% elif appointment %}
+            <input type="hidden" name="doctor_id" value="{{ appointment.doctor_id }}">
+            <input type="text" class="form-control" value="Dr. {{ appointment.doctor.name }} ({{ appointment.doctor.specialization }})" disabled>
+          {% else %}
+            <select id="doctor_id" name="doctor_id" class="form-control" required>
+              <option value="">Select Attending Doctor</option>
+              {% for doc in doctors %}
+                <option value="{{ doc.id }}">Dr. {{ doc.name }} ({{ doc.specialization }})</option>
+              {% endfor %}
+            </select>
+          {% endif %}
+        </div>
+        
+        <div class="form-group">
+          <label for="visit_date" class="form-label">Visit Date *</label>
+          <input type="date" id="visit_date" name="visit_date" class="form-control" value="{{ date.today() if date else '' }}" required>
+        </div>
+      {% else %}
+        <!-- Display Static Metadata on Editing -->
+        <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <p><strong>Patient:</strong> {{ record.patient.full_name }} ({{ record.patient.patient_code }})</p>
+          <p><strong>Doctor:</strong> Dr. {{ record.doctor.name }}</p>
+          <p><strong>Visit Date:</strong> {{ record.visit_date.strftime('%Y-%m-%d') }}</p>
+        </div>
+      {% endif %}
+      
+      <!-- Symptoms Chief Complaint -->
+      <div class="form-group">
+        <label for="symptoms" class="form-label">Patient Symptoms / Chief Complaint *</label>
+        <textarea id="symptoms" name="symptoms" class="form-control" rows="4" required placeholder="Describe chief complaints, symptom durations, fever spikes, etc.">{{ record.symptoms if record else '' }}</textarea>
+      </div>
+      
+      <!-- Clinical Observations -->
+      <div class="form-group">
+        <label for="observations" class="form-label">Clinical Observations & Physical Examination *</label>
+        <textarea id="observations" name="observations" class="form-control" rows="4" required placeholder="Physical exam notes, heart/lung sounds, general appearance...">{{ record.observations if record else '' }}</textarea>
+      </div>
+      
+      <!-- Treatment notes -->
+      <div class="form-group">
+        <label for="treatment_notes" class="form-label">Treatment Plan & Clinical Advice *</label>
+        <textarea id="treatment_notes" name="treatment_notes" class="form-control" rows="4" required placeholder="Enter therapeutic advices, bed rest recommendations, lifestyle orders... Keep records descriptive.">{{ record.treatment_notes if record else '' }}</textarea>
+      </div>
+      
+      <!-- Follow-up date -->
+      <div class="form-group">
+        <label for="follow_up_date" class="form-label">Scheduled Follow-up Date (Optional)</label>
+        <input type="date" id="follow_up_date" name="follow_up_date" class="form-control" value="{{ record.follow_up_date.strftime('%Y-%m-%d') if (record and record.follow_up_date) else '' }}">
+      </div>
+      
+      <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.5rem;">
+          <i class="fa fa-save"></i> Save Consultation Record
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
