@@ -30,7 +30,7 @@ class Config:
     def get_database_url(cls):
         """Retrieves and normalizes the Database URL, falling back to SQLite if PostgreSQL is not active."""
         db_url = os.getenv("DATABASE_URL")
-        if not db_url:
+        if not db_url or "sqlite:///instance/" in db_url:
             # Fallback to local sqlite database in the project instance folder
             instance_dir = os.path.join(BASE_DIR, "instance")
             os.makedirs(instance_dir, exist_ok=True)
