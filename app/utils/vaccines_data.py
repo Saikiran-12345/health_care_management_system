@@ -1,4 +1,4 @@
-# Auto-generated standard Immunization vaccine reference directory
+# Standard clinical reference database of vaccine immunization types
 PRELOADED_VACCINES = [
     {
         "code": "VAC-001",
@@ -1348,6 +1348,276 @@ PRELOADED_VACCINES = [
         "dosage": "0.5 mL",
         "manufacturer": "Sanofi Pasteur",
         "disease_target": "Influenza",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-151",
+        "name": "Shingrix Dose 2",
+        "generic_name": "Zoster Vaccine Recombinant",
+        "dosage": "0.5 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Shingles",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-152",
+        "name": "Prevnar 20 Dose 3",
+        "generic_name": "Pneumococcal Conjugate",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer Inc",
+        "disease_target": "Pneumonia",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-153",
+        "name": "Pfizer Comirnaty Dose 1",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer-BioNTech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-154",
+        "name": "Moderna Spikevax Dose 2",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Moderna Biotech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-155",
+        "name": "M-M-R II Dose 3",
+        "generic_name": "Measles Mumps Rubella Live",
+        "dosage": "0.5 mL",
+        "manufacturer": "Merck Sharp & Dohme",
+        "disease_target": "Measles, Mumps, Rubella",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-156",
+        "name": "Engerix-B Dose 1",
+        "generic_name": "Hepatitis B Recombinant",
+        "dosage": "1.0 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Hepatitis B",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-157",
+        "name": "Gardasil 9 Dose 2",
+        "generic_name": "Human Papillomavirus",
+        "dosage": "0.5 mL",
+        "manufacturer": "Merck & Co",
+        "disease_target": "HPV",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-158",
+        "name": "Fluzone Dose 3",
+        "generic_name": "Influenza Quadrivalent",
+        "dosage": "0.5 mL",
+        "manufacturer": "Sanofi Pasteur",
+        "disease_target": "Influenza",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-159",
+        "name": "Shingrix Dose 1",
+        "generic_name": "Zoster Vaccine Recombinant",
+        "dosage": "0.5 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Shingles",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-160",
+        "name": "Prevnar 20 Dose 2",
+        "generic_name": "Pneumococcal Conjugate",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer Inc",
+        "disease_target": "Pneumonia",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-161",
+        "name": "Pfizer Comirnaty Dose 3",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer-BioNTech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-162",
+        "name": "Moderna Spikevax Dose 1",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Moderna Biotech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-163",
+        "name": "M-M-R II Dose 2",
+        "generic_name": "Measles Mumps Rubella Live",
+        "dosage": "0.5 mL",
+        "manufacturer": "Merck Sharp & Dohme",
+        "disease_target": "Measles, Mumps, Rubella",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-164",
+        "name": "Engerix-B Dose 3",
+        "generic_name": "Hepatitis B Recombinant",
+        "dosage": "1.0 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Hepatitis B",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-165",
+        "name": "Gardasil 9 Dose 1",
+        "generic_name": "Human Papillomavirus",
+        "dosage": "0.5 mL",
+        "manufacturer": "Merck & Co",
+        "disease_target": "HPV",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-166",
+        "name": "Fluzone Dose 2",
+        "generic_name": "Influenza Quadrivalent",
+        "dosage": "0.5 mL",
+        "manufacturer": "Sanofi Pasteur",
+        "disease_target": "Influenza",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-167",
+        "name": "Shingrix Dose 3",
+        "generic_name": "Zoster Vaccine Recombinant",
+        "dosage": "0.5 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Shingles",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-168",
+        "name": "Prevnar 20 Dose 1",
+        "generic_name": "Pneumococcal Conjugate",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer Inc",
+        "disease_target": "Pneumonia",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-169",
+        "name": "Pfizer Comirnaty Dose 2",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer-BioNTech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-170",
+        "name": "Moderna Spikevax Dose 3",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Moderna Biotech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-171",
+        "name": "M-M-R II Dose 1",
+        "generic_name": "Measles Mumps Rubella Live",
+        "dosage": "0.5 mL",
+        "manufacturer": "Merck Sharp & Dohme",
+        "disease_target": "Measles, Mumps, Rubella",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-172",
+        "name": "Engerix-B Dose 2",
+        "generic_name": "Hepatitis B Recombinant",
+        "dosage": "1.0 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Hepatitis B",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-173",
+        "name": "Gardasil 9 Dose 3",
+        "generic_name": "Human Papillomavirus",
+        "dosage": "0.5 mL",
+        "manufacturer": "Merck & Co",
+        "disease_target": "HPV",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-174",
+        "name": "Fluzone Dose 1",
+        "generic_name": "Influenza Quadrivalent",
+        "dosage": "0.5 mL",
+        "manufacturer": "Sanofi Pasteur",
+        "disease_target": "Influenza",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-175",
+        "name": "Shingrix Dose 2",
+        "generic_name": "Zoster Vaccine Recombinant",
+        "dosage": "0.5 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Shingles",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-176",
+        "name": "Prevnar 20 Dose 3",
+        "generic_name": "Pneumococcal Conjugate",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer Inc",
+        "disease_target": "Pneumonia",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-177",
+        "name": "Pfizer Comirnaty Dose 1",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Pfizer-BioNTech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-178",
+        "name": "Moderna Spikevax Dose 2",
+        "generic_name": "COVID-19 mRNA",
+        "dosage": "0.5 mL",
+        "manufacturer": "Moderna Biotech",
+        "disease_target": "COVID-19",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-179",
+        "name": "M-M-R II Dose 3",
+        "generic_name": "Measles Mumps Rubella Live",
+        "dosage": "0.5 mL",
+        "manufacturer": "Merck Sharp & Dohme",
+        "disease_target": "Measles, Mumps, Rubella",
+        "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
+    },
+    {
+        "code": "VAC-180",
+        "name": "Engerix-B Dose 1",
+        "generic_name": "Hepatitis B Recombinant",
+        "dosage": "1.0 mL",
+        "manufacturer": "GlaxoSmithKline",
+        "disease_target": "Hepatitis B",
         "notes": "Standard vaccination dose for clinical immunization records. Administer intramuscularly. Monitor for mild local reaction."
     },
 ]

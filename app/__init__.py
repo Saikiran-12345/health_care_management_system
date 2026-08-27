@@ -85,6 +85,7 @@ def create_app(config_name=None):
     from app.views.messages import messages_bp
     from app.views.cardiology import cardiology_bp
     from app.views.endocrinology import endocrinology_bp
+    from app.views.pediatrics import pediatrics_bp
     
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
@@ -111,6 +112,7 @@ def create_app(config_name=None):
     app.register_blueprint(messages_bp)
     app.register_blueprint(cardiology_bp)
     app.register_blueprint(endocrinology_bp)
+    app.register_blueprint(pediatrics_bp)
     
     app.logger.info(f"CareFlow Application booted with config: {config_name}")
     return app

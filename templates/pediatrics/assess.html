@@ -1,0 +1,48 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Growth Check - {{ patient.full_name }}{% endblock %}
+{% block page_title %}Growth Percentile Evaluation{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1.5rem;">
+  <a href="{{ url_for('pediatrics.index') }}" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">
+    <i class="fa fa-arrow-left"></i> Cancel and Return
+  </a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+  <div class="card-header">
+    <span class="card-title">Growth Percentile: {{ patient.full_name }} ({{ patient.patient_code }})</span>
+  </div>
+  <div class="card-body">
+    <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1.5rem; text-align: center; margin-bottom: 2rem;">
+      <div style="font-size: 1rem; color: var(--secondary-color); text-transform: uppercase; margin-bottom: 0.5rem;">Assessed Percentile</div>
+      <div style="font-size: 3rem; font-weight: bold; color: {% if assessment.percentile >= 85.0 or assessment.percentile < 10.0 %}var(--danger-color){% else %}var(--success-color){% endif %}; margin-bottom: 0.5rem;">
+        {{ assessment.percentile }}%
+      </div>
+      <span class="badge badge-{% if assessment.percentile >= 85.0 or assessment.percentile < 10.0 %}danger{% else %}active{% endif %}" style="font-size: 1rem; padding: 0.5rem 1rem;">
+        {{ assessment.category }}
+      </span>
+    </div>
+    
+    <ul class="info-list" style="margin-bottom: 2rem;">
+      <li>
+        <span>Patient Age</span>
+        <span>{{ assessment.age }} yrs</span>
+      </li>
+      <li>
+        <span>Recorded Weight</span>
+        <span>{{ assessment.weight }} kg</span>
+      </li>
+      <li>
+        <span>Assessment Timestamp</span>
+        <span>{{ assessment.checked_at.strftime('%Y-%m-%d %H:%M') }} UTC</span>
+      </li>
+    </ul>
+    
+    <div style="background-color: #fff8f8; border: 1px solid #ffebeb; border-radius: var(--border-radius); padding: 1rem; font-size: 0.9rem; color: #721c24;">
+      <strong>Note:</strong> Pediatric growth percentiles represent mock tracking guidelines. They do not replace formal diagnosis or clinical consultations with a pediatrician.
+    </div>
+  </div>
+</div>
+{% endblock %}

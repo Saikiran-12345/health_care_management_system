@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "created_at": "2026-08-27T10:37:39.954612",
+    "created_by": 1,
+    "version": "1.0",
+    "tables": [
+      {
+        "name": "departments",
+        "record_count": 1
+      },
+      {
+        "name": "users",
+        "record_count": 2
+      },
+      {
+        "name": "patients",
+        "record_count": 1
+      },
+      {
+        "name": "doctors",
+        "record_count": 1
+      },
+      {
+        "name": "appointments",
+        "record_count": 0
+      },
+      {
+        "name": "health_records",
+        "record_count": 0
+      },
+      {
+        "name": "vital_records",
+        "record_count": 0
+      },
+      {
+        "name": "medical_histories",
+        "record_count": 0
+      },
+      {
+        "name": "medicines",
+        "record_count": 0
+      },
+      {
+        "name": "prescriptions",
+        "record_count": 0
+      },
+      {
+        "name": "prescription_items",
+        "record_count": 0
+      },
+      {
+        "name": "pipelines",
+        "record_count": 0
+      },
+      {
+        "name": "pipeline_runs",
+        "record_count": 0
+      },
+      {
+        "name": "pipeline_errors",
+        "record_count": 0
+      },
+      {
+        "name": "notifications",
+        "record_count": 0
+      },
+      {
+        "name": "reminders",
+        "record_count": 0
+      },
+      {
+        "name": "audit_logs",
+        "record_count": 0
+      }
+    ]
+  },
+  "data": {
+    "departments": [
+      {
+        "name": "General Medicine",
+        "code": "GEN",
+        "description": "General care services",
+        "status": "Active",
+        "id": 1,
+        "created_at": "2026-08-27T10:37:39.548205",
+        "updated_at": "2026-08-27T10:37:39.548205"
+      }
+    ],
+    "users": [
+      {
+        "name": "Test Admin",
+        "email": "admin@test.com",
+        "password_hash": "$2b$12$uF/SBhWxfY9cYeeod/Bu5ugOu8I7DCH9btbJv8tjMpttV4OXyg.tC",
+        "role": "Administrator",
+        "status": "Active",
+        "failed_login_attempts": 0,
+        "last_login": null,
+        "id": 1,
+        "created_at": "2026-08-27T10:37:39.952606",
+        "updated_at": "2026-08-27T10:37:39.952606"
+      },
+      {
+        "name": "Dr. Tester",
+        "email": "doctor@test.com",
+        "password_hash": "$2b$12$bzkxzIGvXHEHVZ4qzy770OEmEKam5Wv4uz5NBechLLDvAE6EdjxIq",
+        "role": "Doctor",
+        "status": "Active",
+        "failed_login_attempts": 0,
+        "last_login": null,
+        "id": 2,
+        "created_at": "2026-08-27T10:37:39.952606",
+        "updated_at": "2026-08-27T10:37:39.952606"
+      }
+    ],
+    "patients": [
+      {
+        "user_id": null,
+        "patient_code": "P-10001",
+        "first_name": "John",
+        "last_name": "Test",
+        "dob": "1990-05-10",
+        "gender": "Male",
+        "phone": "+123456",
+        "email": "john@test.com",
+        "address": null,
+        "emergency_contact_name": null,
+        "emergency_contact_phone": null,
+        "emergency_contact_relationship": null,
+        "blood_group": null,
+        "status": "Active",
+        "id": 1,
+        "created_at": "2026-08-27T10:37:39.953609",
+        "updated_at": "2026-08-27T10:37:39.953609"
+      }
+    ],
+    "doctors": [
+      {
+        "user_id": 2,
+        "name": "Dr. Tester",
+        "email": "doctor@test.com",
+        "phone": "+998877",
+        "specialization": "Family Medicine",
+        "department_id": 1,
+        "license_reference": "LIC-TEST",
+        "status": "Active",
+        "availability_schedule": "{}",
+        "id": 1,
+        "created_at": "2026-08-27T10:37:39.953609",
+        "updated_at": "2026-08-27T10:37:39.953609"
+      }
+    ],
+    "appointments": [],
+    "health_records": [],
+    "vital_records": [],
+    "medical_histories": [],
+    "medicines": [],
+    "prescriptions": [],
+    "prescription_items": [],
+    "pipelines": [],
+    "pipeline_runs": [],
+    "pipeline_errors": [],
+    "notifications": [],
+    "reminders": [],
+    "audit_logs": []
+  }
+}

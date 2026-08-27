@@ -1,0 +1,110 @@
+2026-08-27 16:07:09,405 - app - INFO - Structured application logging initiated.
+2026-08-27 16:07:09,578 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:07:10,541 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:07:34,734 - app - INFO - Structured application logging initiated.
+2026-08-27 16:07:34,985 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:07:38,220 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:07:38,231 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:07:38,231 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:08:21,386 - app - INFO - Structured application logging initiated.
+2026-08-27 16:08:21,424 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:08:24,606 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:08:24,618 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:08:24,619 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:08:54,234 - app - INFO - Structured application logging initiated.
+2026-08-27 16:08:54,609 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:09:02,837 - app - INFO - Structured application logging initiated.
+2026-08-27 16:09:03,211 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:09:09,480 - app - INFO - Structured application logging initiated.
+2026-08-27 16:09:09,852 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:09:16,779 - app - INFO - Structured application logging initiated.
+2026-08-27 16:09:17,153 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:10:12,656 - app - INFO - Structured application logging initiated.
+2026-08-27 16:10:12,696 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:10:15,934 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:10:15,945 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:10:15,946 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:10:29,276 - app - INFO - Structured application logging initiated.
+2026-08-27 16:10:29,313 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:10:32,327 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:10:32,338 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:10:32,339 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:18:26,677 - app - INFO - Structured application logging initiated.
+2026-08-27 16:18:35,361 - app - INFO - Structured application logging initiated.
+2026-08-27 16:18:35,839 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:18:44,027 - app - INFO - Structured application logging initiated.
+2026-08-27 16:18:44,181 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:18:47,292 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:18:47,312 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:18:47,313 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:19:17,953 - app - INFO - Structured application logging initiated.
+2026-08-27 16:19:18,003 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:19:24,780 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:19:24,799 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:19:24,800 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:19:47,432 - app - INFO - Structured application logging initiated.
+2026-08-27 16:19:47,481 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:19:51,450 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:19:52,114 - app.pipelines.cleaning - ERROR - Error deduplicating dataset: Index(['dob', 'first_name', 'last_name', 'phone'], dtype='object')
+2026-08-27 16:19:54,409 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:19:54,427 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:19:54,428 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:20:25,886 - app - INFO - Structured application logging initiated.
+2026-08-27 16:20:25,936 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:20:29,910 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:20:30,354 - app.pipelines.cleaning - ERROR - Error deduplicating dataset: Index(['dob', 'last_name', 'phone', 'first_name'], dtype='object')
+2026-08-27 16:20:32,846 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:20:32,866 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:20:32,866 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:21:00,031 - app - INFO - Structured application logging initiated.
+2026-08-27 16:21:00,090 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:21:04,122 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:21:06,835 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:21:06,854 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:21:06,855 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:23:20,302 - app - INFO - Structured application logging initiated.
+2026-08-27 16:23:20,787 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:23:30,861 - app - INFO - Structured application logging initiated.
+2026-08-27 16:23:30,947 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:23:34,940 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:23:37,629 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:23:37,648 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:23:37,648 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:24:13,405 - app - INFO - Structured application logging initiated.
+2026-08-27 16:24:13,829 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:24:25,466 - app - INFO - Structured application logging initiated.
+2026-08-27 16:24:25,559 - app - INFO - CareFlow Application booted with config: testing
+2026-08-27 16:24:29,596 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:24:32,266 - app.pipelines.cleaning - INFO - Deduplicated 1 records from dataset.
+2026-08-27 16:24:32,284 - app.pipelines.transformation - INFO - Converted temperature from 98.6 F to 37.0 C
+2026-08-27 16:24:32,285 - app.pipelines.transformation - INFO - Converted weight from 150.0 lbs to 68.0 kg
+2026-08-27 16:30:08,513 - app - INFO - Structured application logging initiated.
+2026-08-27 16:30:09,015 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:30:09,740 - app - INFO - Structured application logging initiated.
+2026-08-27 16:30:10,255 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:30:30,233 - app - INFO - Structured application logging initiated.
+2026-08-27 16:30:30,722 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:30:37,513 - app - INFO - Structured application logging initiated.
+2026-08-27 16:30:38,023 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:30:53,024 - app - INFO - Structured application logging initiated.
+2026-08-27 16:30:53,526 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:30:54,117 - app - INFO - Structured application logging initiated.
+2026-08-27 16:30:54,637 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:31:06,467 - app - INFO - Structured application logging initiated.
+2026-08-27 16:31:06,937 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:31:23,685 - app - INFO - Structured application logging initiated.
+2026-08-27 16:31:24,162 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:31:24,708 - app - INFO - Structured application logging initiated.
+2026-08-27 16:31:25,178 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:31:51,260 - app - INFO - Structured application logging initiated.
+2026-08-27 16:31:51,737 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:32:09,570 - app - INFO - Structured application logging initiated.
+2026-08-27 16:32:10,040 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:32:10,626 - app - INFO - Structured application logging initiated.
+2026-08-27 16:32:11,097 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:33:24,439 - app - INFO - Structured application logging initiated.
+2026-08-27 16:33:24,927 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:33:25,525 - app - INFO - Structured application logging initiated.
+2026-08-27 16:33:25,996 - app - INFO - CareFlow Application booted with config: development
+2026-08-27 16:43:48,108 - app - INFO - Structured application logging initiated.
+2026-08-27 16:43:48,992 - app - INFO - CareFlow Application booted with config: development

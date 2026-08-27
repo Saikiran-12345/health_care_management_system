@@ -1,0 +1,74 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Pediatric Registry{% endblock %}
+{% block page_title %}Pediatric Growth Surveillance Registry{% endblock %}
+
+{% block content %}
+<div class="card-grid" style="margin-bottom: 2rem;">
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Active Pediatric Patient Files</h3>
+      <div class="kpi-value">{{ stats.total_monitored }}</div>
+      <small style="color: var(--secondary-color);">All registered minors (< 18 yrs)</small>
+    </div>
+    <div class="kpi-icon kpi-blue">
+      <i class="fa fa-child"></i>
+    </div>
+  </div>
+  
+  <div class="kpi-card">
+    <div class="kpi-details">
+      <h3>Average Pediatric Weight</h3>
+      <div class="kpi-value">{{ stats.avg_pediatric_weight }} kg</div>
+      <small style="color: var(--secondary-color);">Aggregate weight metrics</small>
+    </div>
+    <div class="kpi-icon kpi-yellow">
+      <i class="fa fa-balance-scale"></i>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Pediatric Registry Board</span>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Patient Code</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Developmental Monitor</th>
+            <th style="text-align: right;">Clinical Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pat in patients %}
+          <tr>
+            <td><code>{{ pat.patient_code }}</code></td>
+            <td><strong>{{ pat.full_name }}</strong></td>
+            <td>{{ pat.gender }}</td>
+            <td>{{ pat.age }} yrs</td>
+            <td><span class="badge badge-active">Surveillance Active</span></td>
+            <td style="text-align: right;">
+              <a href="{{ url_for('pediatrics.assess', patient_id=pat.id) }}" class="btn btn-primary btn-sm">
+                <i class="fa fa-child"></i> Growth Percentile
+              </a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--secondary-color); padding: 3rem;">
+              No minor patients registered under pediatric surveillance.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

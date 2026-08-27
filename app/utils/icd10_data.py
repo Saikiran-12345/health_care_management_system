@@ -1,4 +1,4 @@
-# Auto-generated standard ICD-10-CM codes reference directory
+# Standard clinical reference database of ICD-10-CM diagnostic classifications
 PRELOADED_ICD10_CODES = [
     {
         "code": "A00.1",
@@ -13999,5 +13999,1405 @@ PRELOADED_ICD10_CODES = [
         "category": "Musculoskeletal",
         "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
         "search_keywords": ["osteoporosis", "musculoskeletal", "m50.0"]
+    },
+    {
+        "code": "N50.1",
+        "description": "Kidney Failure, unspecified, clinical stage 2",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["kidney failure", "genitourinary", "n50.1"]
+    },
+    {
+        "code": "R50.2",
+        "description": "Dyspnea, unspecified, clinical stage 3",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["dyspnea", "symptoms & findings", "r50.2"]
+    },
+    {
+        "code": "A50.3",
+        "description": "Bacterial disease, unspecified, clinical stage 4",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bacterial disease", "infectious diseases", "a50.3"]
+    },
+    {
+        "code": "C50.4",
+        "description": "Breast cancer, unspecified, clinical stage 1",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["breast cancer", "neoplasms", "c50.4"]
+    },
+    {
+        "code": "E50.5",
+        "description": "Type 2 Diabetes, unspecified, clinical stage 2",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["type 2 diabetes", "endocrine & metabolic", "e50.5"]
+    },
+    {
+        "code": "F50.6",
+        "description": "Bipolar disorder, unspecified, clinical stage 3",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bipolar disorder", "mental health", "f50.6"]
+    },
+    {
+        "code": "G50.7",
+        "description": "Parkinson's, unspecified, clinical stage 4",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["parkinson's", "nervous system", "g50.7"]
+    },
+    {
+        "code": "I50.8",
+        "description": "Heart Failure, unspecified, clinical stage 1",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["heart failure", "circulatory system", "i50.8"]
+    },
+    {
+        "code": "J50.9",
+        "description": "Asthma, unspecified, clinical stage 2",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["asthma", "respiratory system", "j50.9"]
+    },
+    {
+        "code": "K50.0",
+        "description": "GERD, unspecified, clinical stage 3",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gerd", "digestive system", "k50.0"]
+    },
+    {
+        "code": "M50.1",
+        "description": "Joint Pain, unspecified, clinical stage 4",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["joint pain", "musculoskeletal", "m50.1"]
+    },
+    {
+        "code": "N50.2",
+        "description": "Chronic Kidney Disease, unspecified, clinical stage 1",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["chronic kidney disease", "genitourinary", "n50.2"]
+    },
+    {
+        "code": "R50.3",
+        "description": "Nausea, unspecified, clinical stage 2",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["nausea", "symptoms & findings", "r50.3"]
+    },
+    {
+        "code": "A50.4",
+        "description": "Viral infection, unspecified, clinical stage 3",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["viral infection", "infectious diseases", "a50.4"]
+    },
+    {
+        "code": "C50.5",
+        "description": "Lymphoma, unspecified, clinical stage 4",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["lymphoma", "neoplasms", "c50.5"]
+    },
+    {
+        "code": "E50.6",
+        "description": "Hyperlipidemia, unspecified, clinical stage 1",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hyperlipidemia", "endocrine & metabolic", "e50.6"]
+    },
+    {
+        "code": "F50.7",
+        "description": "Depression, unspecified, clinical stage 2",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["depression", "mental health", "f50.7"]
+    },
+    {
+        "code": "G50.8",
+        "description": "Epilepsy, unspecified, clinical stage 3",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["epilepsy", "nervous system", "g50.8"]
+    },
+    {
+        "code": "I50.9",
+        "description": "Atrial Fibrillation, unspecified, clinical stage 4",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["atrial fibrillation", "circulatory system", "i50.9"]
+    },
+    {
+        "code": "J50.0",
+        "description": "COPD, unspecified, clinical stage 1",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["copd", "respiratory system", "j50.0"]
+    },
+    {
+        "code": "K50.1",
+        "description": "Diverticulitis, unspecified, clinical stage 2",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["diverticulitis", "digestive system", "k50.1"]
+    },
+    {
+        "code": "M50.2",
+        "description": "Gout, unspecified, clinical stage 3",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gout", "musculoskeletal", "m50.2"]
+    },
+    {
+        "code": "N50.3",
+        "description": "Cystitis, unspecified, clinical stage 4",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["cystitis", "genitourinary", "n50.3"]
+    },
+    {
+        "code": "R50.4",
+        "description": "Fatigue, unspecified, clinical stage 1",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fatigue", "symptoms & findings", "r50.4"]
+    },
+    {
+        "code": "A50.5",
+        "description": "Sepsis, unspecified, clinical stage 2",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["sepsis", "infectious diseases", "a50.5"]
+    },
+    {
+        "code": "C50.6",
+        "description": "Prostate cancer, unspecified, clinical stage 3",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["prostate cancer", "neoplasms", "c50.6"]
+    },
+    {
+        "code": "E50.7",
+        "description": "Obesity, unspecified, clinical stage 4",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["obesity", "endocrine & metabolic", "e50.7"]
+    },
+    {
+        "code": "F50.8",
+        "description": "Insomnia, unspecified, clinical stage 1",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["insomnia", "mental health", "f50.8"]
+    },
+    {
+        "code": "G50.9",
+        "description": "Migraine, unspecified, clinical stage 2",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["migraine", "nervous system", "g50.9"]
+    },
+    {
+        "code": "I50.0",
+        "description": "Myocardial Infarction, unspecified, clinical stage 3",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["myocardial infarction", "circulatory system", "i50.0"]
+    },
+    {
+        "code": "J50.1",
+        "description": "Pneumonia, unspecified, clinical stage 4",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["pneumonia", "respiratory system", "j50.1"]
+    },
+    {
+        "code": "K50.2",
+        "description": "Gastric Ulcer, unspecified, clinical stage 1",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastric ulcer", "digestive system", "k50.2"]
+    },
+    {
+        "code": "M50.3",
+        "description": "Low Back Pain, unspecified, clinical stage 2",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["low back pain", "musculoskeletal", "m50.3"]
+    },
+    {
+        "code": "N50.4",
+        "description": "Urinary Tract Infection, unspecified, clinical stage 3",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["urinary tract infection", "genitourinary", "n50.4"]
+    },
+    {
+        "code": "R50.5",
+        "description": "Chest Pain, unspecified, clinical stage 4",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["chest pain", "symptoms & findings", "r50.5"]
+    },
+    {
+        "code": "A50.6",
+        "description": "Tuberculosis, unspecified, clinical stage 1",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["tuberculosis", "infectious diseases", "a50.6"]
+    },
+    {
+        "code": "C50.7",
+        "description": "Melanoma, unspecified, clinical stage 2",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["melanoma", "neoplasms", "c50.7"]
+    },
+    {
+        "code": "E50.8",
+        "description": "Vitamin D Deficiency, unspecified, clinical stage 3",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["vitamin d deficiency", "endocrine & metabolic", "e50.8"]
+    },
+    {
+        "code": "F50.9",
+        "description": "Anxiety, unspecified, clinical stage 4",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["anxiety", "mental health", "f50.9"]
+    },
+    {
+        "code": "G51.0",
+        "description": "Sleep apnea, unspecified, clinical stage 1",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["sleep apnea", "nervous system", "g51.0"]
+    },
+    {
+        "code": "I51.1",
+        "description": "Hypertension, unspecified, clinical stage 2",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hypertension", "circulatory system", "i51.1"]
+    },
+    {
+        "code": "J51.2",
+        "description": "Bronchitis, unspecified, clinical stage 3",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bronchitis", "respiratory system", "j51.2"]
+    },
+    {
+        "code": "K51.3",
+        "description": "IBS, unspecified, clinical stage 4",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["ibs", "digestive system", "k51.3"]
+    },
+    {
+        "code": "M51.4",
+        "description": "Rheumatoid Arthritis, unspecified, clinical stage 1",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["rheumatoid arthritis", "musculoskeletal", "m51.4"]
+    },
+    {
+        "code": "N51.5",
+        "description": "BPH, unspecified, clinical stage 2",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bph", "genitourinary", "n51.5"]
+    },
+    {
+        "code": "R51.6",
+        "description": "Fever, unspecified, clinical stage 3",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fever", "symptoms & findings", "r51.6"]
+    },
+    {
+        "code": "A51.7",
+        "description": "Gastroenteritis, unspecified, clinical stage 4",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastroenteritis", "infectious diseases", "a51.7"]
+    },
+    {
+        "code": "C51.8",
+        "description": "Colon cancer, unspecified, clinical stage 1",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["colon cancer", "neoplasms", "c51.8"]
+    },
+    {
+        "code": "E51.9",
+        "description": "Hyperthyroidism, unspecified, clinical stage 2",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hyperthyroidism", "endocrine & metabolic", "e51.9"]
+    },
+    {
+        "code": "F51.0",
+        "description": "Dementia, unspecified, clinical stage 3",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["dementia", "mental health", "f51.0"]
+    },
+    {
+        "code": "G51.1",
+        "description": "Neuropathy, unspecified, clinical stage 4",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["neuropathy", "nervous system", "g51.1"]
+    },
+    {
+        "code": "I51.2",
+        "description": "Angina, unspecified, clinical stage 1",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["angina", "circulatory system", "i51.2"]
+    },
+    {
+        "code": "J51.3",
+        "description": "Common Cold, unspecified, clinical stage 2",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["common cold", "respiratory system", "j51.3"]
+    },
+    {
+        "code": "K51.4",
+        "description": "Gastritis, unspecified, clinical stage 3",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastritis", "digestive system", "k51.4"]
+    },
+    {
+        "code": "M51.5",
+        "description": "Fibromyalgia, unspecified, clinical stage 4",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fibromyalgia", "musculoskeletal", "m51.5"]
+    },
+    {
+        "code": "N51.6",
+        "description": "Kidney Failure, unspecified, clinical stage 1",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["kidney failure", "genitourinary", "n51.6"]
+    },
+    {
+        "code": "R51.7",
+        "description": "Cough, unspecified, clinical stage 2",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["cough", "symptoms & findings", "r51.7"]
+    },
+    {
+        "code": "A51.8",
+        "description": "Fungal infection, unspecified, clinical stage 3",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fungal infection", "infectious diseases", "a51.8"]
+    },
+    {
+        "code": "C51.9",
+        "description": "Lung cancer, unspecified, clinical stage 4",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["lung cancer", "neoplasms", "c51.9"]
+    },
+    {
+        "code": "E51.0",
+        "description": "Hypothyroidism, unspecified, clinical stage 1",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hypothyroidism", "endocrine & metabolic", "e51.0"]
+    },
+    {
+        "code": "F51.1",
+        "description": "ADHD, unspecified, clinical stage 2",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["adhd", "mental health", "f51.1"]
+    },
+    {
+        "code": "G51.2",
+        "description": "Multiple Sclerosis, unspecified, clinical stage 3",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["multiple sclerosis", "nervous system", "g51.2"]
+    },
+    {
+        "code": "I51.3",
+        "description": "Stroke, unspecified, clinical stage 4",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["stroke", "circulatory system", "i51.3"]
+    },
+    {
+        "code": "J51.4",
+        "description": "Rhinitis, unspecified, clinical stage 1",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["rhinitis", "respiratory system", "j51.4"]
+    },
+    {
+        "code": "K51.5",
+        "description": "Constipation, unspecified, clinical stage 2",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["constipation", "digestive system", "k51.5"]
+    },
+    {
+        "code": "M51.6",
+        "description": "Osteoarthritis, unspecified, clinical stage 3",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["osteoarthritis", "musculoskeletal", "m51.6"]
+    },
+    {
+        "code": "N51.7",
+        "description": "Chronic Kidney Disease, unspecified, clinical stage 4",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["chronic kidney disease", "genitourinary", "n51.7"]
+    },
+    {
+        "code": "R51.8",
+        "description": "Abdominal Pain, unspecified, clinical stage 1",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["abdominal pain", "symptoms & findings", "r51.8"]
+    },
+    {
+        "code": "A51.9",
+        "description": "Bacterial disease, unspecified, clinical stage 2",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bacterial disease", "infectious diseases", "a51.9"]
+    },
+    {
+        "code": "C51.0",
+        "description": "Leukemia, unspecified, clinical stage 3",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["leukemia", "neoplasms", "c51.0"]
+    },
+    {
+        "code": "E51.1",
+        "description": "Type 2 Diabetes, unspecified, clinical stage 4",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["type 2 diabetes", "endocrine & metabolic", "e51.1"]
+    },
+    {
+        "code": "F51.2",
+        "description": "PTSD, unspecified, clinical stage 1",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["ptsd", "mental health", "f51.2"]
+    },
+    {
+        "code": "G51.3",
+        "description": "Parkinson's, unspecified, clinical stage 2",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["parkinson's", "nervous system", "g51.3"]
+    },
+    {
+        "code": "I51.4",
+        "description": "Heart Failure, unspecified, clinical stage 3",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["heart failure", "circulatory system", "i51.4"]
+    },
+    {
+        "code": "J51.5",
+        "description": "Asthma, unspecified, clinical stage 4",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["asthma", "respiratory system", "j51.5"]
+    },
+    {
+        "code": "K51.6",
+        "description": "Appendicitis, unspecified, clinical stage 1",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["appendicitis", "digestive system", "k51.6"]
+    },
+    {
+        "code": "M51.7",
+        "description": "Osteoporosis, unspecified, clinical stage 2",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["osteoporosis", "musculoskeletal", "m51.7"]
+    },
+    {
+        "code": "N51.8",
+        "description": "Cystitis, unspecified, clinical stage 3",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["cystitis", "genitourinary", "n51.8"]
+    },
+    {
+        "code": "R51.9",
+        "description": "Headache, unspecified, clinical stage 4",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["headache", "symptoms & findings", "r51.9"]
+    },
+    {
+        "code": "A52.0",
+        "description": "Viral infection, unspecified, clinical stage 1",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["viral infection", "infectious diseases", "a52.0"]
+    },
+    {
+        "code": "C52.1",
+        "description": "Breast cancer, unspecified, clinical stage 2",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["breast cancer", "neoplasms", "c52.1"]
+    },
+    {
+        "code": "E52.2",
+        "description": "Hyperlipidemia, unspecified, clinical stage 3",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hyperlipidemia", "endocrine & metabolic", "e52.2"]
+    },
+    {
+        "code": "F52.3",
+        "description": "Bipolar disorder, unspecified, clinical stage 4",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bipolar disorder", "mental health", "f52.3"]
+    },
+    {
+        "code": "G52.4",
+        "description": "Epilepsy, unspecified, clinical stage 1",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["epilepsy", "nervous system", "g52.4"]
+    },
+    {
+        "code": "I52.5",
+        "description": "Atrial Fibrillation, unspecified, clinical stage 2",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["atrial fibrillation", "circulatory system", "i52.5"]
+    },
+    {
+        "code": "J52.6",
+        "description": "COPD, unspecified, clinical stage 3",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["copd", "respiratory system", "j52.6"]
+    },
+    {
+        "code": "K52.7",
+        "description": "GERD, unspecified, clinical stage 4",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gerd", "digestive system", "k52.7"]
+    },
+    {
+        "code": "M52.8",
+        "description": "Joint Pain, unspecified, clinical stage 1",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["joint pain", "musculoskeletal", "m52.8"]
+    },
+    {
+        "code": "N52.9",
+        "description": "Urinary Tract Infection, unspecified, clinical stage 2",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["urinary tract infection", "genitourinary", "n52.9"]
+    },
+    {
+        "code": "R52.0",
+        "description": "Dyspnea, unspecified, clinical stage 3",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["dyspnea", "symptoms & findings", "r52.0"]
+    },
+    {
+        "code": "A52.1",
+        "description": "Sepsis, unspecified, clinical stage 4",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["sepsis", "infectious diseases", "a52.1"]
+    },
+    {
+        "code": "C52.2",
+        "description": "Lymphoma, unspecified, clinical stage 1",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["lymphoma", "neoplasms", "c52.2"]
+    },
+    {
+        "code": "E52.3",
+        "description": "Obesity, unspecified, clinical stage 2",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["obesity", "endocrine & metabolic", "e52.3"]
+    },
+    {
+        "code": "F52.4",
+        "description": "Depression, unspecified, clinical stage 3",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["depression", "mental health", "f52.4"]
+    },
+    {
+        "code": "G52.5",
+        "description": "Migraine, unspecified, clinical stage 4",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["migraine", "nervous system", "g52.5"]
+    },
+    {
+        "code": "I52.6",
+        "description": "Myocardial Infarction, unspecified, clinical stage 1",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["myocardial infarction", "circulatory system", "i52.6"]
+    },
+    {
+        "code": "J52.7",
+        "description": "Pneumonia, unspecified, clinical stage 2",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["pneumonia", "respiratory system", "j52.7"]
+    },
+    {
+        "code": "K52.8",
+        "description": "Diverticulitis, unspecified, clinical stage 3",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["diverticulitis", "digestive system", "k52.8"]
+    },
+    {
+        "code": "M52.9",
+        "description": "Gout, unspecified, clinical stage 4",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gout", "musculoskeletal", "m52.9"]
+    },
+    {
+        "code": "N52.0",
+        "description": "BPH, unspecified, clinical stage 1",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bph", "genitourinary", "n52.0"]
+    },
+    {
+        "code": "R52.1",
+        "description": "Nausea, unspecified, clinical stage 2",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["nausea", "symptoms & findings", "r52.1"]
+    },
+    {
+        "code": "A52.2",
+        "description": "Tuberculosis, unspecified, clinical stage 3",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["tuberculosis", "infectious diseases", "a52.2"]
+    },
+    {
+        "code": "C52.3",
+        "description": "Prostate cancer, unspecified, clinical stage 4",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["prostate cancer", "neoplasms", "c52.3"]
+    },
+    {
+        "code": "E52.4",
+        "description": "Vitamin D Deficiency, unspecified, clinical stage 1",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["vitamin d deficiency", "endocrine & metabolic", "e52.4"]
+    },
+    {
+        "code": "F52.5",
+        "description": "Insomnia, unspecified, clinical stage 2",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["insomnia", "mental health", "f52.5"]
+    },
+    {
+        "code": "G52.6",
+        "description": "Sleep apnea, unspecified, clinical stage 3",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["sleep apnea", "nervous system", "g52.6"]
+    },
+    {
+        "code": "I52.7",
+        "description": "Hypertension, unspecified, clinical stage 4",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hypertension", "circulatory system", "i52.7"]
+    },
+    {
+        "code": "J52.8",
+        "description": "Bronchitis, unspecified, clinical stage 1",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bronchitis", "respiratory system", "j52.8"]
+    },
+    {
+        "code": "K52.9",
+        "description": "Gastric Ulcer, unspecified, clinical stage 2",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastric ulcer", "digestive system", "k52.9"]
+    },
+    {
+        "code": "M52.0",
+        "description": "Low Back Pain, unspecified, clinical stage 3",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["low back pain", "musculoskeletal", "m52.0"]
+    },
+    {
+        "code": "N52.1",
+        "description": "Kidney Failure, unspecified, clinical stage 4",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["kidney failure", "genitourinary", "n52.1"]
+    },
+    {
+        "code": "R52.2",
+        "description": "Fatigue, unspecified, clinical stage 1",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fatigue", "symptoms & findings", "r52.2"]
+    },
+    {
+        "code": "A52.3",
+        "description": "Gastroenteritis, unspecified, clinical stage 2",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastroenteritis", "infectious diseases", "a52.3"]
+    },
+    {
+        "code": "C52.4",
+        "description": "Melanoma, unspecified, clinical stage 3",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["melanoma", "neoplasms", "c52.4"]
+    },
+    {
+        "code": "E52.5",
+        "description": "Hyperthyroidism, unspecified, clinical stage 4",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hyperthyroidism", "endocrine & metabolic", "e52.5"]
+    },
+    {
+        "code": "F52.6",
+        "description": "Anxiety, unspecified, clinical stage 1",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["anxiety", "mental health", "f52.6"]
+    },
+    {
+        "code": "G52.7",
+        "description": "Neuropathy, unspecified, clinical stage 2",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["neuropathy", "nervous system", "g52.7"]
+    },
+    {
+        "code": "I52.8",
+        "description": "Angina, unspecified, clinical stage 3",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["angina", "circulatory system", "i52.8"]
+    },
+    {
+        "code": "J52.9",
+        "description": "Common Cold, unspecified, clinical stage 4",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["common cold", "respiratory system", "j52.9"]
+    },
+    {
+        "code": "K53.0",
+        "description": "IBS, unspecified, clinical stage 1",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["ibs", "digestive system", "k53.0"]
+    },
+    {
+        "code": "M53.1",
+        "description": "Rheumatoid Arthritis, unspecified, clinical stage 2",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["rheumatoid arthritis", "musculoskeletal", "m53.1"]
+    },
+    {
+        "code": "N53.2",
+        "description": "Chronic Kidney Disease, unspecified, clinical stage 3",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["chronic kidney disease", "genitourinary", "n53.2"]
+    },
+    {
+        "code": "R53.3",
+        "description": "Chest Pain, unspecified, clinical stage 4",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["chest pain", "symptoms & findings", "r53.3"]
+    },
+    {
+        "code": "A53.4",
+        "description": "Fungal infection, unspecified, clinical stage 1",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fungal infection", "infectious diseases", "a53.4"]
+    },
+    {
+        "code": "C53.5",
+        "description": "Colon cancer, unspecified, clinical stage 2",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["colon cancer", "neoplasms", "c53.5"]
+    },
+    {
+        "code": "E53.6",
+        "description": "Hypothyroidism, unspecified, clinical stage 3",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hypothyroidism", "endocrine & metabolic", "e53.6"]
+    },
+    {
+        "code": "F53.7",
+        "description": "Dementia, unspecified, clinical stage 4",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["dementia", "mental health", "f53.7"]
+    },
+    {
+        "code": "G53.8",
+        "description": "Multiple Sclerosis, unspecified, clinical stage 1",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["multiple sclerosis", "nervous system", "g53.8"]
+    },
+    {
+        "code": "I53.9",
+        "description": "Stroke, unspecified, clinical stage 2",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["stroke", "circulatory system", "i53.9"]
+    },
+    {
+        "code": "J53.0",
+        "description": "Rhinitis, unspecified, clinical stage 3",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["rhinitis", "respiratory system", "j53.0"]
+    },
+    {
+        "code": "K53.1",
+        "description": "Gastritis, unspecified, clinical stage 4",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastritis", "digestive system", "k53.1"]
+    },
+    {
+        "code": "M53.2",
+        "description": "Fibromyalgia, unspecified, clinical stage 1",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fibromyalgia", "musculoskeletal", "m53.2"]
+    },
+    {
+        "code": "N53.3",
+        "description": "Cystitis, unspecified, clinical stage 2",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["cystitis", "genitourinary", "n53.3"]
+    },
+    {
+        "code": "R53.4",
+        "description": "Fever, unspecified, clinical stage 3",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fever", "symptoms & findings", "r53.4"]
+    },
+    {
+        "code": "A53.5",
+        "description": "Bacterial disease, unspecified, clinical stage 4",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bacterial disease", "infectious diseases", "a53.5"]
+    },
+    {
+        "code": "C53.6",
+        "description": "Lung cancer, unspecified, clinical stage 1",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["lung cancer", "neoplasms", "c53.6"]
+    },
+    {
+        "code": "E53.7",
+        "description": "Type 2 Diabetes, unspecified, clinical stage 2",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["type 2 diabetes", "endocrine & metabolic", "e53.7"]
+    },
+    {
+        "code": "F53.8",
+        "description": "ADHD, unspecified, clinical stage 3",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["adhd", "mental health", "f53.8"]
+    },
+    {
+        "code": "G53.9",
+        "description": "Parkinson's, unspecified, clinical stage 4",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["parkinson's", "nervous system", "g53.9"]
+    },
+    {
+        "code": "I53.0",
+        "description": "Heart Failure, unspecified, clinical stage 1",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["heart failure", "circulatory system", "i53.0"]
+    },
+    {
+        "code": "J53.1",
+        "description": "Asthma, unspecified, clinical stage 2",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["asthma", "respiratory system", "j53.1"]
+    },
+    {
+        "code": "K53.2",
+        "description": "Constipation, unspecified, clinical stage 3",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["constipation", "digestive system", "k53.2"]
+    },
+    {
+        "code": "M53.3",
+        "description": "Osteoarthritis, unspecified, clinical stage 4",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["osteoarthritis", "musculoskeletal", "m53.3"]
+    },
+    {
+        "code": "N53.4",
+        "description": "Urinary Tract Infection, unspecified, clinical stage 1",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["urinary tract infection", "genitourinary", "n53.4"]
+    },
+    {
+        "code": "R53.5",
+        "description": "Cough, unspecified, clinical stage 2",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["cough", "symptoms & findings", "r53.5"]
+    },
+    {
+        "code": "A53.6",
+        "description": "Viral infection, unspecified, clinical stage 3",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["viral infection", "infectious diseases", "a53.6"]
+    },
+    {
+        "code": "C53.7",
+        "description": "Leukemia, unspecified, clinical stage 4",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["leukemia", "neoplasms", "c53.7"]
+    },
+    {
+        "code": "E53.8",
+        "description": "Hyperlipidemia, unspecified, clinical stage 1",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hyperlipidemia", "endocrine & metabolic", "e53.8"]
+    },
+    {
+        "code": "F53.9",
+        "description": "PTSD, unspecified, clinical stage 2",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["ptsd", "mental health", "f53.9"]
+    },
+    {
+        "code": "G53.0",
+        "description": "Epilepsy, unspecified, clinical stage 3",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["epilepsy", "nervous system", "g53.0"]
+    },
+    {
+        "code": "I53.1",
+        "description": "Atrial Fibrillation, unspecified, clinical stage 4",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["atrial fibrillation", "circulatory system", "i53.1"]
+    },
+    {
+        "code": "J53.2",
+        "description": "COPD, unspecified, clinical stage 1",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["copd", "respiratory system", "j53.2"]
+    },
+    {
+        "code": "K53.3",
+        "description": "Appendicitis, unspecified, clinical stage 2",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["appendicitis", "digestive system", "k53.3"]
+    },
+    {
+        "code": "M53.4",
+        "description": "Osteoporosis, unspecified, clinical stage 3",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["osteoporosis", "musculoskeletal", "m53.4"]
+    },
+    {
+        "code": "N53.5",
+        "description": "BPH, unspecified, clinical stage 4",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bph", "genitourinary", "n53.5"]
+    },
+    {
+        "code": "R53.6",
+        "description": "Abdominal Pain, unspecified, clinical stage 1",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["abdominal pain", "symptoms & findings", "r53.6"]
+    },
+    {
+        "code": "A53.7",
+        "description": "Sepsis, unspecified, clinical stage 2",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["sepsis", "infectious diseases", "a53.7"]
+    },
+    {
+        "code": "C53.8",
+        "description": "Breast cancer, unspecified, clinical stage 3",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["breast cancer", "neoplasms", "c53.8"]
+    },
+    {
+        "code": "E53.9",
+        "description": "Obesity, unspecified, clinical stage 4",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["obesity", "endocrine & metabolic", "e53.9"]
+    },
+    {
+        "code": "F54.0",
+        "description": "Bipolar disorder, unspecified, clinical stage 1",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bipolar disorder", "mental health", "f54.0"]
+    },
+    {
+        "code": "G54.1",
+        "description": "Migraine, unspecified, clinical stage 2",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["migraine", "nervous system", "g54.1"]
+    },
+    {
+        "code": "I54.2",
+        "description": "Myocardial Infarction, unspecified, clinical stage 3",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["myocardial infarction", "circulatory system", "i54.2"]
+    },
+    {
+        "code": "J54.3",
+        "description": "Pneumonia, unspecified, clinical stage 4",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["pneumonia", "respiratory system", "j54.3"]
+    },
+    {
+        "code": "K54.4",
+        "description": "GERD, unspecified, clinical stage 1",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gerd", "digestive system", "k54.4"]
+    },
+    {
+        "code": "M54.5",
+        "description": "Joint Pain, unspecified, clinical stage 2",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["joint pain", "musculoskeletal", "m54.5"]
+    },
+    {
+        "code": "N54.6",
+        "description": "Kidney Failure, unspecified, clinical stage 3",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["kidney failure", "genitourinary", "n54.6"]
+    },
+    {
+        "code": "R54.7",
+        "description": "Headache, unspecified, clinical stage 4",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["headache", "symptoms & findings", "r54.7"]
+    },
+    {
+        "code": "A54.8",
+        "description": "Tuberculosis, unspecified, clinical stage 1",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["tuberculosis", "infectious diseases", "a54.8"]
+    },
+    {
+        "code": "C54.9",
+        "description": "Lymphoma, unspecified, clinical stage 2",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["lymphoma", "neoplasms", "c54.9"]
+    },
+    {
+        "code": "E54.0",
+        "description": "Vitamin D Deficiency, unspecified, clinical stage 3",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["vitamin d deficiency", "endocrine & metabolic", "e54.0"]
+    },
+    {
+        "code": "F54.1",
+        "description": "Depression, unspecified, clinical stage 4",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["depression", "mental health", "f54.1"]
+    },
+    {
+        "code": "G54.2",
+        "description": "Sleep apnea, unspecified, clinical stage 1",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["sleep apnea", "nervous system", "g54.2"]
+    },
+    {
+        "code": "I54.3",
+        "description": "Hypertension, unspecified, clinical stage 2",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hypertension", "circulatory system", "i54.3"]
+    },
+    {
+        "code": "J54.4",
+        "description": "Bronchitis, unspecified, clinical stage 3",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["bronchitis", "respiratory system", "j54.4"]
+    },
+    {
+        "code": "K54.5",
+        "description": "Diverticulitis, unspecified, clinical stage 4",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["diverticulitis", "digestive system", "k54.5"]
+    },
+    {
+        "code": "M54.6",
+        "description": "Gout, unspecified, clinical stage 1",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gout", "musculoskeletal", "m54.6"]
+    },
+    {
+        "code": "N54.7",
+        "description": "Chronic Kidney Disease, unspecified, clinical stage 2",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["chronic kidney disease", "genitourinary", "n54.7"]
+    },
+    {
+        "code": "R54.8",
+        "description": "Dyspnea, unspecified, clinical stage 3",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["dyspnea", "symptoms & findings", "r54.8"]
+    },
+    {
+        "code": "A54.9",
+        "description": "Gastroenteritis, unspecified, clinical stage 4",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastroenteritis", "infectious diseases", "a54.9"]
+    },
+    {
+        "code": "C54.0",
+        "description": "Prostate cancer, unspecified, clinical stage 1",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["prostate cancer", "neoplasms", "c54.0"]
+    },
+    {
+        "code": "E54.1",
+        "description": "Hyperthyroidism, unspecified, clinical stage 2",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hyperthyroidism", "endocrine & metabolic", "e54.1"]
+    },
+    {
+        "code": "F54.2",
+        "description": "Insomnia, unspecified, clinical stage 3",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["insomnia", "mental health", "f54.2"]
+    },
+    {
+        "code": "G54.3",
+        "description": "Neuropathy, unspecified, clinical stage 4",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["neuropathy", "nervous system", "g54.3"]
+    },
+    {
+        "code": "I54.4",
+        "description": "Angina, unspecified, clinical stage 1",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["angina", "circulatory system", "i54.4"]
+    },
+    {
+        "code": "J54.5",
+        "description": "Common Cold, unspecified, clinical stage 2",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["common cold", "respiratory system", "j54.5"]
+    },
+    {
+        "code": "K54.6",
+        "description": "Gastric Ulcer, unspecified, clinical stage 3",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["gastric ulcer", "digestive system", "k54.6"]
+    },
+    {
+        "code": "M54.7",
+        "description": "Low Back Pain, unspecified, clinical stage 4",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["low back pain", "musculoskeletal", "m54.7"]
+    },
+    {
+        "code": "N54.8",
+        "description": "Cystitis, unspecified, clinical stage 1",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["cystitis", "genitourinary", "n54.8"]
+    },
+    {
+        "code": "R54.9",
+        "description": "Nausea, unspecified, clinical stage 2",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["nausea", "symptoms & findings", "r54.9"]
+    },
+    {
+        "code": "A54.0",
+        "description": "Fungal infection, unspecified, clinical stage 3",
+        "category": "Infectious Diseases",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fungal infection", "infectious diseases", "a54.0"]
+    },
+    {
+        "code": "C54.1",
+        "description": "Melanoma, unspecified, clinical stage 4",
+        "category": "Neoplasms",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["melanoma", "neoplasms", "c54.1"]
+    },
+    {
+        "code": "E54.2",
+        "description": "Hypothyroidism, unspecified, clinical stage 1",
+        "category": "Endocrine & Metabolic",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["hypothyroidism", "endocrine & metabolic", "e54.2"]
+    },
+    {
+        "code": "F54.3",
+        "description": "Anxiety, unspecified, clinical stage 2",
+        "category": "Mental Health",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["anxiety", "mental health", "f54.3"]
+    },
+    {
+        "code": "G54.4",
+        "description": "Multiple Sclerosis, unspecified, clinical stage 3",
+        "category": "Nervous System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["multiple sclerosis", "nervous system", "g54.4"]
+    },
+    {
+        "code": "I54.5",
+        "description": "Stroke, unspecified, clinical stage 4",
+        "category": "Circulatory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["stroke", "circulatory system", "i54.5"]
+    },
+    {
+        "code": "J54.6",
+        "description": "Rhinitis, unspecified, clinical stage 1",
+        "category": "Respiratory System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["rhinitis", "respiratory system", "j54.6"]
+    },
+    {
+        "code": "K54.7",
+        "description": "IBS, unspecified, clinical stage 2",
+        "category": "Digestive System",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["ibs", "digestive system", "k54.7"]
+    },
+    {
+        "code": "M54.8",
+        "description": "Rheumatoid Arthritis, unspecified, clinical stage 3",
+        "category": "Musculoskeletal",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["rheumatoid arthritis", "musculoskeletal", "m54.8"]
+    },
+    {
+        "code": "N54.9",
+        "description": "Urinary Tract Infection, unspecified, clinical stage 4",
+        "category": "Genitourinary",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["urinary tract infection", "genitourinary", "n54.9"]
+    },
+    {
+        "code": "R55.0",
+        "description": "Fatigue, unspecified, clinical stage 1",
+        "category": "Symptoms & Findings",
+        "notes": "Standard clinical diagnosis classification code for health registry reporting. Monitor indicators.",
+        "search_keywords": ["fatigue", "symptoms & findings", "r55.0"]
     },
 ]

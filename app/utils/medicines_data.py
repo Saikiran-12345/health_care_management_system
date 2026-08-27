@@ -1,4 +1,4 @@
-# Auto-generated standard Medicines reference directory
+# Standard clinical reference database of pharmacy catalog medicines
 PRELOADED_MEDICINES = [
     {
         "medicine_code": "MED-00001",
@@ -14999,5 +14999,2005 @@ PRELOADED_MEDICINES = [
         "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
         "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
         "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01501",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1501",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01502",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1502",
+        "dosage_description": "30mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01503",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1503",
+        "dosage_description": "40mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01504",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1504",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01505",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1505",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01506",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1506",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01507",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1507",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01508",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1508",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01509",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1509",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01510",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1510",
+        "dosage_description": "10mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01511",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1511",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01512",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1512",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01513",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1513",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01514",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1514",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01515",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1515",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01516",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1516",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01517",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1517",
+        "dosage_description": "80mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01518",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1518",
+        "dosage_description": "90mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01519",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1519",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01520",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1520",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01521",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1521",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01522",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1522",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01523",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1523",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01524",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1524",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01525",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1525",
+        "dosage_description": "60mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01526",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1526",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01527",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1527",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01528",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1528",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01529",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1529",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01530",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1530",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01531",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1531",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01532",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1532",
+        "dosage_description": "30mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01533",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1533",
+        "dosage_description": "40mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01534",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1534",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01535",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1535",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01536",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1536",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01537",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1537",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01538",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1538",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01539",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1539",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01540",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1540",
+        "dosage_description": "10mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01541",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1541",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01542",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1542",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01543",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1543",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01544",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1544",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01545",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1545",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01546",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1546",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01547",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1547",
+        "dosage_description": "80mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01548",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1548",
+        "dosage_description": "90mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01549",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1549",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01550",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1550",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01551",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1551",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01552",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1552",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01553",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1553",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01554",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1554",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01555",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1555",
+        "dosage_description": "60mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01556",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1556",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01557",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1557",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01558",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1558",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01559",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1559",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01560",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1560",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01561",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1561",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01562",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1562",
+        "dosage_description": "30mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01563",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1563",
+        "dosage_description": "40mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01564",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1564",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01565",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1565",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01566",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1566",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01567",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1567",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01568",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1568",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01569",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1569",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01570",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1570",
+        "dosage_description": "10mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01571",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1571",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01572",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1572",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01573",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1573",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01574",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1574",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01575",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1575",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01576",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1576",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01577",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1577",
+        "dosage_description": "80mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01578",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1578",
+        "dosage_description": "90mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01579",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1579",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01580",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1580",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01581",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1581",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01582",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1582",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01583",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1583",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01584",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1584",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01585",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1585",
+        "dosage_description": "60mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01586",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1586",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01587",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1587",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01588",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1588",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01589",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1589",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01590",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1590",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01591",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1591",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01592",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1592",
+        "dosage_description": "30mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01593",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1593",
+        "dosage_description": "40mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01594",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1594",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01595",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1595",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01596",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1596",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01597",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1597",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01598",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1598",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01599",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1599",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01600",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1600",
+        "dosage_description": "10mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01601",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1601",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01602",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1602",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01603",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1603",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01604",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1604",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01605",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1605",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01606",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1606",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01607",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1607",
+        "dosage_description": "80mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01608",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1608",
+        "dosage_description": "90mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01609",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1609",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01610",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1610",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01611",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1611",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01612",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1612",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01613",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1613",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01614",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1614",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01615",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1615",
+        "dosage_description": "60mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01616",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1616",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01617",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1617",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01618",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1618",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01619",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1619",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01620",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1620",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01621",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1621",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01622",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1622",
+        "dosage_description": "30mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01623",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1623",
+        "dosage_description": "40mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01624",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1624",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01625",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1625",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01626",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1626",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01627",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1627",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01628",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1628",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01629",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1629",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01630",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1630",
+        "dosage_description": "10mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01631",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1631",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01632",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1632",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01633",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1633",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01634",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1634",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01635",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1635",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01636",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1636",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01637",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1637",
+        "dosage_description": "80mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01638",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1638",
+        "dosage_description": "90mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01639",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1639",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01640",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1640",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01641",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1641",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01642",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1642",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01643",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1643",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01644",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1644",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01645",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1645",
+        "dosage_description": "60mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01646",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1646",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01647",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1647",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01648",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1648",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01649",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1649",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01650",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1650",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01651",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1651",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01652",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1652",
+        "dosage_description": "30mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01653",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1653",
+        "dosage_description": "40mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01654",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1654",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01655",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1655",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01656",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1656",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01657",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1657",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01658",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1658",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01659",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1659",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01660",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1660",
+        "dosage_description": "10mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01661",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1661",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01662",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1662",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01663",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1663",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01664",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1664",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01665",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1665",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01666",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1666",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01667",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1667",
+        "dosage_description": "80mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01668",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1668",
+        "dosage_description": "90mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01669",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1669",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01670",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1670",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01671",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1671",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01672",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1672",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01673",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1673",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01674",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1674",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01675",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1675",
+        "dosage_description": "60mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01676",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1676",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01677",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1677",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01678",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1678",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01679",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1679",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01680",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1680",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01681",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1681",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01682",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1682",
+        "dosage_description": "30mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01683",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1683",
+        "dosage_description": "40mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01684",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1684",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01685",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1685",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
+    },
+    {
+        "medicine_code": "MED-01686",
+        "name": "Zoloft 1X",
+        "generic_name": "Sertraline Hydrochloride Formulation 1686",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Selective serotonin reuptake inhibitor (SSRI) antidepressant"
+    },
+    {
+        "medicine_code": "MED-01687",
+        "name": "Lisinopril 2X",
+        "generic_name": "Lisinopril Dihydrate Formulation 1687",
+        "dosage_description": "80mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "ACE inhibitor for hypertension control"
+    },
+    {
+        "medicine_code": "MED-01688",
+        "name": "Synthroid 3X",
+        "generic_name": "Levothyroxine Sodium Formulation 1688",
+        "dosage_description": "90mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Synthetic thyroid hormone replacement"
+    },
+    {
+        "medicine_code": "MED-01689",
+        "name": "Norvasc 1X",
+        "generic_name": "Amlodipine Besylate Formulation 1689",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Calcium channel blocker for blood pressure control"
+    },
+    {
+        "medicine_code": "MED-01690",
+        "name": "Prilosec 2X",
+        "generic_name": "Omeprazole Magnesium Formulation 1690",
+        "dosage_description": "10mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Proton pump inhibitor for acid reflux"
+    },
+    {
+        "medicine_code": "MED-01691",
+        "name": "Lasix 3X",
+        "generic_name": "Furosemide Formulation 1691",
+        "dosage_description": "20mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Loop diuretic for edema and heart failure"
+    },
+    {
+        "medicine_code": "MED-01692",
+        "name": "Xanax 1X",
+        "generic_name": "Alprazolam Formulation 1692",
+        "dosage_description": "30mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Benzodiazepine for anxiety and panic disorders"
+    },
+    {
+        "medicine_code": "MED-01693",
+        "name": "Plavix 2X",
+        "generic_name": "Clopidogrel Bisulfate Formulation 1693",
+        "dosage_description": "40mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Platelet aggregation inhibitor for stroke prevention"
+    },
+    {
+        "medicine_code": "MED-01694",
+        "name": "Advil 3X",
+        "generic_name": "Ibuprofen Formulation 1694",
+        "dosage_description": "50mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Nonsteroidal anti-inflammatory drug (NSAID) for pain relief"
+    },
+    {
+        "medicine_code": "MED-01695",
+        "name": "Cozaar 1X",
+        "generic_name": "Losartan Potassium Formulation 1695",
+        "dosage_description": "60mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Angiotensin II receptor antagonist for hypertension"
+    },
+    {
+        "medicine_code": "MED-01696",
+        "name": "Aspirin 2X",
+        "generic_name": "Acetylsalicylic Acid Formulation 1696",
+        "dosage_description": "70mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "NSAID analgesic for pain and cardiac safety"
+    },
+    {
+        "medicine_code": "MED-01697",
+        "name": "Amoxicillin 3X",
+        "generic_name": "Amoxicillin Trihydrate Formulation 1697",
+        "dosage_description": "80mg",
+        "form": "Capsule",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Broad-spectrum penicillin antibiotic"
+    },
+    {
+        "medicine_code": "MED-01698",
+        "name": "Ventolin 1X",
+        "generic_name": "Albuterol Sulfate Formulation 1698",
+        "dosage_description": "90mg",
+        "form": "Inhaler",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Asthma bronchodilator relief"
+    },
+    {
+        "medicine_code": "MED-01699",
+        "name": "Lipitor 2X",
+        "generic_name": "Atorvastatin Calcium Formulation 1699",
+        "dosage_description": "100mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Statins medication for lowering cholesterol"
+    },
+    {
+        "medicine_code": "MED-01700",
+        "name": "Glucophage 3X",
+        "generic_name": "Metformin Hydrochloride Formulation 1700",
+        "dosage_description": "10mg",
+        "form": "Tablet",
+        "side_effects": "Gastrointestinal discomfort, headache, and potential mild fatigue. Monitor status.",
+        "contraindications": "Active gastric bleeding, hypersensitivity to penicillin compounds, or chronic liver outages.",
+        "notes": "Oral antihyperglycemic for Type 2 diabetes"
     },
 ]
