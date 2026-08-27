@@ -97,3 +97,5 @@ pytest
 ## Project Structure
 
 Refer to the implementation plan for the detailed layout of files under the `app/` folder. All models reside in `app/models/`, service layer interfaces in `app/services/`, and routing blueprints in `app/views/`.
+# Dummy commit for feature/cardiology
+08/27/2026 16:48:32
