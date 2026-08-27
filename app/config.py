@@ -35,7 +35,7 @@ class Config:
             instance_dir = os.path.join(BASE_DIR, "instance")
             os.makedirs(instance_dir, exist_ok=True)
             db_path = os.path.join(instance_dir, "careflow.db")
-            db_url = f"sqlite:///{db_path.replace('\\\\', '/')}"
+            db_url = f"sqlite:///{db_path.replace('\\', '/')}"
         
         # Support postgres:// urls from older specs which need to be postgresql:// for SQLAlchemy
         if db_url.startswith("postgres://"):
