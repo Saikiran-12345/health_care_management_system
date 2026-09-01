@@ -96,7 +96,7 @@ class Aggregator:
         completed = len(df[df["status"] == "Completed"])
         cancelled = len(df[df["status"] == "Cancelled"])
         noshow = len(df[df["status"] == "No-show"])
-        active = len(df[df["status"].in_(["Scheduled", "Confirmed"])])
+        active = len(df[df["status"].isin(["Scheduled", "Confirmed"])])
         
         return {
             "completion_rate": round((completed / total) * 100, 2),

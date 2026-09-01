@@ -38,7 +38,7 @@ class ICD10Service(BaseService):
         """Search and paginate through diagnostic codes catalog."""
         q = self.session.query(ICD10Code)
         
-        if status:
+        if status and hasattr(ICD10Code, "status"):
             q = q.filter(ICD10Code.status == status)
             
         if category:
@@ -72,12 +72,15 @@ class ICD10Service(BaseService):
         if exists:
             return None, f"ICD-10 Code '{code}' already exists in catalog."
             
-        code_obj = ICD10Code(
-            code=code,
-            description=description,
-            category=category,
-            status=status
-        )
+        code_kwargs = {
+            "code": code,
+            "description": description,
+            "category": category
+        }
+        if hasattr(ICD10Code, "status"):
+            code_kwargs["status"] = status
+            
+        code_obj = ICD10Code(**code_kwargs)
         self.add(code_obj)
         self.commit()
         
